@@ -1,0 +1,1512 @@
+{
+  "format": "wi-editor-patch",
+  "version": 2,
+  "game": "Wicked Island (UE5.8 / EasySurvivalRPG)",
+  "generated": "2026-12-27T21:00:00.000Z",
+  "tables": {
+    "DT_Items": {
+      "modified": {},
+      "added": {
+        "PyromancyStaff": {
+          "base": "Weapon_AllureStaff",
+          "fields": {
+            "ItemHandle_60_EFC3446F4BEB3A00026CE2A9EAC341F7": {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Items'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+              },
+              "RowName": "PyromancyStaff"
+            },
+            "Name_6_4BDAD3B24B564228353D28A42C703448": {
+              "Namespace": "",
+              "Key": "8B1B8D9337C900DE3D7E9DD29C076C53",
+              "SourceString": "Fireball",
+              "LocalizedString": "Fireball"
+            },
+            "Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0": {
+              "Namespace": "",
+              "Key": "3F60215CD2B87A0198E4B013A15442D5",
+              "SourceString": "Hurls a fireball that burns the target.",
+              "LocalizedString": "Hurls a fireball that burns the target."
+            },
+            "UseAbilityClass_58_C99871DC465C861810BA07B35CF2FD7F": {
+              "ObjectName": "BlueprintGeneratedClass'BP_Ability_Base_C'",
+              "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Base.0"
+            },
+            "Icon_11_F8EF38624C72890DA50093880E07917C": {
+              "ObjectName": "Texture2D'thermometer-hot-red'",
+              "ObjectPath": "/Game/CustomAssets/Icons2/effects/thermometer-hot-red.0"
+            }
+          }
+        },
+        "NecromancyStaff": {
+          "base": "Weapon_AllureStaff",
+          "fields": {
+            "ItemHandle_60_EFC3446F4BEB3A00026CE2A9EAC341F7": {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Items'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+              },
+              "RowName": "NecromancyStaff"
+            },
+            "Name_6_4BDAD3B24B564228353D28A42C703448": {
+              "Namespace": "",
+              "Key": "B00AA6925721E4ECE1C5C331B8E49FE0",
+              "SourceString": "Drain Life",
+              "LocalizedString": "Drain Life"
+            },
+            "Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0": {
+              "Namespace": "",
+              "Key": "13CA93716C09F4154F227018E4540243",
+              "SourceString": "A bleeding wound that heals you.",
+              "LocalizedString": "A bleeding wound that heals you."
+            },
+            "UseAbilityClass_58_C99871DC465C861810BA07B35CF2FD7F": {
+              "ObjectName": "BlueprintGeneratedClass'BP_Ability_Base_C'",
+              "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Base.0"
+            },
+            "Icon_11_F8EF38624C72890DA50093880E07917C": {
+              "ObjectName": "Texture2D'bleeding-wound__1_'",
+              "ObjectPath": "/Game/CustomAssets/Icons2/effects/bleeding-wound__1_.0"
+            }
+          }
+        },
+        "IllusionStaff": {
+          "base": "Weapon_FleshmarkStaff",
+          "fields": {
+            "ItemHandle_60_EFC3446F4BEB3A00026CE2A9EAC341F7": {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Items'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+              },
+              "RowName": "IllusionStaff"
+            },
+            "Name_6_4BDAD3B24B564228353D28A42C703448": {
+              "Namespace": "",
+              "Key": "F15B5FBBEB43076D3D85461D4DF2E342",
+              "SourceString": "Frost Bolt",
+              "LocalizedString": "Frost Bolt"
+            },
+            "Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0": {
+              "Namespace": "",
+              "Key": "6AC7490D8DD34918CE554A7C275943CC",
+              "SourceString": "An icy bolt that slows the target.",
+              "LocalizedString": "An icy bolt that slows the target."
+            },
+            "UseAbilityClass_58_C99871DC465C861810BA07B35CF2FD7F": {
+              "ObjectName": "BlueprintGeneratedClass'BP_Ability_Base_C'",
+              "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Base.0"
+            },
+            "Icon_11_F8EF38624C72890DA50093880E07917C": {
+              "ObjectName": "Texture2D'thermometer-cold-blue'",
+              "ObjectPath": "/Game/CustomAssets/Icons2/effects/thermometer-cold-blue.0"
+            }
+          }
+        },
+        "StormStaff": {
+          "base": "Weapon_AllureStaff",
+          "fields": {
+            "ItemHandle_60_EFC3446F4BEB3A00026CE2A9EAC341F7": {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Items'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+              },
+              "RowName": "StormStaff"
+            },
+            "Name_6_4BDAD3B24B564228353D28A42C703448": {
+              "Namespace": "",
+              "Key": "049A2E498BE4E713756D43FA8B541B6E",
+              "SourceString": "Storm Bolt",
+              "LocalizedString": "Storm Bolt"
+            },
+            "Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0": {
+              "Namespace": "",
+              "Key": "A269CD6E66B3B2E0904415C27F33B48A",
+              "SourceString": "Calls down lightning that stuns and sets off burns.",
+              "LocalizedString": "Calls down lightning that stuns and sets off burns."
+            },
+            "UseAbilityClass_58_C99871DC465C861810BA07B35CF2FD7F": {
+              "ObjectName": "BlueprintGeneratedClass'BP_Ability_Base_C'",
+              "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Base.0"
+            },
+            "Icon_11_F8EF38624C72890DA50093880E07917C": {
+              "ObjectName": "Texture2D'embrassed-energy'",
+              "ObjectPath": "/Game/CustomAssets/Icons2/embrassed-energy.0"
+            }
+          }
+        },
+        "StaffTentacle": {
+          "base": "Weapon_AllureStaff",
+          "fields": {
+            "ItemHandle_60_EFC3446F4BEB3A00026CE2A9EAC341F7": {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Items'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+              },
+              "RowName": "StaffTentacle"
+            },
+            "Name_6_4BDAD3B24B564228353D28A42C703448": {
+              "Namespace": "",
+              "Key": "B7F53BFEE1882606FD4EAB0C23BAEE02",
+              "SourceString": "Tentacle Bloom",
+              "LocalizedString": "Tentacle Bloom"
+            },
+            "Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0": {
+              "Namespace": "",
+              "Key": "13811CCD7C8310AE5056DAA6D7CAC590",
+              "SourceString": "Calls a tentacle flower out of the ground where you aim.",
+              "LocalizedString": "Calls a tentacle flower out of the ground where you aim."
+            },
+            "UseAbilityClass_58_C99871DC465C861810BA07B35CF2FD7F": {
+              "ObjectName": "BlueprintGeneratedClass'BP_Ability_Base_C'",
+              "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Base.0"
+            },
+            "Icon_11_F8EF38624C72890DA50093880E07917C": {
+              "ObjectName": "Texture2D'tentacle-heart'",
+              "ObjectPath": "/Game/CustomAssets/Icons2/tentacle-heart.0"
+            }
+          }
+        },
+        "StaffGrave": {
+          "base": "Weapon_AllureStaff",
+          "fields": {
+            "ItemHandle_60_EFC3446F4BEB3A00026CE2A9EAC341F7": {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Items'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+              },
+              "RowName": "StaffGrave"
+            },
+            "Name_6_4BDAD3B24B564228353D28A42C703448": {
+              "Namespace": "",
+              "Key": "7A963D79F1A673C45A75B5283E771288",
+              "SourceString": "Raise the Dead",
+              "LocalizedString": "Raise the Dead"
+            },
+            "Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0": {
+              "Namespace": "",
+              "Key": "5D87AE59BFE7EA6724FF2FF8642DB734",
+              "SourceString": "Calls the fallen back to fight at your side for 30 seconds.",
+              "LocalizedString": "Calls the fallen back to fight at your side for 30 seconds."
+            },
+            "UseAbilityClass_58_C99871DC465C861810BA07B35CF2FD7F": {
+              "ObjectName": "BlueprintGeneratedClass'BP_Ability_Base_C'",
+              "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Base.0"
+            },
+            "Icon_11_F8EF38624C72890DA50093880E07917C": {
+              "ObjectName": "Texture2D'daemon-skull'",
+              "ObjectPath": "/Game/CustomAssets/Icons2/daemon-skull.0"
+            }
+          }
+        },
+        "Weapon_Graverobber": {
+          "base": "Weapon_BlackSteelGreatsword",
+          "fields": {
+            "ItemHandle_60_EFC3446F4BEB3A00026CE2A9EAC341F7": {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Items'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+              },
+              "RowName": "Weapon_Graverobber"
+            },
+            "Name_6_4BDAD3B24B564228353D28A42C703448": {
+              "Namespace": "",
+              "Key": "BBFC85E7A005BA95AE6A9329C619058D",
+              "SourceString": "Graverobber",
+              "LocalizedString": "Graverobber"
+            },
+            "Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0": {
+              "Namespace": "",
+              "Key": "4958AB651546252ED733F73F3313201E",
+              "SourceString": "A grave-digging blade. Foes slain with it sometimes claw their way back to fight for you.",
+              "LocalizedString": "A grave-digging blade. Foes slain with it sometimes claw their way back to fight for you."
+            },
+            "EquipmentAttributes_42_EA72711E462B319EAEF758964FF2416D": [
+              {
+                "GameplayTag_2_9682C35B48A5160809F4BFB3A6AECB2C": {
+                  "TagName": "EasyRPG.Attributes.Base.Damage"
+                },
+                "Value_5_43BD33CA455ADE70795B28BCBCDB22CD": 130
+              },
+              {
+                "GameplayTag_2_9682C35B48A5160809F4BFB3A6AECB2C": {
+                  "TagName": "EasyRPG.Attributes.Base.CriticalDamage"
+                },
+                "Value_5_43BD33CA455ADE70795B28BCBCDB22CD": 1.2
+              },
+              {
+                "GameplayTag_2_9682C35B48A5160809F4BFB3A6AECB2C": {
+                  "TagName": "EasyRPG.Attributes.Base.CriticalChance"
+                },
+                "Value_5_43BD33CA455ADE70795B28BCBCDB22CD": 0.75
+              },
+              {
+                "GameplayTag_2_9682C35B48A5160809F4BFB3A6AECB2C": {
+                  "TagName": "EasyRPG.Attributes.Base.LifeSteal"
+                },
+                "Value_5_43BD33CA455ADE70795B28BCBCDB22CD": 0.5
+              }
+            ]
+          }
+        },
+        "StaffFlight": {
+          "base": "Weapon_AllureStaff",
+          "fields": {
+            "ItemHandle_60_EFC3446F4BEB3A00026CE2A9EAC341F7": {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Items'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+              },
+              "RowName": "StaffFlight"
+            },
+            "Name_6_4BDAD3B24B564228353D28A42C703448": {
+              "Namespace": "",
+              "Key": "904B728C75D60A5F3A8E16F1CE40C1E2",
+              "SourceString": "Flight",
+              "LocalizedString": "Flight"
+            },
+            "Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0": {
+              "Namespace": "",
+              "Key": "25C4787D9834A76086D58F026B795BD1",
+              "SourceString": "Ride the wind for a short time. Hold W and look up or down to climb or dive. Cast again to land.",
+              "LocalizedString": "Ride the wind for a short time. Hold W and look up or down to climb or dive. Cast again to land."
+            },
+            "UseAbilityClass_58_C99871DC465C861810BA07B35CF2FD7F": {
+              "ObjectName": "BlueprintGeneratedClass'BP_Ability_Base_C'",
+              "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Base.0"
+            },
+            "Icon_11_F8EF38624C72890DA50093880E07917C": {
+              "ObjectName": "Texture2D'meditation'",
+              "ObjectPath": "/Game/CustomAssets/Icons2/meditation.0"
+            }
+          }
+        },
+        "StaffCharm": {
+          "base": "Weapon_AllureStaff",
+          "fields": {
+            "ItemHandle_60_EFC3446F4BEB3A00026CE2A9EAC341F7": {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Items'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+              },
+              "RowName": "StaffCharm"
+            },
+            "Name_6_4BDAD3B24B564228353D28A42C703448": {
+              "Namespace": "",
+              "Key": "E97FBD62DE1F9D2A1D9FC13219603D36",
+              "SourceString": "Charm",
+              "LocalizedString": "Charm"
+            },
+            "Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0": {
+              "Namespace": "",
+              "Key": "C59EB320CD1F8ACE01661700ACC9EE08",
+              "SourceString": "Charms a living creature at your aim to fight at your side for 30 seconds.",
+              "LocalizedString": "Charms a living creature at your aim to fight at your side for 30 seconds."
+            },
+            "UseAbilityClass_58_C99871DC465C861810BA07B35CF2FD7F": {
+              "ObjectName": "BlueprintGeneratedClass'BP_Ability_Base_C'",
+              "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Base.0"
+            },
+            "Icon_11_F8EF38624C72890DA50093880E07917C": {
+              "ObjectName": "Texture2D'charm'",
+              "ObjectPath": "/Game/CustomAssets/Icons2/charm.0"
+            }
+          }
+        }
+      }
+    },
+    "DT_Blueprints": {
+      "modified": {},
+      "added": {
+        "Workbench_PyromancyStaff": {
+          "base": "Workbench_BlackSteelGreatSword",
+          "fields": {
+            "ID_2_5D33C3D44B2F46F0C201B7B76F6E3124": "Workbench_PyromancyStaff",
+            "Name_5_632E02094B28A246B04C2CA5B804E37C": {
+              "Namespace": "",
+              "Key": "8B1B8D9337C900DE3D7E9DD29C076C53",
+              "SourceString": "Fireball",
+              "LocalizedString": "Fireball"
+            },
+            "Description_7_5952DABF49426EFF4C6E3FB906A6FD5F": {
+              "Namespace": "",
+              "Key": "3F60215CD2B87A0198E4B013A15442D5",
+              "SourceString": "Hurls a fireball that burns the target.",
+              "LocalizedString": "Hurls a fireball that burns the target."
+            },
+            "ResultItems_24_F29B467446646A483FF74CA145FC557C": [
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "PyromancyStaff"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1
+              }
+            ],
+            "Icon_10_A5D49F7340C7BED9BBB6F9B908FCC12E": {
+              "ObjectName": "Texture2D'thermometer-hot-red'",
+              "ObjectPath": "/Game/CustomAssets/Icons2/effects/thermometer-hot-red.0"
+            },
+            "RequiredItems_14_787199FF4FABAE653A7F83B78A886C02": [
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_Crystal"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+              },
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_BlackSteelIngot"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+              },
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_Resin"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 5,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+              },
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_Brimstone"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 5,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+              }
+            ],
+            "RequiredTime_20_1C7078854704790C348DF88754E704F4": 20.0,
+            "Experience_27_84A6FD1241D1EA6DF0A8229B559B23C3": 1000.0
+          }
+        },
+        "Workbench_NecromancyStaff": {
+          "base": "Workbench_BlackSteelGreatSword",
+          "fields": {
+            "ID_2_5D33C3D44B2F46F0C201B7B76F6E3124": "Workbench_NecromancyStaff",
+            "Name_5_632E02094B28A246B04C2CA5B804E37C": {
+              "Namespace": "",
+              "Key": "B00AA6925721E4ECE1C5C331B8E49FE0",
+              "SourceString": "Drain Life",
+              "LocalizedString": "Drain Life"
+            },
+            "Description_7_5952DABF49426EFF4C6E3FB906A6FD5F": {
+              "Namespace": "",
+              "Key": "13CA93716C09F4154F227018E4540243",
+              "SourceString": "A bleeding wound that heals you.",
+              "LocalizedString": "A bleeding wound that heals you."
+            },
+            "ResultItems_24_F29B467446646A483FF74CA145FC557C": [
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "NecromancyStaff"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1
+              }
+            ],
+            "Icon_10_A5D49F7340C7BED9BBB6F9B908FCC12E": {
+              "ObjectName": "Texture2D'bleeding-wound__1_'",
+              "ObjectPath": "/Game/CustomAssets/Icons2/effects/bleeding-wound__1_.0"
+            },
+            "RequiredItems_14_787199FF4FABAE653A7F83B78A886C02": [
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_Crystal"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+              },
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_BlackSteelIngot"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+              },
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_Resin"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 5,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+              },
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_Deathroot"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 5,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+              }
+            ],
+            "RequiredTime_20_1C7078854704790C348DF88754E704F4": 20.0,
+            "Experience_27_84A6FD1241D1EA6DF0A8229B559B23C3": 1000.0
+          }
+        },
+        "Workbench_IllusionStaff": {
+          "base": "Workbench_BlackSteelGreatSword",
+          "fields": {
+            "ID_2_5D33C3D44B2F46F0C201B7B76F6E3124": "Workbench_IllusionStaff",
+            "Name_5_632E02094B28A246B04C2CA5B804E37C": {
+              "Namespace": "",
+              "Key": "F15B5FBBEB43076D3D85461D4DF2E342",
+              "SourceString": "Frost Bolt",
+              "LocalizedString": "Frost Bolt"
+            },
+            "Description_7_5952DABF49426EFF4C6E3FB906A6FD5F": {
+              "Namespace": "",
+              "Key": "6AC7490D8DD34918CE554A7C275943CC",
+              "SourceString": "An icy bolt that slows the target.",
+              "LocalizedString": "An icy bolt that slows the target."
+            },
+            "ResultItems_24_F29B467446646A483FF74CA145FC557C": [
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "IllusionStaff"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1
+              }
+            ],
+            "Icon_10_A5D49F7340C7BED9BBB6F9B908FCC12E": {
+              "ObjectName": "Texture2D'thermometer-cold-blue'",
+              "ObjectPath": "/Game/CustomAssets/Icons2/effects/thermometer-cold-blue.0"
+            },
+            "RequiredItems_14_787199FF4FABAE653A7F83B78A886C02": [
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_Crystal"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+              },
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_BlackSteelIngot"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+              },
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_Resin"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 5,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+              },
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_BlueFlowers"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 5,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+              }
+            ],
+            "RequiredTime_20_1C7078854704790C348DF88754E704F4": 20.0,
+            "Experience_27_84A6FD1241D1EA6DF0A8229B559B23C3": 1000.0
+          }
+        },
+        "Workbench_StormStaff": {
+          "base": "Workbench_BlackSteelGreatSword",
+          "fields": {
+            "ID_2_5D33C3D44B2F46F0C201B7B76F6E3124": "Workbench_StormStaff",
+            "Name_5_632E02094B28A246B04C2CA5B804E37C": {
+              "Namespace": "",
+              "Key": "049A2E498BE4E713756D43FA8B541B6E",
+              "SourceString": "Storm Bolt",
+              "LocalizedString": "Storm Bolt"
+            },
+            "Description_7_5952DABF49426EFF4C6E3FB906A6FD5F": {
+              "Namespace": "",
+              "Key": "A269CD6E66B3B2E0904415C27F33B48A",
+              "SourceString": "Calls down lightning that stuns and sets off burns.",
+              "LocalizedString": "Calls down lightning that stuns and sets off burns."
+            },
+            "ResultItems_24_F29B467446646A483FF74CA145FC557C": [
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "StormStaff"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1
+              }
+            ],
+            "Icon_10_A5D49F7340C7BED9BBB6F9B908FCC12E": {
+              "ObjectName": "Texture2D'embrassed-energy'",
+              "ObjectPath": "/Game/CustomAssets/Icons2/embrassed-energy.0"
+            },
+            "RequiredItems_14_787199FF4FABAE653A7F83B78A886C02": [
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_Crystal"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+              },
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_BlackSteelIngot"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+              },
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_Resin"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 5,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+              },
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_Copper"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 5,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+              }
+            ],
+            "RequiredTime_20_1C7078854704790C348DF88754E704F4": 20.0,
+            "Experience_27_84A6FD1241D1EA6DF0A8229B559B23C3": 1000.0
+          }
+        },
+        "Workbench_StaffTentacle": {
+          "base": "Workbench_BlackSteelGreatSword",
+          "fields": {
+            "ID_2_5D33C3D44B2F46F0C201B7B76F6E3124": "Workbench_StaffTentacle",
+            "Name_5_632E02094B28A246B04C2CA5B804E37C": {
+              "Namespace": "",
+              "Key": "B7F53BFEE1882606FD4EAB0C23BAEE02",
+              "SourceString": "Tentacle Bloom",
+              "LocalizedString": "Tentacle Bloom"
+            },
+            "Description_7_5952DABF49426EFF4C6E3FB906A6FD5F": {
+              "Namespace": "",
+              "Key": "13811CCD7C8310AE5056DAA6D7CAC590",
+              "SourceString": "Calls a tentacle flower out of the ground where you aim.",
+              "LocalizedString": "Calls a tentacle flower out of the ground where you aim."
+            },
+            "ResultItems_24_F29B467446646A483FF74CA145FC557C": [
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "StaffTentacle"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1
+              }
+            ],
+            "Icon_10_A5D49F7340C7BED9BBB6F9B908FCC12E": {
+              "ObjectName": "Texture2D'tentacle-heart'",
+              "ObjectPath": "/Game/CustomAssets/Icons2/tentacle-heart.0"
+            },
+            "RequiredItems_14_787199FF4FABAE653A7F83B78A886C02": [
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_Crystal"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+              },
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_BlackSteelIngot"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+              },
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_Resin"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 5,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+              },
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_Mushroom"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 5,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+              }
+            ],
+            "RequiredTime_20_1C7078854704790C348DF88754E704F4": 20.0,
+            "Experience_27_84A6FD1241D1EA6DF0A8229B559B23C3": 1000.0
+          }
+        },
+        "Workbench_StaffGrave": {
+          "base": "Workbench_BlackSteelGreatSword",
+          "fields": {
+            "ID_2_5D33C3D44B2F46F0C201B7B76F6E3124": "Workbench_StaffGrave",
+            "Name_5_632E02094B28A246B04C2CA5B804E37C": {
+              "Namespace": "",
+              "Key": "7A963D79F1A673C45A75B5283E771288",
+              "SourceString": "Raise the Dead",
+              "LocalizedString": "Raise the Dead"
+            },
+            "Description_7_5952DABF49426EFF4C6E3FB906A6FD5F": {
+              "Namespace": "",
+              "Key": "5D87AE59BFE7EA6724FF2FF8642DB734",
+              "SourceString": "Calls the fallen back to fight at your side for 30 seconds.",
+              "LocalizedString": "Calls the fallen back to fight at your side for 30 seconds."
+            },
+            "ResultItems_24_F29B467446646A483FF74CA145FC557C": [
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "StaffGrave"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1
+              }
+            ],
+            "Icon_10_A5D49F7340C7BED9BBB6F9B908FCC12E": {
+              "ObjectName": "Texture2D'daemon-skull'",
+              "ObjectPath": "/Game/CustomAssets/Icons2/daemon-skull.0"
+            },
+            "RequiredItems_14_787199FF4FABAE653A7F83B78A886C02": [
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_Crystal"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+              },
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_BlackSteelIngot"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+              },
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_Resin"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 5,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+              },
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_Herbs"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 5,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+              }
+            ],
+            "RequiredTime_20_1C7078854704790C348DF88754E704F4": 20.0,
+            "Experience_27_84A6FD1241D1EA6DF0A8229B559B23C3": 1000.0
+          }
+        },
+        "Workbench_Graverobber": {
+          "base": "Workbench_BlackSteelGreatSword",
+          "fields": {
+            "ID_2_5D33C3D44B2F46F0C201B7B76F6E3124": "Workbench_Graverobber",
+            "Name_5_632E02094B28A246B04C2CA5B804E37C": {
+              "Namespace": "",
+              "Key": "BBFC85E7A005BA95AE6A9329C619058D",
+              "SourceString": "Graverobber",
+              "LocalizedString": "Graverobber"
+            },
+            "Description_7_5952DABF49426EFF4C6E3FB906A6FD5F": {
+              "Namespace": "",
+              "Key": "4958AB651546252ED733F73F3313201E",
+              "SourceString": "A grave-digging blade. Foes slain with it sometimes claw their way back to fight for you.",
+              "LocalizedString": "A grave-digging blade. Foes slain with it sometimes claw their way back to fight for you."
+            },
+            "ResultItems_24_F29B467446646A483FF74CA145FC557C": [
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Weapon_Graverobber"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1
+              }
+            ],
+            "RequiredItems_14_787199FF4FABAE653A7F83B78A886C02": [
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_Crystal"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+              },
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_BlackSteelIngot"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 4,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+              },
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_Resin"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 5,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+              },
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_IronIngot"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 8,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+              }
+            ],
+            "RequiredTime_20_1C7078854704790C348DF88754E704F4": 20.0,
+            "Experience_27_84A6FD1241D1EA6DF0A8229B559B23C3": 1500.0
+          }
+        },
+        "Workbench_StaffFlight": {
+          "base": "Workbench_BlackSteelGreatSword",
+          "fields": {
+            "ID_2_5D33C3D44B2F46F0C201B7B76F6E3124": "Workbench_StaffFlight",
+            "Name_5_632E02094B28A246B04C2CA5B804E37C": {
+              "Namespace": "",
+              "Key": "904B728C75D60A5F3A8E16F1CE40C1E2",
+              "SourceString": "Flight",
+              "LocalizedString": "Flight"
+            },
+            "Description_7_5952DABF49426EFF4C6E3FB906A6FD5F": {
+              "Namespace": "",
+              "Key": "25C4787D9834A76086D58F026B795BD1",
+              "SourceString": "Ride the wind for a short time. Hold W and look up or down to climb or dive. Cast again to land.",
+              "LocalizedString": "Ride the wind for a short time. Hold W and look up or down to climb or dive. Cast again to land."
+            },
+            "ResultItems_24_F29B467446646A483FF74CA145FC557C": [
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "StaffFlight"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1
+              }
+            ],
+            "Icon_10_A5D49F7340C7BED9BBB6F9B908FCC12E": {
+              "ObjectName": "Texture2D'meditation'",
+              "ObjectPath": "/Game/CustomAssets/Icons2/meditation.0"
+            },
+            "RequiredItems_14_787199FF4FABAE653A7F83B78A886C02": [
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_Crystal"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+              },
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_BlackSteelIngot"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+              },
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_Resin"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 5,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+              },
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_Cloth"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 5,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+              }
+            ],
+            "RequiredTime_20_1C7078854704790C348DF88754E704F4": 20.0,
+            "Experience_27_84A6FD1241D1EA6DF0A8229B559B23C3": 1000.0
+          }
+        },
+        "Workbench_StaffCharm": {
+          "base": "Workbench_BlackSteelGreatSword",
+          "fields": {
+            "ID_2_5D33C3D44B2F46F0C201B7B76F6E3124": "Workbench_StaffCharm",
+            "Name_5_632E02094B28A246B04C2CA5B804E37C": {
+              "Namespace": "",
+              "Key": "E97FBD62DE1F9D2A1D9FC13219603D36",
+              "SourceString": "Charm",
+              "LocalizedString": "Charm"
+            },
+            "Description_7_5952DABF49426EFF4C6E3FB906A6FD5F": {
+              "Namespace": "",
+              "Key": "C59EB320CD1F8ACE01661700ACC9EE08",
+              "SourceString": "Charms a living creature at your aim to fight at your side for 30 seconds.",
+              "LocalizedString": "Charms a living creature at your aim to fight at your side for 30 seconds."
+            },
+            "ResultItems_24_F29B467446646A483FF74CA145FC557C": [
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "StaffCharm"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1
+              }
+            ],
+            "Icon_10_A5D49F7340C7BED9BBB6F9B908FCC12E": {
+              "ObjectName": "Texture2D'charm'",
+              "ObjectPath": "/Game/CustomAssets/Icons2/charm.0"
+            },
+            "RequiredItems_14_787199FF4FABAE653A7F83B78A886C02": [
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_Crystal"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+              },
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_BlackSteelIngot"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+              },
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_Resin"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 5,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+              },
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_RedFlowers"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 5,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+              }
+            ],
+            "RequiredTime_20_1C7078854704790C348DF88754E704F4": 20.0,
+            "Experience_27_84A6FD1241D1EA6DF0A8229B559B23C3": 1000.0
+          }
+        }
+      }
+    },
+    "DT_CraftingLists": {
+      "modified": {
+        "Workbench": {
+          "Blueprints_6_C9ECD794476A8A4E35A85EB6C115FFC7": [
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Character_StoneHatchet"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Character_StonePickaxe"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Workbench_BronzePickaxe"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Workbench_BronzeAxe"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Workbench_SteelPickaxe"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Workbench_SteelAxe"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Workbench_BlackSteelPickaxe"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Workbench_BlackSteelAxe"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Weapon_ShortBow"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Weapon_HuntingBow"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Weapon_BronzeShortBow"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Ammo_ArrowStone"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Ammo_ArrowBronze"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Ammo_ArrowIron"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Ammo_ArrowSteel"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Workbench_GlassBottle"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Workbench_Branches"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Character_Cloth"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Workbench_BronzeNail"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Workbench_LockPick"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "RepairKit"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Workbench_BronzeSpear"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Workbench_SteelSpear"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Workbench_BlackSteelSpear"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Workbench_BronzeSword"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Workbench_SteelSword"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Workbench_BlackSteelSword"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Workbench_SteelGreatSword"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Workbench_BlackSteelGreatSword"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Workbench_WoodenDildo"
+            }
+          ]
+        },
+        "ArtificersBench": {
+          "Blueprints_6_C9ECD794476A8A4E35A85EB6C115FFC7": [
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Artisan_TheSovereign"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Artisan_TheQuicksilverLoop"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Artisan_TheConsortBond"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Artisan_GoldenDeath"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Artisan_AzureWard"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Artisan_TheTitheStuds"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Artisan_TheLeashloop"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Artisan_TheBreathkeeper"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Artisan_OathmarkPiercing"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Workbench_PyromancyStaff"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Workbench_NecromancyStaff"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Workbench_IllusionStaff"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Workbench_StormStaff"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Workbench_StaffTentacle"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Workbench_StaffGrave"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Workbench_Graverobber"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Workbench_StaffFlight"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Workbench_StaffCharm"
+            }
+          ]
+        }
+      },
+      "added": {},
+      "removed": []
+    },
+    "DT_LootLists": {
+      "modified": {},
+      "added": {},
+      "removed": []
+    }
+  }
+}
