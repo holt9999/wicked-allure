@@ -4,7 +4,7 @@ A magic kit for **Wicked Island** (adult modding community): a **Spell Deck** wi
 
 **Status: alpha (1.93.0-alpha).** Feedback very welcome - please include the log lines starting with `[WiAllure]` from `Wicked Island\WickedIsland\Binaries\Win64\ue4ss\UE4SS.log`.
 
-**Mod page:** https://ayakamods.com/mods/wicked-allure-spell-deck.6661/ (also mirrored on the GitHub releases page below).
+**Mod page:** https://ayakamods.com/mods/wicked-allure-spell-deck.6664/ (also mirrored on the GitHub releases page below).
 
 ![Wicked Allure - Spell Deck](docs/screenshot-deck.png)
 
