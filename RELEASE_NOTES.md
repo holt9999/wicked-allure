@@ -26,6 +26,7 @@ Second public alpha. The 8-spell "Basic Magic" pack grew into the **Spell Deck**
 ## Install
 
 - **AyakaMods page:** https://ayakamods.com/mods/wicked-allure-spell-deck.6664/
+- **Discord post:** https://discord.com/channels/949556158564298783/1587840375660220466
 - **Slate Mod Manager:** Import `WiAllure-1.93.0-alpha-smm.zip` -> switch on -> Launch modded.
 - **Manual:** extract `WiAllure-1.93.0-alpha-manual.zip` into the Wicked Island folder; `WickedIsland\Binaries\Win64\ue4ss\Mods\WiAllure\` appears under it.
 
