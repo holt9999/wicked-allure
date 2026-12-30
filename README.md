@@ -6,6 +6,8 @@ A magic kit for **Wicked Island** (adult modding community): a **Spell Deck** wi
 
 **Mod page:** https://ayakamods.com/mods/wicked-allure-spell-deck.6664/ (also mirrored on the GitHub releases page below).
 
+**Discord post:** https://discord.com/channels/949556158564298783/1587840375660220466 (Wicked Island modding forum, #nsfw-modding)
+
 ![Wicked Allure - Spell Deck](docs/screenshot-deck.png)
 
 18+ only (made for an adult game; the mod itself adds no explicit assets).
