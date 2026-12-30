@@ -1,60 +1,81 @@
-# Wicked Allure — Basic Magic (Alpha)
+# Wicked Allure - Spell Deck (Alpha)
 
-A small spell pack for **Wicked Island** (adult modding community). Eight spells and one sword, built with the game's own systems — no new meshes, no new animation assets, no pak edits. Runtime-only UE4SS mod: everything lives in memory, uninstall by deleting the folder.
+A magic kit for **Wicked Island** (adult modding community): a **Spell Deck** with **12 spell sigils**, the Graverobber greatsword, Warmage gear and a companion Fireball Familiar. Built with the game's own systems - no new meshes, no new animation assets, no pak edits. Runtime-only UE4SS mod: everything lives in memory; uninstall by deleting the folder.
 
-**Status: alpha (v0.36.0-alpha).** Feedback very welcome — please include the log lines starting with `[WiAllure]` from `Wicked Island\WickedIsland\Binaries\Win64\ue4ss\UE4SS.log`.
+**Status: alpha (v1.92.0-alpha).** Feedback very welcome - please include the log lines starting with `[WiAllure]` from `Wicked Island\WickedIsland\Binaries\Win64\ue4ss\UE4SS.log`.
 
-18+ only (contains adult-game content references; the mod itself adds no explicit assets).
+18+ only (made for an adult game; the mod itself adds no explicit assets).
+
+## How the Spell Deck works
+
+- Open the **Spell Deck** (an item - craft it at the Artificer's Bench or grab it from the cheat menu). Every spell you own shows as a card in your hand.
+- **Drag a card onto a hotbar slot** -> its sigil is conjured into that slot. Select the slot to equip the sigil and **LEFT-CLICK to cast** (open-handed cast animation).
+- **RIGHT-CLICK a utility card in the open deck** -> casts that spell straight from the deck. The deck stays open and no hotbar slot is needed. Utility cards: **Feast, Veil, Mend, Return Home, Tentacle Bloom**. Combat spells (Fireball, Storm Bolt, Frost Bolt, Drain Life, Charm, Raise the Dead) and Flight stay hotbar-only.
+- Drag a sigil back into your pack -> its card returns to the deck.
 
 ## What's in the pack
 
-| Item | What it does |
+| Spell | What it does |
 |---|---|
-| **Fireball** | Fire burst; applies Burn (stacks). |
-| **Storm Bolt** | Fast lightning burst; staggers and sets off Burn. |
-| **Frost Bolt** | Ice burst; slows the target. |
-| **Drain Life** | Bleeding burst; heals you for part of the damage. |
+| **Fireball** | Fire burst that burns the target. |
+| **Storm Bolt** | Lightning strike; stuns and sets off burns. |
+| **Frost Bolt** | Ice bolt that slows the target. |
+| **Drain Life** | Bleeding wound that heals you. |
 | **Tentacle Bloom** | Grows a tentacle flower where you aim (10 s cooldown, max 3 out). |
-| **Raise the Dead** | Raises a fallen follower-capable creature at your aim as a temporary ally for 30 s. |
-| **Charm** | Charms a living follower-capable creature at your aim as a temporary ally for 30 s (werewolf, satyr, minotaur, ...). |
-| **Flight** | 30 s of flight; hold W and look up/down to climb or dive, LeftShift to sprint, LeftCtrl to descend; cast again to land (20 s cooldown). |
+| **Raise the Dead** | Raises a fallen enemy as a temporary ally for 30 s. |
+| **Charm** | Flips a living creature's faction to yours for 30 s - it turns on its own kind and fights at your side (same creature, look and HP kept). 3 s re-charm cooldown; if it dies the slot frees at once. |
+| **Flight** | Lifts you into the air for 30 s; hold W and look up/down to climb or dive; cast again to land (20 s cooldown). |
+| **Return Home** | Teleports you to your bed (at home) or to the nearest area exit (away from home). |
+| **Feast** | Heals a burst (50 HP x your Level, 60 s cooldown) to you and nearby followers, and once per 35 min buff window serves a real feast: fills your hunger, clears tiredness, and grants Demon burger (+250 Max HP, +5 HP regen) and Deathbread (+60 Max Energy, +7 energy regen). While those buffs are active, casts only heal. |
+| **Mend** | 4 hammer strikes (hammer-on-anvil sound); the repair lands once on the final strike: +50% max durability to every damaged item you carry (pack, hotbar, equipped). Walking away cancels it; 60 s cooldown. |
+| **Veil** | Out of combat only: hide from sight and sound for up to 30 s and pacify enemies within 25 m. Unlocked chests can be looted unseen. Footstep dust shows where you are; breaks when hit, when you attack, cast another spell (Return Home is fine) or open a locked chest. |
 | **Graverobber** (greatsword) | 25% chance on kill to Raise Dead on the enemy you just killed. |
 
-**How casting works:** the spells are items in your pack. Equip one and **left-click** to cast — your character casts open-handed using the normal attack animation (the item's mesh is hidden while held/stowed; drop it on the ground to see the staff mesh). Projectile spells fire a 3-bolt burst per swing.
+**Gear & followers**
 
-- **Temporary allies** (Raise the Dead / Charm) stay through dialogue and adult scenes; their 30 s timer only runs during normal play.
-- **The game's Aluring Staff scene ability works on raised and charmed creatures too.**
-- The vanilla Aluring Staff and Fleshmark Staff are untouched.
+- **Warmage gear** (Artificer's Bench): Top / Legs / Boots / Gloves - light mage clothing with Velyra-style stats (armor, evasion, move speed); equipping them shows the Mage outfit on your character.
+- **Familiar** (F10 ON/OFF): your human follower casts a companion Fireball at enemies in sight.
+- **Aim facing** (F7 ON/OFF): while a spell is in hand your body faces the crosshair.
+
+## Hotkeys
+
+- **F7** = aim facing ON/OFF
+- **F10** = Familiar companion Fireball ON/OFF
+
+(Right-click on a utility card in the open Spell Deck casts it - a mouse action, not a keybind.)
 
 ## Getting the items
 
-- **Artificer's Bench** (the accessory bench): recipes for all eight spells and Graverobber. Accessory-tier materials: `Crystal ×1, Black Steel Ingot ×1, Resin ×5` + a themed reagent (e.g. Fireball: Brimstone ×5; Storm Bolt: Copper ×5; Frost Bolt: Blue Flowers ×5; Drain Life: Deathroot ×5; Tentacle Bloom: Mushroom ×5; Raise the Dead: Herbs ×5; Flight: Cloth ×5; Charm: Red Flowers ×5). Graverobber: Crystal ×1, Black Steel Ingot ×4, Resin ×5, Iron Ingot ×8.
-- **Cheat menu**: search the spell name ("Fireball", "Tentacle Bloom", "Charm", ...) or "Graverobber".
+- **Artificer's Bench**: craft the Spell Deck (Crystal x1, Black Steel Ingot x1, Resin x5, Cloth x5), the Graverobber greatsword and the Warmage gear. The twelve spell sigils come from the Spell Deck itself - no recipes needed.
+- **Cheat menu**: search "Spell Deck", "Sigil" (e.g. "Sigil Fireball"), "Graverobber" or "Warmage".
 
 ## Install
 
 ### Slate Mod Manager (recommended)
 
-1. Download `WiAllure-0.36.0-alpha-smm.zip` from the Releases page.
+1. Download `WiAllure-1.92.0-alpha-smm.zip` from the Releases page.
 2. Open Slate Mod Manager, click **Import mod** (or drag the ZIP in).
 3. Switch the **Wicked Allure** card on and click **Launch modded**.
 
 ### Manual
 
-1. Download `WiAllure-0.36.0-alpha-manual.zip` and extract it into your main Wicked Island folder (`...\Steam\steamapps\common\Wicked Island\`), so that `WickedIsland\Binaries\Win64\ue4ss\Mods\WiAllure\` ends up under the game folder.
-2. Make sure UE4SS is installed and loading (the mod has its `enabled.txt`).
+1. Download `WiAllure-1.92.0-alpha-manual.zip` and extract it into your main Wicked Island folder (`...\Steam\steamapps\common\Wicked Island\`), so that `WickedIsland\Binaries\Win64\ue4ss\Mods\WiAllure\` ends up under the game folder.
+2. Make sure UE4SS is installed and running (the mod ships its own `enabled.txt`).
 3. Uninstall: delete the `WiAllure` folder.
 
-**Requirements:** Wicked Island (tested on the Nov 2026 v1.0 / UE 5.8 build), UE4SS 4.0.0+.
-
-**Do not run the full `WiMagicTest` / `WiEditorPatch` mods at the same time** — this is its own build and uses the same item row names.
+**Requirements:** Wicked Island (tested on the v1.0 / UE 5.8 build, including the Dec 29 2026 update), UE4SS 4.0.0+.
+This is a standalone build - don't run another copy of this mod at the same time.
 
 ## Known quirks (alpha)
 
-- **Save while a temporary ally is active:** if you save and reload during Charm/Raise the ally's servant token can stay in your inventory as a permanent one. Single-player—decide for yourself whether that's a feature.
-- **Non-follower NPCs** (named townsfolk, wererats, ...) say "cannot be charmed" — Charm only works on creature types that have a follower bond in the game (werewolf, werebear, wereboar, satyr, minotaur, troll, ogre, drake, nightmare, reaper, archdemon, dragon).
-- **Flight** has no cast animation, so it fires after the short fallback delay (~0.55 s) instead of syncing to a swing.
-- While rolling/moving during a cast the character is turned toward your aim automatically; edge cases around dodge-rolling may still feel slightly off.
+- Raise the Dead allies are dismissed when you change areas; Charm ends (faction restored) when you change areas.
+- Charm: the creature's faction is flipped to yours for 30 s - it fights your enemies and they fight it; when the charm ends its faction is restored (it can turn hostile again), with a 3 s re-charm cooldown. If the charmed creature dies the charm ends at once and you can charm another right away. Charmed creatures are friendly to you (your own attacks don't hurt them) - that's intended.
+- Saving and reloading while a Raise the Dead ally is active can leave its servant token in your pack.
+- Feast: sleeping in a bed clears the food buffs (Demon burger / Deathbread) and resets Feast's cooldown, so the next Feast serves a full feast again without waiting out the 35-minute window.
+- Mend runs standing (the sit-down animation is parked for now).
+- Veil is out of combat only; breaks when hit, when you attack, cast another spell (Return Home is fine) or open a locked chest.
+- Flight has no cast swing animation, so it fires after a short (~0.55 s) fallback.
+- Harvest and the Isabell follower look are not part of this release (parked for later).
 
 ## Notes
 
@@ -64,4 +85,4 @@ A small spell pack for **Wicked Island** (adult modding community). Eight spells
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT - see [LICENSE](LICENSE).

@@ -1,15 +1,24 @@
 -- ===========================================================================
--- MODULE: Charm (release v0.34) — the Charm spell (Allure / Illusion): charms a LIVING creature at your aim
--- as a TEMPORARY ally through the game's own servant system (AC_ServantHandler on the player controller).
---   Same verified sequence as Raise the Dead (raise.lua), but the target is ALIVE instead of a corpse:
---     aim-pick living servant-capable creature -> stock servant cap check (release OUR oldest temp ally when
---     the cap is full; never touch the player's own followers) -> AddNewServantFromActor(target, guid, succ)
---     -> UnsummonServant(guid) -> 'Summon Servant By GUID'(guid, false, out) -> remember guid + wall-clock
---     expiry -> remove the original living creature (the summoned servant is the charmed ally).
---   UNTESTED IN GAME: AddNewServantFromActor on a LIVING actor is the pending probe — every step is logged
---   (`charm: …` lines), including whether the original is still alive / a servant after the summon.
---   Charm.cast(spell)  called from Projectiles.cast for spells with kind == 'charm'
---   Charm.tick()       10 Hz from main tick: expiry of our charmed servants (os.time; paused while a UI is open)
+-- MODULE: Charm (v1.79 — FACTION-FLIP redesign; replaces the v0.34-v0.91 servant-summon version).
+--   User 2026-12-30: "the charmed creature is replaced by a new one, that delay breaks immersion, especially
+--   if you get a creature that is different in color etc with different hp ... if you could simply flip the
+--   faction of a target creature without spawning a new one. that would be golden"
+--
+--   Instead of summoning a substitute servant (which consumed the original and respawned a fresh copy on
+--   expiry), Charm now flips the target creature's own Faction bytes (E_Faction) to Player (0) for
+--   durationSec (30 s). No spawn, no servant token: same actor, same look, same HP.
+--     * BP_HelperFunctions:GetAttitude(Observer, Target) reads GetFaction_BPI on both -> the attitude is
+--       live: the creature stops seeing the player as an enemy (DT_Relationships row Player is friendly
+--       with Player/Human/FriendlyToPlayer/Slave) and sees the player's enemies (Feral, Werebeast,
+--       Trollkin, Wildling, Demon, IronCreed) as hostile - and those enemies see the Player faction as
+--       hostile, so they fight it.
+--     * On expiry / release / level change the saved Faction / GroupFaction bytes are written back ->
+--       the creature turns on you again (hostile attitude) if you are still around.
+--     * cap spec.maxActive (1); re-charm cooldown spec.recharmCooldownSec (10 s) after expiry; expiry
+--       pauses while a UI is open or in an AC_Sex scene (paused time added back), same as before.
+--     * every step logged `charm: ...` with the raw property values + GetFaction_BPI + TargetIsEnemy_BPI
+--       before/after the flip (the first live run is also the probe for the write).
+--   Entry: Projectiles.cast -> kind == 'charm' -> Charm.cast(spell); Charm.tick() 10 Hz from main.lua.
 -- ===========================================================================
 local WI = WI
 local M = WI.M
@@ -17,29 +26,22 @@ local Host = WI.Host
 local log = WI.log
 local valid, unwrap, idx, obj_name, safe_tostring = Host.valid, Host.unwrap, Host.idx, Host.obj_name, Host.safe_tostring
 local Charm = {}
+local RECHARM_COOLDOWN_SEC = 3.0 -- v1.81: lowered from 10 s (user: "maybe lower cd so i can use it more")
 
--- one per Servant_* token row in DT_Items (same list as raise.lua): only these creature families have a
--- servant class that 'Summon Servant By GUID' can spawn; any other actor would only leave a stuck servant entry.
-local CHARMABLE_TOKENS = { 'Troll', 'Ogre', 'Werewolf', 'Werebear', 'Wereboar', 'Satyr', 'Minotaur', 'Drake',
-  'Nightmare', 'Reaper', 'Archdemon', 'Dragon', 'Slave' }
+-- E_Faction (exports EasySurvivalRPG/Blueprints/Enumerations/E_Faction.json): the enum indices
+local FACTION_NAMES = { [0] = 'Player', [1] = 'Undead', [2] = 'SmallAnimals', [3] = 'Human', [4] = 'Chickens',
+  [5] = 'Pigs', [6] = 'Feral', [7] = 'Werebeast', [8] = 'Trollkin', [9] = 'Dragon', [10] = 'Wildling',
+  [11] = 'Demon', [12] = 'FriendlyToPlayer', [13] = 'Slave', [14] = 'IronCreed' }
+local PLAYER_FACTION = 0
+
+local function fname_of(n)
+  if n == nil then return '?' end
+  return string.format('%s(%s)', FACTION_NAMES[n] or '?', tostring(n))
+end
 
 local function short_name(a)
   local s = tostring(obj_name(a))
   return (s:match('^(%S+)') or s)
-end
-local function class_name(a)
-  local okc, c = pcall(function() return a:GetClass() end)
-  if okc and c ~= nil and valid(c) then return tostring(obj_name(c)) end
-  return ''
-end
-local function is_charmable(a)
-  if not valid(a) then return false end
-  local toks = (WI.Registry and WI.Registry.RAISABLE_TOKENS) or CHARMABLE_TOKENS
-  local txt = tostring(short_name(a)) .. ' ' .. class_name(a)
-  for _, tok in ipairs(toks) do
-    if txt:find(tok, 1, true) ~= nil then return true end
-  end
-  return false
 end
 
 local function tbl_summary(t)
@@ -67,67 +69,225 @@ local function call_bool_fn(obj, fname)
     end
     if v == nil then v = unwrap(ret) end
     if type(v) == 'table' then v = unwrap(idx(v, 'Result')) end
-    return v
+    if type(v) == 'boolean' then return v end
   end
   local ok2, ret2 = pcall(function() return obj[fname](obj) end)
-  if ok2 then return unwrap(ret2) end
-  return nil
-end
-
-local function read_summoned(sh)
-  local ok, ret = pcall(function() return sh:GetSummonedCount() end)
-  if ok then return tonumber(unwrap(ret)) end
-  return nil
-end
-
-local function read_max_servants(sh)
-  local mo = {}
-  local ok = pcall(function() sh:GetMaxServants(mo) end)
-  if not ok then return nil end
-  local n = tonumber(unwrap(idx(mo, 'MaxServants')))
-  if n == nil then
-    for _, v in pairs(mo) do n = tonumber(unwrap(v)); if n then break end end
+  if ok2 then
+    local v = unwrap(ret2)
+    if type(v) == 'boolean' then return v end
   end
-  return n
-end
-
-local function servant_handler(player)
-  if not valid(player) then return nil end
-  local pc = unwrap(Host.call_first(player, { 'GetController' }))
-  if not valid(pc) then pc = unwrap(idx(player, 'Controller')) end
-  if not valid(pc) then return nil end
-  return Host.get_comp(pc, 'AC_ServantHandler')
+  return nil
 end
 
 local function say(player, text, secs)
   pcall(function() Host.hint(player, text, secs or 3.0) end)
 end
 
--- end one of OUR temporary charmed servants: unsummon + remove its token (never touches the player's followers)
-local function expire_entry(e, why)
-  local sh, guid = e.sh, e.guid
-  local un, ri = {}, {}
-  local okU, okR = false, false
-  if sh and valid(sh) then
-    okU = pcall(function() sh:UnsummonServant(guid, un) end)
-    okR = pcall(function() sh:RemoveServantItem(guid, ri) end)
-  end
-  log(string.format('charm: %s %s - UnsummonServant ok=%s %s | RemoveServantItem ok=%s %s', tostring(why), tostring(e.name),
-    tostring(okU), tbl_summary(un), tostring(okR), tbl_summary(ri)))
-end
-
--- release our oldest charmed creature to make room at the stock servant cap (caller frees the slot)
-function Charm.release_oldest()
-  local list = M.charms
-  if list ~= nil and #list > 0 then
-    local old = table.remove(list, 1)
-    expire_entry(old, 'released')
-    return old
+-- byte enum value (number / numeric string / 'E_Faction::NewEnumeratorN') -> enum index or nil
+local function enum_to_int(v)
+  local u = unwrap(v)
+  if type(u) == 'number' then return math.floor(u) end
+  if type(u) == 'string' then
+    local n = tonumber(u)
+    if n ~= nil then return math.floor(n) end
+    local ne = u:match('NewEnumerator(%d+)')
+    if ne ~= nil then
+      ne = tonumber(ne)
+      if ne <= 4 then return ne end -- E_Faction: NewEnumerator0..3 = 0..3, NewEnumerator5..15 = 4..14
+      return ne - 1
+    end
   end
   return nil
 end
 
--- aim pick: the LIVING, charmable creature closest to the camera-ray aim point (same scoring as raise.lua)
+-- raw property read/write of the Faction bytes (E_Faction)
+local function read_prop_num(a, prop)
+  local n = nil
+  pcall(function()
+    local v = idx(a, prop)
+    if v ~= nil then n = enum_to_int(v) end
+  end)
+  return n
+end
+
+local function write_prop_num(a, prop, n)
+  if a == nil or prop == nil or n == nil then return false end
+  local ok = pcall(function() a[prop] = n end)
+  return ok
+end
+
+-- faction through the character's own GetFaction_BPI(out Faction)
+local function read_faction_bpi(a)
+  if not valid(a) then return nil end
+  local f = nil
+  pcall(function()
+    local o = {}
+    local r = a['GetFaction_BPI'](a, o)
+    local v = unwrap(idx(o, 'Faction'))
+    if v == nil then v = r end
+    f = enum_to_int(v)
+  end)
+  return f
+end
+
+-- TargetIsEnemy_BPI(TargetActor, out Result) -> bool / nil
+local function ask_enemy(who, whom)
+  if not (valid(who) and valid(whom)) then return nil end
+  local out = {}
+  local ok, ret = pcall(function() who:TargetIsEnemy_BPI(whom, out) end)
+  if ok then
+    local v = unwrap(idx(out, 'Result'))
+    if v == nil then v = unwrap(ret) end
+    if type(v) == 'boolean' then return v end
+  end
+  return nil
+end
+
+local function read_target_name(a)
+  if not valid(a) then return 'nil' end
+  for _, fname in ipairs({ 'GetTargetActor', 'Get Target' }) do
+    local out = {}
+    local ok, ret = pcall(function() return a[fname](a, out) end)
+    if ok then
+      local t = unwrap(idx(out, 'Target'))
+      if not valid(t) then t = unwrap(ret) end
+      if valid(t) then return tostring(obj_name(t)) end
+    end
+  end
+  return 'none'
+end
+
+local function clear_target(a)
+  local o1, o2 = {}, {}
+  local ok1 = pcall(function() a:ClearTargetActor_BPI(o1) end)
+  local ok2 = pcall(function() a:ClearThreatActor_BPI(o2) end)
+  return ok1, ok2
+end
+
+-- v1.80 (live v1.79 run: "if it's already attacked you, there seems to be a delay before it stops attacking
+-- you" / "unless there's another creature to attack it keeps attacking you" / "cross-faction works better than
+-- two creatures of the same faction"; user: "maybe clear aggro as part of the chain"): the nudge chain -
+-- 1) clear aggro (ClearTargetActor_BPI + ClearThreatActor_BPI), 2) find the nearest Player-enemy creature
+-- (TargetIsEnemy_BPI(charmed, cand) == true) within nudgeRadius of the charmed creature, 3)
+-- AssignTarget + ForceSetTarget + AlertLocation on it. Runs on cast and every nudgeIntervalSec while charmed
+-- whenever the creature's current target is not already a valid enemy (e.g. still the player or nobody).
+local function current_target_actor(a)
+  if not valid(a) then return nil end
+  for _, fname in ipairs({ 'GetTargetActor', 'Get Target' }) do
+    local out = {}
+    local ok, ret = pcall(function() return a[fname](a, out) end)
+    if ok then
+      local t = unwrap(idx(out, 'Target'))
+      if not valid(t) then t = unwrap(ret) end
+      if valid(t) then return t end
+    end
+  end
+  return nil
+end
+
+local function find_nudge_enemy(charmed, tloc, radius)
+  if tloc == nil then return nil, nil, 0, 0 end
+  local okA, arr = pcall(FindAllOf, 'BP_UAI_Base_C')
+  if not (okA and type(arr) == 'table') then return nil, nil, 0, 0 end
+  local player = M.player
+  local best, bestD, scanned, enemySeen = nil, nil, 0, 0
+  for _, cand0 in ipairs(arr) do
+    local cand = unwrap(cand0)
+    if valid(cand) and cand ~= charmed and cand ~= player then
+      scanned = scanned + 1
+      if call_bool_fn(cand, 'Is Dead') ~= true and ask_enemy(charmed, cand) == true then
+        enemySeen = enemySeen + 1
+        local l = Host.get_player_loc(cand)
+        if l ~= nil then
+          local dx, dy, dz = l.X - tloc.X, l.Y - tloc.Y, l.Z - tloc.Z
+          local d = math.sqrt(dx * dx + dy * dy + dz * dz)
+          if d <= radius and (bestD == nil or d < bestD) then best, bestD = cand, d end
+        end
+      end
+    end
+  end
+  return best, bestD, scanned, enemySeen
+end
+
+-- returns true when an enemy was assigned, false when nothing to do / no enemy
+local function nudge_entry(e, reason)
+  local t = e and e.target or nil
+  local player = M.player
+  if not (valid(t) and valid(player)) then return false end
+  local cur = current_target_actor(t)
+  if cur ~= nil and cur ~= player and ask_enemy(t, cur) == true then
+    -- already fighting a valid enemy
+    return false
+  end
+  -- 1) clear aggro (target + threat) - part of the chain
+  local okC, okH = clear_target(t)
+  -- 2) nearest Player-enemy creature within radius
+  local tloc = Host.get_player_loc(t) or Host.get_player_loc(player)
+  local radius = tonumber(e.nudgeRadius) or 3000.0
+  local best, bestD, scanned, enemySeen = find_nudge_enemy(t, tloc, radius)
+  if best == nil then
+    local nowName = current_target_actor(t)
+    local msg = string.format('charm: nudge (%s) %s - no enemy within %.0f cm (scanned %d, enemy-seen %d; aggro cleared=%s/%s) -> target now=%s',
+      tostring(reason), tostring(e.name), radius, scanned, enemySeen, tostring(okC), tostring(okH),
+      nowName ~= nil and tostring(obj_name(nowName)) or 'none')
+    if e.lastNudgeMsg ~= msg then e.lastNudgeMsg = msg; log(msg) end
+    return false
+  end
+  -- 3) assign / force the new target + alert at its location
+  local how = {}
+  local ok1 = pcall(function() t:AssignTarget(best) end)
+  how[#how + 1] = 'AssignTarget=' .. tostring(ok1)
+  local ok2 = pcall(function() t:ForceSetTarget(best) end)
+  how[#how + 1] = 'ForceSetTarget=' .. tostring(ok2)
+  local bl = Host.get_player_loc(best)
+  local ok3 = false
+  if bl ~= nil then ok3 = pcall(function() t:AlertLocation({ X = bl.X, Y = bl.Y, Z = bl.Z }) end) end
+  how[#how + 1] = 'AlertLocation=' .. tostring(ok3)
+  local after = current_target_actor(t)
+  local msg = string.format('charm: nudge (%s) %s -> enemy %s (dist=%.0f; clear=%s/%s; %s) -> target now=%s', tostring(reason),
+    tostring(e.name), tostring(obj_name(best)), bestD or -1, tostring(okC), tostring(okH), table.concat(how, ','),
+    after ~= nil and tostring(obj_name(after)) or 'none')
+  if e.lastNudgeMsg ~= msg then e.lastNudgeMsg = msg; log(msg) end
+  return true
+end
+
+-- diagnostic line while charmed: current target, attitude vs player + nearest peer creature
+local function status_entry(e)
+  local t = e and e.target or nil
+  local player = M.player
+  if not (valid(t) and valid(player)) then return end
+  local cur = current_target_actor(t)
+  local tloc = Host.get_player_loc(t)
+  local peer, peerD, peerFac, peerEnemy = nil, nil, nil, nil
+  if tloc ~= nil then
+    local okA, arr = pcall(FindAllOf, 'BP_UAI_Base_C')
+    if okA and type(arr) == 'table' then
+      for _, cand0 in ipairs(arr) do
+        local cand = unwrap(cand0)
+        if valid(cand) and cand ~= t and cand ~= player then
+          local l = Host.get_player_loc(cand)
+          if l ~= nil then
+            local dx, dy, dz = l.X - tloc.X, l.Y - tloc.Y, l.Z - tloc.Z
+            local d = math.sqrt(dx * dx + dy * dy + dz * dz)
+            if d <= 2500.0 and (peerD == nil or d < peerD) then peer, peerD = cand, d end
+          end
+        end
+      end
+    end
+  end
+  if peer ~= nil then
+    peerFac = read_prop_num(peer, 'Faction')
+    peerEnemy = ask_enemy(t, peer)
+  end
+  log(string.format('charm: status %s target=%s | TargetIsEnemy(t->player)=%s | nearest=%s fac=%s TargetIsEnemy(t->nearest)=%s dist=%s',
+    tostring(e.name), cur ~= nil and tostring(obj_name(cur)) or 'none', tostring(ask_enemy(t, player)),
+    peer ~= nil and tostring(obj_name(peer)) or 'none', fname_of(peerFac), tostring(peerEnemy),
+    peerD ~= nil and string.format('%.0f', peerD) or '-'))
+end
+
+-- pick the living creature nearest the camera-ray aim (any living UAI creature can be charmed now - no
+-- servant-token requirement since nothing is summoned). Skips: dead, own followers/servants, the creature
+-- we are already charming, and creatures still in the post-charm cooldown.
 local function pick_aim_living(player)
   local aimPoint, hit, camDir = Host.trace_camera_aim(player, 4000.0)
   if aimPoint == nil or camDir == nil then return nil end
@@ -136,11 +296,23 @@ local function pick_aim_living(player)
   local okA, arr = pcall(FindAllOf, 'BP_UAI_Base_C')
   if not (okA and type(arr) == 'table') then return nil end
   local best, bestScore, bestInfo = nil, nil, nil
+  local blockedName, blockedScore = nil, nil
+  local now = os.time()
   for _, cand in ipairs(arr) do
     local a = unwrap(cand)
     if valid(a) and a ~= player then
       local dead = call_bool_fn(a, 'Is Dead')
-      if dead ~= true and is_charmable(a) then
+      local inuse = false
+      if M.charms ~= nil then
+        for _, e in ipairs(M.charms) do
+          if e.target == a then inuse = true; break end
+        end
+      end
+      local cooling = false
+      if M.charmCooldown ~= nil and M.charmCooldown[a] ~= nil then
+        if now < M.charmCooldown[a] then cooling = true else M.charmCooldown[a] = nil end
+      end
+      if not inuse and dead ~= true and call_bool_fn(a, 'Is Entity Servant') ~= true and call_bool_fn(a, 'GetIsFollower') ~= true then
         local loc = Host.get_player_loc(a)
         if loc ~= nil then
           local px, py, pz = loc.X - ploc.X, loc.Y - ploc.Y, loc.Z - ploc.Z
@@ -152,9 +324,13 @@ local function pick_aim_living(player)
             local perp2 = adist * adist - along * along
             local perp = perp2 > 0 and math.sqrt(perp2) or 0
             local score = perp + adist * 0.5
-            if adist <= 1800.0 and (bestScore == nil or score < bestScore) then
-              best, bestScore = a, score
-              bestInfo = string.format('%s (rayDist=%.0f aimDist=%.0f playerDist=%.0f)', short_name(a), perp, adist, pdist)
+            if adist <= 1800.0 then
+              if cooling then
+                if blockedScore == nil or score < blockedScore then blockedName, blockedScore = short_name(a), score end
+              elseif bestScore == nil or score < bestScore then
+                best, bestScore = a, score
+                bestInfo = string.format('%s (rayDist=%.0f aimDist=%.0f playerDist=%.0f)', short_name(a), perp, adist, pdist)
+              end
             end
           end
         end
@@ -162,116 +338,154 @@ local function pick_aim_living(player)
     end
   end
   if best ~= nil then log('charm: aim pick ' .. tostring(bestInfo)) end
-  return best
+  return best, blockedName
 end
 
--- Charm.cast(spell): charm the living creature at the aim into a temporary servant (30 s default)
+-- the Faction byte (and GroupFaction byte) snapshot at cast + restore on end
+local function restore_faction(e)
+  local t = e.target
+  if not valid(t) then return false, 'actor no longer valid' end
+  local back = e.origFaction
+  if back == nil then back = e.origBpi end
+  if back ~= nil then write_prop_num(t, 'Faction', back) end
+  if e.origGroupFaction ~= nil then write_prop_num(t, 'GroupFaction', e.origGroupFaction) end
+  local okc = clear_target(t)
+  local f = read_prop_num(t, 'Faction')
+  local b = read_faction_bpi(t)
+  return true, string.format('Faction=%s GetFaction_BPI=%s ClearTarget=%s TargetIsEnemy(target->player)=%s oldTarget=%s',
+    fname_of(f), fname_of(b), tostring(okc), tostring(ask_enemy(t, M.player)), tostring(read_target_name(t)))
+end
+
+-- end one of OUR charmed creatures: restore its faction bytes (+ re-charm cooldown if alive)
+local function expire_entry(e, why)
+  if e == nil then return end
+  local name = tostring(e.name)
+  if not valid(e.target) then
+    log(string.format('charm: ended (%s) %s - target actor no longer valid (nothing to restore)', tostring(why), name))
+    return
+  end
+  if call_bool_fn(e.target, 'Is Dead') == true then
+    -- v1.83: write the original faction bytes back on the corpse too (so a dead ex-charmed creature is not
+    -- left Player-faction for Raise / loot / other creatures' scans); no re-charm cooldown
+    local back = e.origFaction
+    if back == nil then back = e.origBpi end
+    if back ~= nil then write_prop_num(e.target, 'Faction', back) end
+    if e.origGroupFaction ~= nil then write_prop_num(e.target, 'GroupFaction', e.origGroupFaction) end
+    log(string.format('charm: ended (%s) %s - target died while charmed; faction written back (Faction=%s GetFaction_BPI=%s)',
+      tostring(why), name, fname_of(read_prop_num(e.target, 'Faction')), fname_of(read_faction_bpi(e.target))))
+    return
+  end
+  local ok, note = restore_faction(e)
+  log(string.format('charm: ended (%s) %s - faction restored (%s) %s', tostring(why), name, tostring(ok), tostring(note)))
+  local cd = tonumber(e.recharmSec) or RECHARM_COOLDOWN_SEC
+  if cd > 0 and ok then
+    M.charmCooldown = M.charmCooldown or {}
+    M.charmCooldown[e.target] = os.time() + math.floor(cd + 0.5)
+    log(string.format('charm: %s cannot be re-charmed for %.0fs (cooldown)', name, cd))
+  end
+end
+
+-- used by Raise the Dead at the stock servant cap (raise.lua calls WI.Charm.release_oldest): ends our oldest
+-- charm (restores its faction) to make room
+function Charm.release_oldest()
+  local list = M.charms
+  if list ~= nil and #list > 0 then
+    local old = table.remove(list, 1)
+    expire_entry(old, 'released')
+    return old
+  end
+  return nil
+end
+
+-- Charm.cast(spell): flip the living creature at the aim to the Player faction for durationSec (30 s default)
 function Charm.cast(spell)
   local player = M.player
   if not valid(player) then log('charm: no player'); return end
   local spec = (spell and spell.charm) or {}
   local durationSec = tonumber(spec.durationSec) or 30.0
-
-  -- no separate maxActive (same rule as Raise the Dead): the game's servant cap regulates allies; a new charm
-  -- at a full cap releases OUR oldest raised/charmed ally first - the player's own followers are never touched.
+  local recharmSec = tonumber(spec.recharmCooldownSec) or RECHARM_COOLDOWN_SEC
+  local maxActive = tonumber(spec.maxActive) or 1
   M.charms = M.charms or {}
+  if #M.charms >= maxActive then
+    local cur = M.charms[1]
+    say(player, 'Charm: ' .. tostring(cur and cur.name or 'someone') .. ' is already charmed')
+    log(string.format('charm: refused - already charming %s (%d/%d active)', tostring(cur and cur.name), #M.charms, maxActive))
+    return
+  end
 
-  local target = pick_aim_living(player)
+  local target, blocked = pick_aim_living(player)
   if not (target and valid(target)) then
-    say(player, 'Charm: no living creature at your aim')
-    log('charm: no target (no living charmable creature near the aim)')
+    if blocked ~= nil then
+      say(player, 'Charm: ' .. tostring(blocked) .. ' is still recovering')
+      log('charm: no target - ' .. tostring(blocked) .. ' is cooling down after a previous charm')
+    else
+      say(player, 'Charm: no living creature at your aim')
+      log('charm: no target (no living charmable creature near the aim)')
+    end
     return
   end
   local name = short_name(target)
-
-  local dead = call_bool_fn(target, 'Is Dead')
-  if dead == true then
+  if call_bool_fn(target, 'Is Dead') == true then
     say(player, 'Charm: ' .. name .. ' is already dead')
     log('charm: target ' .. name .. ' is dead (IsDead=true) - use Raise the Dead')
     return
   end
 
-  if not is_charmable(target) then
-    say(player, 'Charm: ' .. name .. ' cannot be charmed')
-    log('charm: skipped ' .. name .. ' (not a creature with a servant bond)')
+  -- snapshot the Faction bytes + read the attitude before the flip
+  local facBefore = read_prop_num(target, 'Faction')
+  local grpBefore = read_prop_num(target, 'GroupFaction')
+  local bpiBefore = read_faction_bpi(target)
+  local enemyBefore = ask_enemy(target, player)
+  local backBefore = ask_enemy(player, target)
+  local oldTgt = read_target_name(target)
+  log(string.format('charm: %s before flip - prop Faction=%s GroupFaction=%s | GetFaction_BPI=%s | TargetIsEnemy(target->player)=%s (player->target)=%s | old target=%s',
+    name, fname_of(facBefore), fname_of(grpBefore), fname_of(bpiBefore), tostring(enemyBefore), tostring(backBefore), tostring(oldTgt)))
+  if bpiBefore == PLAYER_FACTION then
+    say(player, 'Charm: ' .. name .. ' is already on your side')
+    log('charm: skipped ' .. name .. ' - already Player faction')
     return
   end
 
-  local sh = servant_handler(player)
-  if not valid(sh) then log('charm: AC_ServantHandler not found'); return end
-
-  local cnt = read_summoned(sh)
-  local maxN = read_max_servants(sh)
-  while cnt ~= nil and maxN ~= nil and cnt >= maxN do
-    local old = Charm.release_oldest()
-    if old == nil and WI.Raise and WI.Raise.release_oldest then old = WI.Raise.release_oldest() end
-    if old == nil then break end
-    cnt = cnt - 1
-    if cnt < 0 then cnt = 0 end
-  end
-  if cnt ~= nil and maxN ~= nil and cnt >= maxN then
-    say(player, string.format('Charm: no free servant slot (%d/%d)', cnt, maxN))
-    log(string.format('charm: rejected - no free servant slot (%d/%d); existing followers untouched', cnt, maxN))
+  -- flip to the Player faction (Faction + GroupFaction bytes)
+  local w1 = write_prop_num(target, 'Faction', PLAYER_FACTION)
+  local w2 = write_prop_num(target, 'GroupFaction', PLAYER_FACTION)
+  local facAfter = read_prop_num(target, 'Faction')
+  local grpAfter = read_prop_num(target, 'GroupFaction')
+  local bpiAfter = read_faction_bpi(target)
+  local clrT, clrH = clear_target(target)
+  local enemyAfter = ask_enemy(target, player)
+  local backAfter = ask_enemy(player, target)
+  local okFlip = (bpiAfter == PLAYER_FACTION) or (bpiAfter == nil and facAfter == PLAYER_FACTION)
+  log(string.format('charm: %s after flip - write Faction=%s GroupFaction=%s | prop Faction=%s GroupFaction=%s | GetFaction_BPI=%s | TargetIsEnemy(target->player)=%s (player->target)=%s | ClearTarget=%s ClearThreat=%s -> %s',
+    name, tostring(w1), tostring(w2), fname_of(facAfter), fname_of(grpAfter), fname_of(bpiAfter),
+    tostring(enemyAfter), tostring(backAfter), tostring(clrT), tostring(clrH), okFlip and 'FLIPPED' or 'FLIP FAILED'))
+  if not okFlip then
+    write_prop_num(target, 'Faction', facBefore or bpiBefore)
+    write_prop_num(target, 'GroupFaction', grpBefore)
+    say(player, 'Charm: ' .. name .. ' resisted the charm')
+    log('charm: faction flip FAILED for ' .. name .. ' - originals restored, no charm applied')
     return
   end
 
-  log(string.format('charm: target %s living (IsDead=%s IsEntityServant=%s class=%s)', name, safe_tostring(dead),
-    safe_tostring(call_bool_fn(target, 'Is Entity Servant')), class_name(target)))
-
-  -- 1) register the living creature as a servant definition (+ token), the handler marks it summoned
-  local guidOut, succOut = {}, {}
-  local okA, errA = pcall(function() sh:AddNewServantFromActor(target, guidOut, succOut) end)
-  if not (okA and type(succOut) == 'table' and succOut.Success == true and type(guidOut) == 'table' and next(guidOut) ~= nil) then
-    say(player, 'Charm: ' .. name .. ' resists the charm')
-    log('charm: AddNewServantFromActor(living) failed for ' .. name .. ' ok=' .. tostring(okA) .. ' err=' .. tostring(errA)
-      .. ' guid=' .. tbl_summary(guidOut) .. ' out=' .. tbl_summary(succOut))
-    return
-  end
-  local gil = tostring(guidOut.A)
-
-  -- 2) toggle the flag off, then summon for real (the game's own spawn -> real ally in the servant UI)
-  local unOut = {}
-  pcall(function() sh:UnsummonServant(guidOut, unOut) end)
-  local sumOut = {}
-  local okS, errS = pcall(function() sh['Summon Servant By GUID'](sh, guidOut, false, sumOut) end)
-  if not (okS and type(sumOut) == 'table' and sumOut.Success == true) then
-    local riOut, rmOut, un2 = {}, {}, {}
-    pcall(function() sh:RemoveServantItem(guidOut, riOut) end)
-    local okRm = pcall(function() sh:RemoveServant(guidOut, rmOut) end)
-    pcall(function() sh:UnsummonServant(guidOut, un2) end)
-    local cntAfter = read_summoned(sh)
-    say(player, 'Charm: ' .. name .. ' cannot be charmed')
-    log('charm: summon failed for ' .. name .. ' ok=' .. tostring(okS) .. ' err=' .. tostring(errS)
-      .. ' out=' .. tbl_summary(sumOut) .. ' CleanupItem=' .. tbl_summary(riOut)
-      .. ' RemoveServant ok=' .. tostring(okRm) .. ' ' .. tbl_summary(rmOut) .. ' count=' .. tostring(cntAfter))
-    return
-  end
-
-  -- 3) remember our temporary servant (wall-clock expiry os.time, like raise.lua)
-  local spawned = sumOut.SpawnedActor
-  M.charms[#M.charms + 1] = {
-    guid = guidOut, sh = sh, name = name,
-    expireAt = os.time() + math.floor(durationSec + 0.5),
-    expireIn = durationSec,
-    spawned = spawned,
+  local entry = {
+    target = target, name = name,
+    expireAt = os.time() + math.floor(durationSec + 0.5), expireIn = durationSec,
+    origFaction = facBefore, origGroupFaction = grpBefore, origBpi = bpiBefore,
+    recharmSec = recharmSec,
+    nudgeRadius = tonumber(spec.nudgeRadius) or 3000.0,
+    nudgeIntervalSec = tonumber(spec.nudgeIntervalSec) or 1.0,
+    statusLogSec = tonumber(spec.statusLogSec) or 2.0,
   }
-
-  -- 4) the charm took: the summoned servant is the charmed ally. The original living creature is still in the
-  -- world and hostile -> log its state, then remove it (config removeOriginal = false to keep it for probing).
-  local stillAlive = valid(target) and call_bool_fn(target, 'Is Dead') ~= true
-  if stillAlive then
-    log(string.format('charm: original %s still alive after summon (IsEntityServant=%s)', name,
-      safe_tostring(call_bool_fn(target, 'Is Entity Servant'))))
-    if spec.removeOriginal ~= false then
-      local okD, errD = pcall(function() target:K2_DestroyActor() end)
-      if not okD then okD, errD = pcall(function() target:DestroyActor() end) end
-      log('charm: original removed ok=' .. tostring(okD) .. ' err=' .. tostring(errD))
-    end
-  end
+  M.charms[#M.charms + 1] = entry
 
   say(player, string.format('Charmed: %s (%ds)', name, math.floor(durationSec + 0.5)))
-  log(string.format('charm: OK %s -> temporary servant guid.A=%s %.0fs (charmed %d/%s active, cap %s) spawned=%s',
-    name, gil, durationSec, #M.charms, tostring(cnt ~= nil and (cnt + 1) or '?'), tostring(maxN), tostring(spawned ~= nil)))
+  log(string.format('charm: OK %s -> Faction flipped to %s for %.0fs (charmed %d/%d active; same actor - no spawn, HP kept)',
+    name, fname_of(bpiAfter or facAfter), durationSec, #M.charms, maxActive))
+  -- v1.80 nudge chain: clear aggro again (the flip's clear can be raced by a queued attack) + force a nearby enemy
+  pcall(nudge_entry, entry, 'cast')
+  local nsec = tonumber(spec.nudgeIntervalSec) or 1.0
+  entry.nextNudgeAt = os.time() + math.max(1, math.floor(nsec + 0.5))
+  entry.nextStatusAt = os.time() + 1
   if WI.Events and WI.Events.emit then WI.Events.emit('cast', { spellId = spell and spell.id or 'charm', target = name }) end
 end
 
@@ -289,10 +503,7 @@ local function ui_input_open()
   return false
 end
 
--- v0.35 (user: "when i used dialogue to start a scene, the werewolf disappeared part way through it"):
--- also pause expiry while the player is IN AN ADULT SCENE (AC_Sex component on the player:
--- 'Is Having Sex' -> Result, 'Is In A Scene ' [trailing space in the BP name] -> Runtime Scene Running);
--- the UI check alone only covered the dialogue before the scene started.
+-- also pause expiry while the player is IN AN ADULT SCENE (AC_Sex component on the player or the controller)
 local function scene_comp(player)
   if not (player and valid(player)) then return nil end
   local c = Host.get_comp(player, 'AC_Sex')
@@ -319,8 +530,8 @@ local function in_scene(player)
   return false
 end
 
--- Charm.tick(): expire our charmed servants (unsummon + remove token); paused while a UI is open or
--- the player is in a scene, and the paused time is added back to expireAt when it resumes
+-- Charm.tick(): expire our charmed creatures (restore faction + cooldown); paused while a UI is open or the
+-- player is in a scene, and the paused time is added back to expireAt when it resumes
 function Charm.tick()
   local list = M.charms
   if list == nil or #list == 0 then return end
@@ -344,14 +555,57 @@ function Charm.tick()
   end
   local keep = {}
   for _, e in ipairs(list) do
-    if now >= e.expireAt then
+    -- v1.82 (user 2026-12-30: "just lower cd so i dont have to dodge for 30s if the charm gets one-shot"):
+    -- when the charmed creature DIES (or vanishes) end the charm at once and free the slot - no waiting for
+    -- the 30 s timer (before, the dead target kept the cap occupied until expireAt; `already charming X`).
+    local t = e.target
+    local alive = valid(t) and call_bool_fn(t, 'Is Dead') ~= true
+    if not alive then
+      local why = valid(t) and 'died' or 'gone'
+      expire_entry(e, why)
+      if M.player and valid(M.player) then
+        say(M.player, tostring(e.name) .. (why == 'died' and ' has fallen - you can charm again' or ' is gone - you can charm again'), 2.5)
+      end
+    elseif now >= e.expireAt then
       expire_entry(e, 'expired')
       if M.player and valid(M.player) then say(M.player, tostring(e.name) .. ' shakes off the charm', 2.5) end
     else
       keep[#keep + 1] = e
+      -- v1.80: periodic nudge (clear aggro + force nearest enemy) + diagnostic status line
+      if e.nextNudgeAt == nil then e.nextNudgeAt = now + 1 end
+      if now >= e.nextNudgeAt then
+        local nsec = tonumber(e.nudgeIntervalSec) or 1.0
+        e.nextNudgeAt = now + math.max(1, math.floor(nsec + 0.5))
+        pcall(nudge_entry, e, 'tick')
+      end
+      local ssec = tonumber(e.statusLogSec) or 2.0
+      if ssec > 0 then
+        if e.nextStatusAt == nil then e.nextStatusAt = now + 1 end
+        if now >= e.nextStatusAt then
+          e.nextStatusAt = now + math.max(1, math.floor(ssec + 0.5))
+          pcall(status_entry, e)
+        end
+      end
     end
   end
   M.charms = keep
+end
+
+-- called from main.lua when the player actor is re-created (level/area transition): restore the faction of any
+-- tracked creature still valid and reset the list (nothing is left summoned - there is no summon any more)
+function Charm.on_level_change(player)
+  local list = M.charms
+  if list == nil or #list == 0 then M.charms = {}; M.charmPauseAt = nil; return end
+  for _, e in ipairs(list) do
+    if valid(e.target) then
+      local ok, note = restore_faction(e)
+      log(string.format('charm: level change - restored faction on %s ok=%s %s', tostring(e.name), tostring(ok), tostring(note)))
+    end
+  end
+  log(string.format('charm: level/player change - cleared %d charmed creature(s)', #list))
+  M.charms = {}
+  M.charmCooldown = {}
+  M.charmPauseAt = nil
 end
 
 return Charm

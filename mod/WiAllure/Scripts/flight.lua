@@ -383,6 +383,9 @@ function Flight.loop()
   local targetVz = 0.0
   if hs > 40.0 then targetVz = hs * math.tan(math.rad(pitch)) end
   -- Space (jump input events) = climb even while hovering
+  -- v1.29 (post-2026-12-29-update: the IA_PlayerJump function hooks no longer register -> "flight: jump-input hook
+  -- registered=false" -> Space did nothing): poll the SpaceBar key directly as a fallback
+  if key_down(player, 'SpaceBar') then S.climbUntilTick = (M.ticks or 0) + 1 end
   if (M.ticks or 0) <= S.climbUntilTick then targetVz = math.max(targetVz, 600.0) end
   -- v0.17: LeftControl held = descend (LeftAlt is IA_PlayerDodge on foot -> conflicted with the dodge/roll input)
   if key_down(player, 'LeftControl') then targetVz = math.min(targetVz, AUTO_LAND_ALT_SPEED) end

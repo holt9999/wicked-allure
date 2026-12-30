@@ -1,31 +1,39 @@
-# Wicked Allure — Basic Magic (v0.36.0-alpha)
+# Wicked Allure - v1.92.0-alpha (Spell Deck)
 
-First public alpha of the lean **Wicked Allure** spell pack for Wicked Island.
+Second public alpha. The 8-spell "Basic Magic" pack grew into the **Spell Deck** release: 12 sigils, a card-hand UI, and big reworks of Charm, Feast and the stealth kit.
 
-## What's included alpha
+## What's new since v0.36.0-alpha
 
-- **8 spells + 1 sword:** Fireball, Storm Bolt, Frost Bolt, Drain Life, Tentacle Bloom, Raise the Dead, Charm, Flight, Graverobber (greatsword).
-- **Casting:** equip a spell item and left-click. Open-hand casting animation; projectile spells fire a 3-bolt burst per swing, synced to the attack animation via a hand-reach gate (short 0.55 s fallback when no swing plays).
-- **Aiming:** projectiles aim at what the crosshair is actually on (camera-ray trace), and while casting/moving your character turns toward your aim (backpedal, strafe, forward; dodge/roll keeps the game's facing).
-- **Raise the Dead / Charm:** temporary allies for 30 s; expiry pauses while a dialogue/UI or an adult scene is running, and paused time is added back afterwards.
-- **Charm:** works on living follower-capable creatures (werewolf, werebear, wereboar, satyr, minotaur, troll, ogre, drake, nightmare, reaper, archdemon, dragon). Non-follower NPCs refuse cleanly ("cannot be charmed").
-- **Aluring Staff** scene ability works on raised and charmed allies (the vanilla staff is untouched).
-- **Artificer's Bench recipes** for all eight spells and Graverobber, accessory-tier materials (Crystal, Black Steel Ingot, Resin, + themed reagent), 20 s, 1000–1500 XP. Items are also in the cheat menu.
-- **Icons:** Fireball (red thermometer), Storm Bolt (energy), etc. Items are presented as spells, not staffs (mesh hidden while held).
+- **Spell Deck + sigils** (replaces equipping spell items directly): open the deck, drag a card to a hotbar slot to conjure its sigil, select the slot and left-click to cast. Drag a sigil back into your pack and its card returns to the deck.
+- **Right-click cast from the deck** for utility spells - Feast, Veil, Mend, Return Home, Tentacle Bloom - straight from the open deck, no hotbar slot needed. Combat spells and Flight stay hotbar-only.
+- **4 new spells (12 total):** **Return Home** (teleport to your bed at home, or the nearest area exit), **Feast** (burst heal + Demon burger & Deathbread buffs + clears tiredness + fills hunger; heals you and nearby followers), **Mend** (4 hammer strikes, one-time +50% max durability repair for every damaged item you carry), **Veil** (out-of-combat stealth: hides you, muffles footsteps, pacifies enemies within 25 m, breaks on hit / attack / other spell / locked chest).
+- **Charm rework:** faction flip on the same creature - it turns on its own kind for 30 s and fights for you, then its faction is restored. Works on any living creature; 3 s re-charm cooldown; if the charmed creature dies the slot frees immediately.
+- **Dropped sigils** are removed from the ground and go back to your deck.
+- **Warmage gear** (Top / Legs / Boots / Gloves - mage look + Velyra-style stats) and the **Familiar** companion Fireball (F10) for human followers.
+- **Aim facing** (F7): your body follows the crosshair while a spell is in hand.
+- **Sleeping in a bed** clears the Feast food buffs and resets Feast's cooldown, so a fresh Feast can be served right after resting.
+
+## Parked for now
+
+- Isabell follower look (F6) - parked (may return as part of an NPC pak).
+- Mend sit-down animation - parked; Mend channels standing.
+- Harvest - not included in this release.
+- Lab/test hotkeys (F5, F8) are not bound in the public build.
 
 ## Install
 
-- **Slate Mod Manager:** Import `WiAllure-0.36.0-alpha-smm.zip` → switch on → Launch modded.
-- **Manual:** extract `WiAllure-0.36.0-alpha-manual.zip` into the Wicked Island folder; `WickedIsland\Binaries\Win64\ue4ss\Mods\WiAllure\` appears under it.
+- **Slate Mod Manager:** Import `WiAllure-1.92.0-alpha-smm.zip` -> switch on -> Launch modded.
+- **Manual:** extract `WiAllure-1.92.0-alpha-manual.zip` into the Wicked Island folder; `WickedIsland\Binaries\Win64\ue4ss\Mods\WiAllure\` appears under it.
 
-Requires UE4SS 4.0.0+. Do not enable `WiMagicTest` / `WiEditorPatch` at the same time.
+Requires UE4SS 4.0.0+. Standalone build - don't run another copy of this mod at the same time.
 
 ## Known quirks
 
-- Saving during an active Raise/Charm can leave the ally's servant token in your inventory as a permanent one.
-- Non-follower NPCs (named townsfolk, wererats) cannot be charmed.
+- Saving while a Raise the Dead ally is active can leave its servant token in your pack as a permanent one.
+- Raise the Dead / Charm allies end when you change areas.
+- Charmed creatures are friendly to you (your attacks don't hurt them) - intended.
 - Flight has no swing animation; fires after the 0.55 s fallback.
-- Alpha build — expect tuning.
+- Feast does not grant the game's "Well Rested" sleep buff (the bed's own rest system does that).
 
 ## Feedback
 

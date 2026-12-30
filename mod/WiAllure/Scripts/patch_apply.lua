@@ -332,6 +332,10 @@ conv = function(ctx, j, old, field_key, depth)
     -- No old value to inspect: only convert when the field kind is unambiguous.
     local base = tostring(field_key or ''):gsub('_%d+_[0-9A-Fa-f]+$', '')
     if base == 'TagName' or base == 'ID' or base == 'RowName' or base == 'Key' then return FName(j), nil end
+    -- v0.95: FSoftObjectPath struct fields inside mesh map values (DT_Items SkeletalMeshes / StaticMeshes):
+    -- AssetPathName is an FName, SubPathString a plain string (Warmage gear clones override SkeletalMeshes)
+    if base == 'AssetPathName' then return FName(j), nil end
+    if base == 'SubPathString' then return j, nil end
     if tostring(j):match('^E_[%w_]+::') then
       local ev = lookup_enum(field_key, j)
       if ev ~= nil then return ev, nil end
@@ -356,6 +360,18 @@ conv = function(ctx, j, old, field_key, depth)
     local obj = resolve_object(j)
     if obj == nil then return nil, 'object not found: ' .. tostring(rawget(j, 'ObjectPath')) end
     return obj, nil
+  end
+  -- v0.97: FGameplayTagContainer (DT_Items ItemTags) — FModel exports it as a plain array of tag strings; the
+  -- runtime property is a struct { GameplayTags = TArray<FGameplayTag{ TagName = FName }> }. Convert to that shape
+  -- so tag edits (e.g. Warmage gear's own "Warmage" set tag instead of the inherited Nomads tag) can apply.
+  if tostring(field_key or ''):match('^ItemTags_') ~= nil then
+    local tags = {}
+    for i = 1, #j do
+      local t = rawget(j, i)
+      if type(t) ~= 'string' then return nil, 'ItemTags[' .. tostring(i) .. ']: expected a tag string' end
+      tags[i] = { TagName = FName(t) }
+    end
+    return { GameplayTags = tags }, nil
   end
 
   local is_array = getmetatable(j) == ARRAY_MT

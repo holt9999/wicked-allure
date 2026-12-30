@@ -36,6 +36,9 @@ local SPELL_LIGHTS = {
   sanguine_lance = lt(0.85, 0.07, 0.09, 2.25, 288),
   reanimate      = lt(0.35, 0.95, 0.40, 2.5, 300),
   frost_snare    = lt(0.45, 0.80, 1.00, 2.25, 294),
+  tentacle       = lt(0.30, 0.85, 0.45, 2.25, 294),
+  charm          = lt(0.95, 0.45, 0.75, 2.25, 294),
+  flight         = lt(0.55, 0.85, 1.00, 2.50, 312),
 }
 -- per-school lights = STAFF MODE (school staff in hand)
 local SCHOOL_LIGHTS = {

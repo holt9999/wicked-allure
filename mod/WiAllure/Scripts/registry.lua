@@ -62,9 +62,15 @@ Registry.SPELLS = {
     -- v0.31 (user: pressing movement while casting makes the cast animation face sideways): while a cast is
     -- active (armed or hand still out) the aim-turn now also runs for any other movement (strafe/forward) at
     -- turnLockRate up to turnLockMaxSpeed (dodge/roll bursts are faster and keep the game's facing).
-    cast = { hand = 'hand_l', reachOn = 45.0, reachOff = 32.0, wantedTtlTicks = 200, turnRate = 900.0, turnMaxSpeed = 40.0,
+    cast = { hand = 'hand_l', reachOn = 45.0, reachOff = 32.0, wantedTtlTicks = 200, turnRate = 450.0, turnMaxSpeed = 40.0,
              turnBackpedalMaxSpeed = 700.0, turnBackpedalMinDot = -0.2, turnBackpedalRate = 1400.0,
-             turnLockRate = 1800.0, turnLockMaxSpeed = 1000.0 },
+             turnLockRate = 1800.0, turnLockMaxSpeed = 1000.0,
+             minIntervalSec = 0.9, -- v0.44: hard cast cadence cap (new cast can't start within 0.9 s of the last release)
+             turnMaxAngle = 90.0, -- v0.45: don't pirouette the character on a click if the aim is more than 90 deg off
+             faceGateDeg = 0.0, -- v0.48: DISABLED - the game faces the character toward movement keys and shots go to the crosshair (same as patched bows); 0 = no facing gate
+             swingBufferSec = 0.3, -- v0.46: extra cooldown after the swing montage completes (hand back down)
+             aimFace = true, -- v0.82: engine aim facing (bUseControllerRotationYaw=true while a spell is in hand; F7 toggles live)
+             aimFaceMaxSpeed = 700.0 }, -- v0.82: aim facing skipped above this speed (dodge/roll bursts keep the roll facing)
   },
   meteor = {
     id = 'meteor',
@@ -319,10 +325,11 @@ Registry.SPELLS = {
     poseMontage = false,
     flySpeed = 1000.0,
   },
-  -- v0.34: Charm — Allure / Illusion. Charms a LIVING creature at your aim into a temporary ally through the
-  -- game's own servant system (charm.lua, same verified sequence as Raise the Dead); works on the creature
-  -- families that have a servant class (werewolf, satyr, minotaur, ...). Not a projectile. 30 s duration.
-  -- removeOriginal: after the game spawns the servant, destroy the original hostile creature.
+  -- v1.79: Charm — Allure / Illusion (charm.lua rewritten, FACTION-FLIP redesign): the target creature itself
+  -- is charmed for 30 s — its own Faction bytes (E_Faction: Faction + GroupFaction) are flipped to Player(0)
+  -- so GetAttitude/TargetIsEnemy turn it friendly to you and hostile to your enemies; restored on expiry
+  -- (it turns on you again). No spawn/summon/servant token (v0.34-v0.91 summoned a servant substitute and
+  -- respawned a fresh copy on expiry). Any living creature (no servant-bond list), cap 1, 10 s re-charm cooldown.
   charm = {
     id = 'charm',
     name = 'Charm',
@@ -330,7 +337,265 @@ Registry.SPELLS = {
     school = 'allure',
     cost = { resource = 'mana', amount = 20 }, -- cost model not enforced yet
     kind = 'charm',
-    charm = { durationSec = 30.0, removeOriginal = true },
+    -- v1.79 FACTION-FLIP redesign (user 2026-12-30: "if you could simply flip the faction of a target creature
+    -- without spawning a new one. that would be golden"): the target's own Faction byte -> Player (0) for
+    -- durationSec; restored on expiry; no spawn/servant token. maxActive = how many can be charmed at once.
+    -- v1.80 (user: "maybe clear aggro as part of the chain"): nudge chain every nudgeIntervalSec while charmed -
+    -- ClearTarget+ClearThreat, then AssignTarget/ForceSetTarget/AlertLocation on the nearest Player-enemy
+    -- within nudgeRadius of the charmed creature (when its current target is not already an enemy);
+    -- statusLogSec = diagnostic status line cadence while charmed (current target, vs player, nearest peer).
+    -- v1.81 (user 2026-12-30: "its already usable, lets get the kinks worked out, maybe lower cd so i can use it more"):
+    -- recharmCooldownSec 10 -> 3 s (per-creature re-charm cooldown after expiry; no global cast cooldown).
+    charm = { durationSec = 30.0, recharmCooldownSec = 3.0, maxActive = 1,
+              nudgeIntervalSec = 1.0, nudgeRadius = 3000.0, statusLogSec = 2.0 },
+  },
+  -- v0.86 (user spell idea "return home"): teleports the caster back to their bed / respawn point
+  -- (BP_PlayerController.RespawnPoint SaveGame transform, fallback a bed's GetRespawnTransform_BPI; return_home.lua).
+  -- v0.87: away from home (dungeon / other area: no bed here near the respawn point) -> teleports to the area
+  -- exit / level-transition doorway instead; walk through it, then cast again at home.
+  return_home = {
+    id = 'return_home',
+    name = 'Return Home',
+    blurb = 'Returns you to your bed at home. Away from home, takes you to the area exit.',
+    school = 'tempest',
+    cost = { resource = 'mana', amount = 25 }, -- cost model not enforced yet
+    kind = 'return_home',
+    return_home = { cooldownSec = 30.0, exitCooldownSec = 3.0, exitOffset = 180.0, bedNearRadius = 1500.0, preferRespawnBed = true }, -- v1.64b: bed near RespawnPoint = home when any (multi-bed levels)
+  },
+  -- v1.62 (user 2026-12-29): Feast — Conjuration (hedge) support spell (feast.lua). Applies the game's own
+  -- food buffs (Effect_DemonBurger + Effect_Deathbread, 35 min), fills hunger and clears Tired/Weary/Exhausted
+  -- ONCE per buff window (CheckStatusEffectByID FoodHP/FoodEnergy; inside the 35-min window a cast only
+  -- heals), plus a small burst heal on every cast: healPerLevel x Level skill (50/lvl to start). Heal stays
+  -- its own spell for later. 60 s cooldown = heal cadence. VFX: stock rune + magic glow at the caster's feet.
+  feast = {
+    id = 'feast',
+    name = 'Feast',
+    blurb = 'A conjured feast: fills your hunger, clears weariness and grants the demon burger and deathbread buffs. Also heals a small burst.',
+    school = 'hedge',
+    cost = { resource = 'mana', amount = 20 }, -- cost model not enforced yet
+    kind = 'feast',
+    feast = {
+      cooldownSec = 60.0,       -- cast cooldown (burst heal cadence; the feast itself repeats only when the buffs are gone)
+      healPerLevel = 50.0,      -- burst heal = healPerLevel x Level skill (E_ActivitySkill 25 "Level")
+      fallbackLevel = 1,        -- only used if the Level skill cannot be read
+      buffDurationSec = 2100,   -- 35 min (the food effects' own Duration; only for our fallback buff clock)
+      -- v1.86 (user 2026-12-30: "just remove well rested for now"): Effect_WellRested is REMOVED from Feast.
+      -- It is a sleep-state effect (EffectID 'sleep', Duration 0, class BP_StatusEffect_ChangeState_C) owned by
+      -- SurvivalComponent (RestedState / CheckSleepLevel / ApplyRestedBuff): the game strips it on its next
+      -- sleep-state check when the rest bar is low (it showed +4/+4 then wore off at once in the v1.85 run).
+      -- The served feast now applies the two real timed food buffs only (DemonBurger + Deathbread, 35 min each).
+      effects = { 'Effect_DemonBurger', 'Effect_Deathbread' }, -- DT_StatusEffects rows applied via ApplyStatusEffect
+      companionRadius = 2500.0, -- v1.78: followers/servants within this range also get the heal + served buffs (user: "add the healing and buffs to companions if possible")
+      clearFoodOnWake = true,   -- v1.85/v1.86 (user: "thats why i was suggesting rest removes it" / "have resting remove the buff entirely so the pc can fill satiated after resting"): bed sleep clears FoodHP/FoodEnergy (when falling asleep + on waking) -> the next Feast serves again (buffs + satiation fill, no 35-min wait)
+      effectIDs = { 'FoodHP', 'FoodEnergy' }, -- their EffectIDs (the CheckStatusEffectByID gate)
+      clearSleep = true,        -- RemoveStatusEffectByID('sleep') -> clears Tired / Weary / Exhausted
+      sleepID = 'sleep',
+      hungerFill = 100.0,       -- after the effects: if hunger is still below this, ChangeHunger_BPI tops it up
+      -- v1.62 (user 2026-12-29): AoE burst VFX candidates. F5 cycles through them (Feast.cycle_vfx: plays the
+      -- selected one at your feet right away + logs it, visual check); Feast casts use the selected candidate
+      -- until the game restarts. Candidate 1 = the default. Each vfx entry = { asset, scale, zOffset, ttl }.
+      -- v1.74 (user 2026-12-30: "the vfx for feast is overkill" -> "oooh lets try the flowers"): the DEFAULT
+      -- candidate (index 1) is now `flowers` (PS_Flowers); the old rune-of-fate + glow default moved to 2nd.
+      -- F5 still cycles all 12 candidates for a look; casts use the selected one until restart.
+      vfxCandidates = {
+        { name = 'flowers', vfx = {
+          { asset = '/Game/EasySurvivalRPG/Effects/PS_Flowers', scale = 1.0, zOffset = 0.0, ttl = 3.0 },
+        } },
+        { name = 'rune-of-fate + glow', vfx = {
+          { asset = '/Game/MagicRuneVFX/VFX/Systems/RuneOfFate/N_RuneOfFate3', scale = 1.0, zOffset = -5.0, ttl = 3.0 },
+          { asset = '/Game/VFX/RPGEffects/ParticlesNiagara/StatusEffects/MagicGlow/NS_Status_Magic_Glow', scale = 1.0, zOffset = 0.0, ttl = 2.5 },
+        } },
+        { name = 'glow only', vfx = {
+          { asset = '/Game/VFX/RPGEffects/ParticlesNiagara/StatusEffects/MagicGlow/NS_Status_Magic_Glow', scale = 1.0, zOffset = 0.0, ttl = 2.5 },
+        } },
+        { name = 'tame-arena + glow', vfx = {
+          { asset = '/Game/MagicRuneVFX/VFX/Systems/MysticRune/N_TameArena', scale = 1.0, zOffset = -5.0, ttl = 3.0 },
+          { asset = '/Game/VFX/RPGEffects/ParticlesNiagara/StatusEffects/MagicGlow/NS_Status_Magic_Glow', scale = 1.0, zOffset = 0.0, ttl = 2.5 },
+        } },
+        { name = 'levelup burst', vfx = {
+          { asset = '/Game/VFX/RPGEffects/Particles/P_Status_LevelUp', scale = 1.0, zOffset = 0.0, ttl = 2.5 },
+        } },
+        { name = 'aura custom', vfx = {
+          { asset = '/Game/DynamicAuraVFX2/Niagara/SkeletalMesh/NS_Aura_Custom', scale = 1.0, zOffset = 0.0, ttl = 3.0 },
+        } },
+        { name = 'aura custom body', vfx = {
+          { asset = '/Game/DynamicAuraVFX2/Niagara/SkeletalMesh/NS_Aura_Custom_Body', scale = 1.0, zOffset = 0.0, ttl = 3.0 },
+        } },
+        { name = 'aura 19', vfx = {
+          { asset = '/Game/DynamicAuraVFX2/Niagara/SkeletalMesh/NS_Aura19_SKM', scale = 1.0, zOffset = 0.0, ttl = 3.0 },
+        } },
+        { name = 'aura 20', vfx = {
+          { asset = '/Game/DynamicAuraVFX2/Niagara/SkeletalMesh/NS_Aura20_SKM', scale = 1.0, zOffset = 0.0, ttl = 3.0 },
+        } },
+        { name = 'portal vortex 11', vfx = {
+          { asset = '/Game/AdvancedPortalsSystemVFX/VFX/Vortex/NS_Portal_Vortex_11', scale = 1.0, zOffset = 0.0, ttl = 2.5 },
+        } },
+        { name = 'portal vortex 12', vfx = {
+          { asset = '/Game/AdvancedPortalsSystemVFX/VFX/Vortex/NS_Portal_Vortex_12', scale = 1.0, zOffset = 0.0, ttl = 2.5 },
+        } },
+        { name = 'stun burst', vfx = {
+          { asset = '/Game/VFX/RPGEffects/ParticlesNiagara/StatusEffects/Stun/NS_Status_Stun', scale = 1.0, zOffset = 0.0, ttl = 2.5 },
+        } },
+      },
+    },
+  },
+  -- v1.63 / v1.63b (user 2026-12-29 "spell idea...mend. repairs items in player inventories" + "mend has a tick
+  -- while using that is accompanied by the hammer strike on anvil sound" + "a simple one time effect for the
+  -- mend ... the mend could trigger the sit animation (be careful there is a sit/hotkey mod already) so its not
+  -- abused on the fly"): Mend — Conjuration (hedge) ITEM REPAIR spell (mend.lua): a short CHANNEL of
+  -- channelTicks hammer strikes (one every tickSec, hammer-on-anvil sound each strike); the whole repair
+  -- (repairPercent % of MaxDurability for every damaged item in InventoryContainer / HotbarContainer /
+  -- EquipmentContainer via the container's own ChangeItemDurability(Slot, +Value)) lands ONCE on the final
+  -- strike. SIT GATE: caster must sit (player:ToggleSitting) - Mend sits them if standing and stands them back
+  -- up afterwards; standing up mid-channel (sit hotkey) or moving > maxMoveCm cancels without repair or
+  -- cooldown. 60 s cooldown starts when the channel finishes. VFX: glow + level-up sparkle on completion.
+  mend = {
+    id = 'mend',
+    name = 'Mend',
+    blurb = 'Hammer out the damage: restores 50% durability to every damaged item you carry - pack, hotbar and equipped gear.',
+    school = 'hedge',
+    cost = { resource = 'mana', amount = 20 }, -- cost model not enforced yet
+    kind = 'mend',
+    mend = {
+      cooldownSec = 60.0,       -- starts when the channel finishes (only when something was repaired)
+      repairPercent = 50.0,     -- ONE-TIME repair on the final strike: % of MaxDurability restored per damaged item
+      channelTicks = 4,         -- hammer strikes (the first one after sitDelaySec, the rest every tickSec)
+      tickSec = 0.5,            -- seconds between hammer strikes (channel = (channelTicks-1) x tickSec)
+      sitDelaySec = 0.4,        -- v1.64b: ToggleSitting is called this long AFTER the cast release (the cast swing
+                                -- animation swallowed the sit animation when called in the same frame)
+      sitGate = false,          -- v1.90 PARKED (user 2026-12-30: "just park the sit idea for mend until we can focus on it"): no ToggleSitting / sit gate - Mend channels standing. true re-enables the v1.64b sit gate
+      maxMoveCm = 150.0,        -- moving further than this from the cast spot cancels the channel (no repair, no cooldown)
+      sound = {                 -- hammer strike on the anvil, played on every strike (first candidate that works wins)
+        candidates = {
+          '/Game/_Game/Audio/Smithing/MS_Smithing_Impact', -- the game's smithing impact sound (MetaSound)
+          '/Game/_Game/Audio/Smithing/-01',
+          '/Game/_Game/Audio/Smithing/-02',
+          '/Game/_Game/Audio/Smithing/-03',
+        },
+        volume = 1.0,
+        pitch = 1.0,
+        pitchJitter = 0.06,     -- random +- pitch variation per strike
+      },
+      -- v1.78 (user 2026-12-30: "drop the mend vxf for now, its using the guiding light vfx"): Mend cast VFX
+      -- dropped (was NS_Status_Magic_Glow + P_Status_LevelUp). Empty list -> mend.lua spawn_burst does nothing.
+      vfx = {},
+    },
+  },
+  -- v1.63 / v1.63c / v1.65: Veil — Illusion (allure) stealth utility (veil.lua; queue idea (c)). Redesigned after the
+  -- live v1.64 test (AIDetectorCollision was the player's own awareness comp; clearing target/threat could not hold
+  -- aggro; no mesh hiding existed): (1) CAST GATE - only out of combat (hostile with a target in radius -> refuse,
+  -- hint `Veil: cannot vanish in combat`); (2) while veiled (up to 30 s) the caster actor is hidden
+  -- (SetActorHiddenInGame, restored on end - translucent needs a pak) and a PACIFY BUBBLE runs every 0.5 s in
+  -- radius 25 m: hostiles get ClearTargetActor_BPI + ClearThreatActor_BPI + `Pacify Entity(true, 1.0)` (fallback
+  -- `Set Pacified`), refreshed, released on end; (3) breaks on hit (Health drops), casting any other spell,
+  -- opening a LOCKED chest (UI_HUD:OpenContainer hook -> BP_LockedChest IsLocked == true), or recast; UNLOCKED
+  -- containers never break it (loot while unseen); 30 s cooldown starts when the veil ends.
+  veil = {
+    id = 'veil',
+    name = 'Veil',
+    blurb = 'Wraps you in shadow for 30 seconds: hide from sight and pacify enemies nearby. Cannot be cast in combat; breaks when you are hit, attack or cast another spell (Return Home is fine) or open a locked chest.',
+    school = 'allure',
+    cost = { resource = 'mana', amount = 25 }, -- cost model not enforced yet
+    kind = 'veil',
+    veil = {
+      durationSec = 30.0,       -- timer: the veil fades after 30 s at most
+      cooldownSec = 30.0,       -- starts when the veil ends (expiry, hit, cast, locked chest or manual drop)
+      requireOutOfCombat = true, -- cast gate: game combat state (Combat Status != Peaceful / In Combat) or an enemy targeting you
+      -- v1.72 (user 2026-12-30: "there is only so much wildlife in the game. can we exclude them by name to
+      -- workaround the broader tag issue?"): passive wildlife (TargetIsEnemy_BPI returns true for deer/stag;
+      -- they also target the player when fleeing) is excluded from the Veil hostile scan (combat gate +
+      -- pacify bubble) by Faction enum E_Faction (SmallAnimals=2, Chickens=4, Pigs=5, FriendlyToPlayer=12,
+      -- Slave=13) or by class name.
+      nonHostileFactions = { [2] = 'SmallAnimals', [4] = 'Chickens', [5] = 'Pigs', [12] = 'FriendlyToPlayer', [13] = 'Slave' },
+      nonHostileClasses = { 'BP_UAI_Deer_C', 'BP_UAI_Stag_C', 'BP_UAI_Rabbit_C', 'BP_UAI_Goat_C', 'BP_UAI_Pig_C',
+        'BP_UAI_Boar_C', 'BP_UAI_SimpleHorse_C', 'BP_UAI_Wolf_Passive_C' },
+      hideMesh = true,          -- hide the caster actor while veiled (SetActorHiddenInGame, restored on end)
+      muffleNoise = true,       -- v1.75: while veiled mute the player's PawnNoiseEmitter + disable every UAI AIPerception
+                                -- hearing sense (UE hearing has no wall occlusion -> no more heard-through-walls); restored on end
+      pacifySec = 1.0,          -- pacify bubble refresh window per hostile ('Pacify Entity(true, 1.0)')
+      breakOnHit = true,        -- breaks when the caster's Health drops (hit)
+      breakOnCast = true,       -- breaks when the caster casts any other spell
+      castKeep = { return_home = true }, -- v1.65: Return Home does not break the veil (Veil itself never does)
+      breakOnAttack = true,     -- v1.65: an offensive weapon/tool/fist swing breaks the veil (CastController.on_attack)
+      breakOnLockedContainer = true, -- breaks when opening a LOCKED chest (BP_LockedChest IsLocked == true); unlocked = fine
+      radius = 2500.0,          -- cm: pacify bubble / combat gate radius
+      tickSec = 0.5,            -- pacify bubble refresh cadence
+      -- v1.66 hidden-caster position cues (user 2026-12-30: "footsteps for sure, maaaybe the orb too" ->
+      -- "the orb is going to be difficult to track with the diffusion going on"): footstep dust puffs while
+      -- moving = ON; the glow orb = opt-in only (markerOrb = true to try it).
+      markerFootsteps = true,
+      markerStepSec = 0.45,     -- seconds between footstep dust puffs while moving
+      markerMoveMinSpeed = 30.0, -- cm/s: only puff while moving at least this fast
+      markerFootVfx = { { scale = 1.0, ttl = 1.2, assets = { '/Game/EasySurvivalRPG/Effects/PS_FootDust', '/Game/EasySurvivalRPG/Effects/PS_Dust' } } },
+      markerOrb = false,        -- optional small persistent glow that follows the caster (off: diffuse, hard to track)
+      markerOrbAsset = '/Game/VFX/RPGEffects/ParticlesNiagara/StatusEffects/MagicGlow/NS_Status_Magic_Glow',
+      markerOrbScale = 0.35,
+      markerOrbZ = 5.0,
+      -- v1.69 (user 2026-12-30: "need to drop the current vfx on veil start and maybe replace it with some kind
+      -- of smoke to stay with the puffy footprints motif" -> "lets try that with the vanish in a puff vfx"):
+      -- drop the glow + vortex/stun burst; a puff of ash/smoke (NS_DE_14_Ashes) plays at cast AND when the veil
+      -- ends / drops (same spec.vfx list; spawn_burst in Veil.cast + end_veil).
+      vfx = {
+        { scale = 1.0, ttl = 2.5, assets = { '/Game/NiagaraDeathEffects_Vol2/Fx/SkeletalMesh/NS_DE_14_Ashes' } },
+      },
+      warnSec = 5.0,            -- v1.69: HUD hint `Veil: Ns left` once when this many seconds remain (0 = off)
+    },
+  },
+  -- PARKED v1.76 (user 2026-12-30: "guess we should shelve harvest for now. it was more of an experiment than a need"):
+  -- harvest.lua lives in Scripts_parked\; SigilHarvest row removed from wi_release_patch.json; data kept for the pak project.
+  -- v1.64 (user 2026-12-29 harvest design, STATUS design draft): Harvest — Conjuration (hedge) gathering spell
+  -- (harvest.lua). Aimed cluster, ORES + TREES ONLY, max 2 targets (same family), fires on the normal
+  -- cast-animation release. Limiter = STAMINA: energyCost 50 per cast (checked with GetEnergyInfo_BPI, spent
+  -- with ChangeEnergy_BPI(-cost, false); nothing spent if nothing was harvested) + short cooldown 2 s. Same
+  -- loot + XP as manual gathering (the game's own harvest calls). Placeholder icon/sounds/VFX (alpha; asset
+  -- index picks): icon CustomAssets/Icons2/oak-leaf__1_, pickaxe/axe sounds, PS_Gather_* bursts per node.
+  harvest = {
+    id = 'harvest',
+    name = 'Harvest',
+    blurb = 'Coaxes the land: breaks the tree or rock you aim at and its nearest neighbour. Costs stamina.',
+    school = 'hedge',
+    cost = { resource = 'energy', amount = 50 },
+    kind = 'harvest',
+    harvest = {
+      energyCost = 50.0,        -- stamina cost per successful cast (energy check before, ChangeEnergy_BPI(-cost) after)
+      cooldownSec = 2.0,        -- short cooldown only (stamina is the real limiter; cast cadence 0.9 s still applies)
+      maxTargets = 2,           -- primary node + nearest same-family node within clusterRadius
+      aimRange = 900.0,         -- cm: camera-ray aim trace max distance
+      searchRadius = 350.0,     -- cm around the aim hit point: candidate nodes
+      clusterRadius = 350.0,    -- cm around the primary node: 2nd target search
+      damage = { tree = 200.0, ore = 1000.0 }, -- applied damage per node (foliage tree Health 100 / mine Health 500)
+      soundVolume = 1.0,
+      families = {
+        tree = {
+          damageType = '/Game/EasySurvivalRPG/Blueprints/Misc/DamageTypes/BP_DamageType_WoodCutting',
+          placedClasses = { 'BP_Tree_Base_C' },
+          foliageClasses = { 'BP_FoliageTree_Large_C', 'BP_FoliageTree_Medium_C', 'BP_FoliageTree_Small_C', 'BP_FoliageTree_Cactus_C' },
+          instancedClasses = { 'BP_InstancedComponent_Tree_Base_C', 'BP_InstancedComponent_Tree_LeafLarge1_C' },
+          sounds = {
+            '/Game/_Game/Audio/Misc/MS_AxeWood',
+            '/Game/_Game/Audio/Misc/MS_PickaxeWood',
+            '/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Chopping/SC_Palm_CutDown',
+            '/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Chopping/SFX_Palm_CutDown_001',
+            '/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Chopping/SFX_Palm_CutDown_002',
+          },
+          vfx = { { scale = 1.0, ttl = 2.0, assets = { '/Game/VFX/SurvivalFX/Particles/Gather/PS_Gather_Tree', '/Game/SurvivalFX/Particles/Gather/PS_Gather_Leaves' } } },
+        },
+        ore = {
+          damageType = '/Game/EasySurvivalRPG/Blueprints/Misc/DamageTypes/BP_DamageType_OreMining',
+          placedClasses = { 'BP_Mine_Base_C' },
+          foliageClasses = { 'BP_Mine_Coal_C', 'BP_Mine_Copper_C', 'BP_Mine_Brimstone_C', 'BP_Mine_DeepIron_C', 'BP_Mine_Iron_C', 'BP_Mine_Stone_C', 'BP_Mine_Tin_C' },
+          instancedClasses = { 'BP_InstancedComponent_Mine_Base_C' },
+          sounds = {
+            '/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Mining/SFX_Pickaxe_Stone_001',
+            '/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Mining/SFX_Pickaxe_Stone_002',
+            '/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Mining/SFX_Pickaxe_Stone_003',
+            '/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Mining/SFX_Pickaxe_Stone_004',
+            '/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Mining/SC_Mining_Stone',
+          },
+          vfx = { { scale = 1.0, ttl = 2.0, assets = { '/Game/SurvivalFX/Particles/Gather/PS_Gather_Rock', '/Game/VFX/SurvivalFX/Particles/Gather/PS_Gather_Rock' } } },
+        },
+      },
+    },
   },
 }
 -- dev / display order for the spell list (F6 dev cycle in main.lua walks this)
@@ -338,7 +603,15 @@ Registry.SPELLS = {
 -- (Storm Bolt right after Fireball: burn + detonation pair) -> 3 Sanguine Lance -> 4 Frost Snare -> 5 Firebomb
 -- -> 6 Meteor Shower -> catalyst default (fresh launch / no F6 = catalyst default = Fireball with Staff of Fireball)
 -- v1.89: + reanimate (7th in the F6 cycle; Ctrl+F1..F6 still pick indices 1..6)
-Registry.SPELL_ORDER = { 'fireball', 'storm_bolt', 'sanguine_lance', 'frost_snare', 'firebomb', 'meteor', 'reanimate' }
+-- v0.38: release Spell Deck card order = the 8 release spells (all known from the start; no codex)
+Registry.SPELL_ORDER = { 'fireball', 'storm_bolt', 'frost_snare', 'sanguine_lance', 'tentacle', 'reanimate', 'charm', 'flight', 'return_home', 'feast', 'mend', 'veil' } -- v0.86: + Return Home; v1.62: + Feast (10); v1.63: + Mend + Veil (12); v1.64: + Harvest (13) PARKED v1.76 (harvest.lua in Scripts_parked, SigilHarvest row removed from the release patch - Lua cannot reach the FoliagePlugin harvest; pak project)
+-- v1.87 DECK RIGHT-CLICK CAST (deck_cast.lua; user 2026-12-30): spells that can be cast with a RIGHT-CLICK on
+-- their card in the Spell Deck (utility / non-combat only; the deck stays open, no hotbar slot needed).
+-- Pure combat spells (fireball, storm_bolt, frost_snare, sanguine_lance, charm, reanimate) stay hotbar-only.
+-- v1.89 (user 2026-12-30: "if you could fly when you close the book, but the animation was all screwed up...
+-- we'll just take that one off the list"): flight REMOVED - the deck stays open so you cannot take off while
+-- it is up, and closing it mid-flight broke the flight animation. Flight stays a hotbar sigil.
+Registry.DECK_CAST = { 'feast', 'veil', 'mend', 'return_home', 'tentacle' }
 -- ---------------------------------------------------------------------------
 -- v1.79: ONE STAFF PER SCHOOL (MAGIC.md §11.3). Rows are DT_Items rows added by
 -- runtime/WiEditorPatch/wi_patch.json (clones of the game's crystal staff; Workbench-crafted).
@@ -389,14 +662,22 @@ end
 Registry.SIGILS = {
   SigilFireball = 'fireball',
   SigilStormBolt = 'storm_bolt',
-  SigilSanguineLance = 'sanguine_lance',
   SigilFrostSnare = 'frost_snare',
-  SigilFirebomb = 'firebomb',
-  SigilMeteorShower = 'meteor',
+  SigilSanguineLance = 'sanguine_lance',
+  SigilTentacle = 'tentacle',
   SigilReanimate = 'reanimate',
+  SigilCharm = 'charm',
+  SigilFlight = 'flight',
+  SigilReturnHome = 'return_home', -- v0.86: Return Home spell
+  SigilFeast = 'feast', -- v1.62: Feast spell
+  SigilMend = 'mend', -- v1.63: Mend spell (item repair)
+  SigilVeil = 'veil', -- v1.63: Veil spell (invisibility-style utility)
+  -- SigilHarvest = 'harvest', -- v1.64-v1.75: PARKED v1.76 (row removed from wi_release_patch.json; harvest.lua in Scripts_parked)
 }
 -- v1.104: sigil rows hide their mesh while equipped (bare-handed casting look); staffs stay visible in hand.
 for row in pairs(Registry.SIGILS) do Registry.HIDE_MESH_ROWS[row] = true end
+-- v0.38: sigils are castable items too (cast_controller reads CATALYSTS; projectiles.cast_held_ok checks SIGILS)
+for row, sid in pairs(Registry.SIGILS) do Registry.CATALYSTS[row] = sid end
 -- sigil row for a spell id (nil if that spell has no sigil yet)
 function Registry.sigil_for_spell(spellId)
   for row, sid in pairs(Registry.SIGILS) do
@@ -416,6 +697,94 @@ Registry.GRAVEROBBER = {
   chance = 0.25,
   delayTicks = 3,
   timeoutTicks = 30,
+}
+-- ---------------------------------------------------------------------------
+-- v0.83 FAMILIAR — companion Fireball caster (familiar.lua). The game's human followers (customizable slaves,
+-- BP_UAI_Customized_*_C) only fight in melee, so the mod casts for them: every cooldownSec a human follower
+-- (GetIsFollower or Is Entity Servant) throws one real BP_Projectile_Fireball_C at the nearest living enemy
+-- within range of her (aim = capsule centre - 28% half height, same bias as lock-on). F10 toggles live
+-- (v0.93: was F12 = Steam screenshot key).
+-- Tune freely here; baseDamage is before Registry.DEV_DAMAGE_MULT (spawn_ball applies the multiplier).
+-- ---------------------------------------------------------------------------
+Registry.FAMILIAR = {
+  enabled = true,
+  humanOnly = true,         -- only BP_UAI_Customized_* followers (the Isabell-look-alike route); false = any follower
+  cooldownSec = 2.5,
+  range = 2500.0,           -- cm, follower -> target
+  minRange = 200.0,
+  speed = 1500.0,           -- cm/s
+  baseDamage = 22.0,
+  ttlSec = 4.0,
+  hint = false,             -- floating text 'Familiar: Fireball' on every cast (log line is always written)
+  -- v0.85: cast animation on the follower when she throws a fireball. Isabell's own blueprint has NO dedicated
+  -- fireball-cast anim (only RangedProjectile + talk/guard anims); the game's only base-female magic cast anim
+  -- is the player's staff magic attack (MagicFirstAttackAnim), same skeleton -> play it on her mesh slot.
+  castAnimOn = true,
+  castAnim = '/Game/_Game/Animations/Combat/Magic/Staff/UE5_BM_Attack_07_Seq',
+  castAnimBlend = 0.15,
+  -- v0.89 (user: "either she's casting for no reason or targeting through walls at creatures i dont see yet"):
+  -- only cast at creatures that are actually fighting us (their AI target is the player or the follower) and
+  -- have a clear line of sight from her hand (no shooting through walls). Turn either off to compare.
+  requireLineOfSight = true,
+  requireAggro = true,
+  losToleranceCm = 90.0,
+}
+-- ---------------------------------------------------------------------------
+-- v0.88 ISABELL LOOK — dresses the human follower (customized slave) as Isabell (isabell_look.lua, F6 toggles).
+-- v1.91 PARKED (user: "park isabell too please. thats pbly going to be part of an npc pak"): module moved to
+-- Scripts_parked/isabell_look.lua, F6 unbound; this table is kept for the future NPC pak (unused for now).
+-- From BP_UAI_Isabell: base female body + MageTop / MageLegs / MageBoots clothing meshes (leader-posed from
+-- her body) + hair SK_FHair_07 (MI_Hair_02) on the head socket (loc -166,1,0; pitch -90; scale 1.2,1.1,1.0).
+-- ---------------------------------------------------------------------------
+Registry.ISABELL_LOOK = {
+  enabled = true,
+  humanOnly = true,  -- only BP_UAI_Customized_* followers
+  equipSlots = true, -- also place the pieces in her AC_AIEquipment slots (BodyMesh / PantsMesh / BootsMesh)
+  clothes = {
+    -- hideInScene = true: our tick hides the piece while the follower or the player is in an AC_Sex scene
+    -- (v0.89: scenes started by other mods didn't trigger the game's own gear removal)
+    { name = 'Top',   mesh = '/Game/_Game/Models/Clothing/Mage/MageTop',   slot = 'BodyMesh',  lead = true,  hideInScene = true },
+    { name = 'Legs',  mesh = '/Game/_Game/Models/Clothing/Mage/MageLegs',  slot = 'PantsMesh', lead = false, hideInScene = true },
+    { name = 'Boots', mesh = '/Game/_Game/Models/Clothing/Mage/MageBoots', slot = 'BootsMesh', lead = false, hideInScene = false },
+  },
+  hair = {
+    mesh = '/Game/_Game/Models/Hair/G2_HairCards_01/Meshes/Hairs/Females/SK_FHair_07',
+    material = '/Game/_Game/Models/Hair/HairPack01/Materials/MI_Hair_02',
+    -- v1.43: BP_UAI_Isabell's own SM_Hair component also runs the hair skeleton's own anim blueprint
+    -- (AnimClass SK_Hair_Loose_Skeleton_AnimBlueprint_C) - we only swapped mesh/material/transform before.
+    anim = '/Game/_Game/Models/Hair/HairPack01/Mesh/SK_Hair_Loose_Skeleton_AnimBlueprint',
+    loc = { X = -166.0, Y = 1.0, Z = 0.0 },
+    rot = { Pitch = -90.0, Yaw = 0.0, Roll = 0.0 },
+    scale = { X = 1.2, Y = 1.1, Z = 1.0 },
+  },
+}
+-- ---------------------------------------------------------------------------
+-- v1.56 ISABELLE - data for the parked collar module (Scripts_parked/isabelle.lua; the collar is not in the v1.61
+-- release - this table is unused until it is re-enabled). What the collar-woven Isabelle gets on her servant record:
+--   traits: the game's own AC_NPCTraits CDO lists (DT_Attributes rows EasyRPG.Attributes.Traits.<Name>).
+--     badTraits are never kept: each bad trait she rolled is swapped for a good one she does not have yet;
+--     goodTraits she rolled stay; she never ends up without a trait (minGoodTraits) - "not every one, but no bad ones".
+--   baseStats: Velyra's armour set = our Warmage Top/Legs/Boots/Gloves (105+105+45+45 Armor = 300,
+--     0.16+0.16+0.07+0.07 Evasion = 0.46, 0.15+0.15+0.10+0.10 MoveSpeed = 0.50) added to her base attributes.
+-- ---------------------------------------------------------------------------
+Registry.ISABELLE = {
+  -- v1.60: the original Isabell NPC has NO character customization at all (plain base female body + stock NPC skin
+  -- materials + her hair comp + Mage outfit). So by default the new record gets the CustomizationComponent's own
+  -- default STR Char Customization (all indices 0, no morphs/tattoos, default skin tint/hair colours - read from the
+  -- class default object) instead of copying your old Isabelle collar's look. false = copy the source collar's look.
+  useDefaultLook = true,
+  customizationCdo = '/Game/Blueprints/Components/CustomizationComponent.Default__CustomizationComponent_C',
+  customizationField = 'STR Char Customization',
+  goodTraits = { 'Aggressive', 'Brawny', 'Clever', 'Energetic', 'Lucky', 'Resilient', 'Sturdy' },
+  badTraits = { 'Dimwitted', 'Feeble', 'Lazy', 'Reckless', 'Unlucky', 'Cautious' },
+  traitPrefix = 'EasyRPG.Attributes.Traits.',
+  traitValue = 1.0,      -- value for a good trait added from scratch (a swapped bad trait keeps its rolled value)
+  minGoodTraits = 1,
+  baseStats = {
+    { tag = 'EasyRPG.Attributes.Base.Armor', value = 300.0 },
+    { tag = 'EasyRPG.Attributes.Base.Evasion', value = 0.46 },
+    { tag = 'EasyRPG.Attributes.Base.MoveSpeed', value = 0.50 },
+  },
 }
 -- v0.23 DEV PROBE (not a shipped feature): attach the held item actor to a character socket (probe_attach.lua,
 -- F4). socket = attach name on player.Mesh ('pelvis', 'cosmetic', 'head', ...); offsets are relative to the socket.

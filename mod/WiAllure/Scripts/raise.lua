@@ -322,11 +322,49 @@ local function in_scene(player)
   return false
 end
 
+-- v0.39: robust transition cleanup (same as charm.lua): retry every tick until the tracked guid is no longer
+-- summoned and its token is removed (new handler/inventory may load a moment after the new player actor).
+local PENDING_MAX_TRIES = 80
+local function process_pending(player)
+  local p = M.raisePending
+  if p == nil or #p == 0 then return end
+  local sh = servant_handler(player)
+  if not valid(sh) then return end
+  local keep = {}
+  for _, e in ipairs(p) do
+    e.tries = (e.tries or 0) + 1
+    local un, ri, so = {}, {}, {}
+    local okU = pcall(function() sh:UnsummonServant(e.guid, un) end)
+    local okR = pcall(function() sh:RemoveServantItem(e.guid, ri) end)
+    local okS = pcall(function() sh:IsServantSummoned(e.guid, so) end)
+    local summoned = (unwrap(idx(so, 'Summoned')) == true) or (unwrap(idx(so, 'Result')) == true)
+    if e.tries == 1 or (e.tries % 10 == 0) then
+      log(string.format('raise: level change cleanup %s name=%s try=%d - UnsummonServant ok=%s | RemoveServantItem ok=%s %s | IsServantSummoned ok=%s %s',
+        tostring(e.phase or '?'), tostring(e.name), e.tries, tostring(okU), tostring(okR), tbl_summary(ri), tostring(okS), tbl_summary(so)))
+    end
+    local done = (not summoned) and (e.tries >= 4 or (okR and type(ri) == 'table' and ri.ItemFound == true))
+    if done then
+      log('raise: level change cleanup done ' .. tostring(e.name) .. ' (tries=' .. e.tries .. ', tokenFound=' .. tostring(ri.ItemFound) .. ')')
+    elseif e.tries >= PENDING_MAX_TRIES then
+      log('raise: level change cleanup GAVE UP ' .. tostring(e.name) .. ' after ' .. e.tries .. ' tries (summoned=' .. tostring(summoned) .. ')')
+    else
+      keep[#keep + 1] = e
+    end
+  end
+  M.raisePending = keep
+  if #keep == 0 then
+    log('raise: level change cleanup finished (summoned count now=' .. tostring(read_summoned(sh)) .. ')')
+  end
+end
+
 -- ---------------------------------------------------------------------------
 -- Raise.tick(): expire our temporary servants (unsummon + remove token; definitions stay in the handler map)
 -- paused while a UI/dialogue is open OR the player is in an adult scene (paused time is added back on resume)
 -- ---------------------------------------------------------------------------
 function Raise.tick()
+  if M.raisePending ~= nil and #M.raisePending > 0 and valid(M.player) then
+    pcall(process_pending, M.player)
+  end
   local list = M.raises
   if list == nil or #list == 0 then return end
   local now = os.time()
@@ -357,6 +395,24 @@ function Raise.tick()
     end
   end
   M.raises = keep
+end
+
+-- v0.37 (same fix as charm.lua): on a level/area transition the player actor is re-created and the game
+-- re-loads servants; expire every tracked raised dead on the NEW handler and reset the list so temp allies
+-- never become permanent followers across portals.
+function Raise.on_level_change(player)
+  local list = M.raises
+  if list == nil or #list == 0 then M.raises = {}; M.raisePauseAt = nil; return end
+  M.raisePending = M.raisePending or {}
+  for _, e in ipairs(list) do
+    e.phase = 'queued'
+    e.tries = 0
+    M.raisePending[#M.raisePending + 1] = e
+  end
+  log(string.format('raise: level/player change - queued %d tracked raised servant(s) for cleanup (pending=%d)',
+    #list, #M.raisePending))
+  M.raises = {}
+  M.raisePauseAt = nil
 end
 
 return Raise

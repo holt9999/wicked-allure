@@ -943,6 +943,8 @@ function Projectiles.cast(spellId)
     id = (row and (TEST_ROWS[row] or (WI.Registry.SIGILS and WI.Registry.SIGILS[row]))) or 'fireball'
   end
   local spell = WI.Registry.SPELLS[id] or SPELL
+  -- v1.63c: casting any other spell breaks an active Veil (Veil.on_player_cast ignores id == 'veil' itself)
+  if WI.Veil and WI.Veil.on_player_cast then pcall(WI.Veil.on_player_cast, id) end
   if spell.kind == 'raise' then -- v1.89: Reanimate -> raise.lua (AC_ServantHandler)
     if WI.Raise and WI.Raise.cast then return WI.Raise.cast(spell) end
     log('cast: raise spell but the Raise module is missing')
@@ -961,6 +963,31 @@ function Projectiles.cast(spellId)
   if spell.kind == 'charm' then -- release v0.34: Charm -> charm.lua (living target -> temporary servant)
     if WI.Charm and WI.Charm.cast then return WI.Charm.cast(spell) end
     log('cast: charm spell but the Charm module is missing')
+    return
+  end
+  if spell.kind == 'return_home' then -- v0.86: Return Home -> return_home.lua (teleport to the bed / respawn point)
+    if WI.ReturnHome and WI.ReturnHome.cast then return WI.ReturnHome.cast(spell) end
+    log('cast: return_home spell but the ReturnHome module is missing')
+    return
+  end
+  if spell.kind == 'feast' then -- v1.62: Feast -> feast.lua (food buffs + hunger + clears tiredness + burst heal)
+    if WI.Feast and WI.Feast.cast then return WI.Feast.cast(spell) end
+    log('cast: feast spell but the Feast module is missing')
+    return
+  end
+  if spell.kind == 'mend' then -- v1.63: Mend -> mend.lua (repairs durability of items in the player's containers)
+    if WI.Mend and WI.Mend.cast then return WI.Mend.cast(spell) end
+    log('cast: mend spell but the Mend module is missing')
+    return
+  end
+  if spell.kind == 'veil' then -- v1.63: Veil -> veil.lua (unseen: detector off + nearby hostiles lose target/threat)
+    if WI.Veil and WI.Veil.cast then return WI.Veil.cast(spell) end
+    log('cast: veil spell but the Veil module is missing')
+    return
+  end
+  if spell.kind == 'harvest' then -- v1.64: Harvest -> harvest.lua (ores + trees aimed cluster, stamina cost)
+    if WI.Harvest and WI.Harvest.cast then return WI.Harvest.cast(spell) end
+    log('cast: harvest spell but the Harvest module is missing')
     return
   end
   if spell.shower then return Projectiles.cast_shower(spell) end
@@ -1028,5 +1055,24 @@ end
 -- v1.103: exported for StaffStrike (school hit bursts reuse the same group format + ttl cleanup)
 Projectiles.spawn_hit_vfx = spawn_hit_vfx
 Projectiles.spawn_one_vfx = spawn_one_vfx
+
+-- v0.83 FAMILIAR (familiar.lua): a companion casts one fireball. caster = follower actor (instigator),
+-- origin / aim = world points (cm); reuses spawn_ball -> real BP_Projectile_Fireball_C, burn hit hook,
+-- cleanup tracker (M.ballTTL / M.killBalls / M.ballSpell keyed by projectile name).
+function Projectiles.companion_fire(caster, spell, origin, aim)
+  if not (valid(caster) and spell ~= nil and origin ~= nil and aim ~= nil) then return false end
+  local dx, dy, dz = aim.X - origin.X, aim.Y - origin.Y, aim.Z - origin.Z
+  local len = math.sqrt(dx * dx + dy * dy + dz * dz)
+  if len < 1.0 then return false end
+  local dir = { X = dx / len, Y = dy / len, Z = dz / len }
+  local aimedRot = {
+    Pitch = math.deg(math.atan(dir.Z, math.sqrt(dir.X * dir.X + dir.Y * dir.Y))),
+    Yaw = math.deg(math.atan(dir.Y, dir.X)),
+    Roll = 0.0,
+  }
+  local speed = spell.speed or 1500.0
+  local proj = spawn_ball(spell, caster, nil, { X = origin.X, Y = origin.Y, Z = origin.Z }, aimedRot, dir, speed, nil, spell.trailScale, spell.smokeTrailScale)
+  return proj ~= nil
+end
 
 return Projectiles

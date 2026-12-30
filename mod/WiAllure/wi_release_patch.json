@@ -2,203 +2,11 @@
   "format": "wi-editor-patch",
   "version": 2,
   "game": "Wicked Island (UE5.8 / EasySurvivalRPG)",
-  "generated": "2026-12-27T21:00:00.000Z",
+  "generated": "2026-12-30T00:00:00.000Z",
   "tables": {
     "DT_Items": {
       "modified": {},
       "added": {
-        "PyromancyStaff": {
-          "base": "Weapon_AllureStaff",
-          "fields": {
-            "ItemHandle_60_EFC3446F4BEB3A00026CE2A9EAC341F7": {
-              "DataTable": {
-                "ObjectName": "DataTable'DT_Items'",
-                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
-              },
-              "RowName": "PyromancyStaff"
-            },
-            "Name_6_4BDAD3B24B564228353D28A42C703448": {
-              "Namespace": "",
-              "Key": "8B1B8D9337C900DE3D7E9DD29C076C53",
-              "SourceString": "Fireball",
-              "LocalizedString": "Fireball"
-            },
-            "Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0": {
-              "Namespace": "",
-              "Key": "3F60215CD2B87A0198E4B013A15442D5",
-              "SourceString": "Hurls a fireball that burns the target.",
-              "LocalizedString": "Hurls a fireball that burns the target."
-            },
-            "UseAbilityClass_58_C99871DC465C861810BA07B35CF2FD7F": {
-              "ObjectName": "BlueprintGeneratedClass'BP_Ability_Base_C'",
-              "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Base.0"
-            },
-            "Icon_11_F8EF38624C72890DA50093880E07917C": {
-              "ObjectName": "Texture2D'thermometer-hot-red'",
-              "ObjectPath": "/Game/CustomAssets/Icons2/effects/thermometer-hot-red.0"
-            }
-          }
-        },
-        "NecromancyStaff": {
-          "base": "Weapon_AllureStaff",
-          "fields": {
-            "ItemHandle_60_EFC3446F4BEB3A00026CE2A9EAC341F7": {
-              "DataTable": {
-                "ObjectName": "DataTable'DT_Items'",
-                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
-              },
-              "RowName": "NecromancyStaff"
-            },
-            "Name_6_4BDAD3B24B564228353D28A42C703448": {
-              "Namespace": "",
-              "Key": "B00AA6925721E4ECE1C5C331B8E49FE0",
-              "SourceString": "Drain Life",
-              "LocalizedString": "Drain Life"
-            },
-            "Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0": {
-              "Namespace": "",
-              "Key": "13CA93716C09F4154F227018E4540243",
-              "SourceString": "A bleeding wound that heals you.",
-              "LocalizedString": "A bleeding wound that heals you."
-            },
-            "UseAbilityClass_58_C99871DC465C861810BA07B35CF2FD7F": {
-              "ObjectName": "BlueprintGeneratedClass'BP_Ability_Base_C'",
-              "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Base.0"
-            },
-            "Icon_11_F8EF38624C72890DA50093880E07917C": {
-              "ObjectName": "Texture2D'bleeding-wound__1_'",
-              "ObjectPath": "/Game/CustomAssets/Icons2/effects/bleeding-wound__1_.0"
-            }
-          }
-        },
-        "IllusionStaff": {
-          "base": "Weapon_FleshmarkStaff",
-          "fields": {
-            "ItemHandle_60_EFC3446F4BEB3A00026CE2A9EAC341F7": {
-              "DataTable": {
-                "ObjectName": "DataTable'DT_Items'",
-                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
-              },
-              "RowName": "IllusionStaff"
-            },
-            "Name_6_4BDAD3B24B564228353D28A42C703448": {
-              "Namespace": "",
-              "Key": "F15B5FBBEB43076D3D85461D4DF2E342",
-              "SourceString": "Frost Bolt",
-              "LocalizedString": "Frost Bolt"
-            },
-            "Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0": {
-              "Namespace": "",
-              "Key": "6AC7490D8DD34918CE554A7C275943CC",
-              "SourceString": "An icy bolt that slows the target.",
-              "LocalizedString": "An icy bolt that slows the target."
-            },
-            "UseAbilityClass_58_C99871DC465C861810BA07B35CF2FD7F": {
-              "ObjectName": "BlueprintGeneratedClass'BP_Ability_Base_C'",
-              "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Base.0"
-            },
-            "Icon_11_F8EF38624C72890DA50093880E07917C": {
-              "ObjectName": "Texture2D'thermometer-cold-blue'",
-              "ObjectPath": "/Game/CustomAssets/Icons2/effects/thermometer-cold-blue.0"
-            }
-          }
-        },
-        "StormStaff": {
-          "base": "Weapon_AllureStaff",
-          "fields": {
-            "ItemHandle_60_EFC3446F4BEB3A00026CE2A9EAC341F7": {
-              "DataTable": {
-                "ObjectName": "DataTable'DT_Items'",
-                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
-              },
-              "RowName": "StormStaff"
-            },
-            "Name_6_4BDAD3B24B564228353D28A42C703448": {
-              "Namespace": "",
-              "Key": "049A2E498BE4E713756D43FA8B541B6E",
-              "SourceString": "Storm Bolt",
-              "LocalizedString": "Storm Bolt"
-            },
-            "Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0": {
-              "Namespace": "",
-              "Key": "A269CD6E66B3B2E0904415C27F33B48A",
-              "SourceString": "Calls down lightning that stuns and sets off burns.",
-              "LocalizedString": "Calls down lightning that stuns and sets off burns."
-            },
-            "UseAbilityClass_58_C99871DC465C861810BA07B35CF2FD7F": {
-              "ObjectName": "BlueprintGeneratedClass'BP_Ability_Base_C'",
-              "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Base.0"
-            },
-            "Icon_11_F8EF38624C72890DA50093880E07917C": {
-              "ObjectName": "Texture2D'embrassed-energy'",
-              "ObjectPath": "/Game/CustomAssets/Icons2/embrassed-energy.0"
-            }
-          }
-        },
-        "StaffTentacle": {
-          "base": "Weapon_AllureStaff",
-          "fields": {
-            "ItemHandle_60_EFC3446F4BEB3A00026CE2A9EAC341F7": {
-              "DataTable": {
-                "ObjectName": "DataTable'DT_Items'",
-                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
-              },
-              "RowName": "StaffTentacle"
-            },
-            "Name_6_4BDAD3B24B564228353D28A42C703448": {
-              "Namespace": "",
-              "Key": "B7F53BFEE1882606FD4EAB0C23BAEE02",
-              "SourceString": "Tentacle Bloom",
-              "LocalizedString": "Tentacle Bloom"
-            },
-            "Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0": {
-              "Namespace": "",
-              "Key": "13811CCD7C8310AE5056DAA6D7CAC590",
-              "SourceString": "Calls a tentacle flower out of the ground where you aim.",
-              "LocalizedString": "Calls a tentacle flower out of the ground where you aim."
-            },
-            "UseAbilityClass_58_C99871DC465C861810BA07B35CF2FD7F": {
-              "ObjectName": "BlueprintGeneratedClass'BP_Ability_Base_C'",
-              "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Base.0"
-            },
-            "Icon_11_F8EF38624C72890DA50093880E07917C": {
-              "ObjectName": "Texture2D'tentacle-heart'",
-              "ObjectPath": "/Game/CustomAssets/Icons2/tentacle-heart.0"
-            }
-          }
-        },
-        "StaffGrave": {
-          "base": "Weapon_AllureStaff",
-          "fields": {
-            "ItemHandle_60_EFC3446F4BEB3A00026CE2A9EAC341F7": {
-              "DataTable": {
-                "ObjectName": "DataTable'DT_Items'",
-                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
-              },
-              "RowName": "StaffGrave"
-            },
-            "Name_6_4BDAD3B24B564228353D28A42C703448": {
-              "Namespace": "",
-              "Key": "7A963D79F1A673C45A75B5283E771288",
-              "SourceString": "Raise the Dead",
-              "LocalizedString": "Raise the Dead"
-            },
-            "Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0": {
-              "Namespace": "",
-              "Key": "5D87AE59BFE7EA6724FF2FF8642DB734",
-              "SourceString": "Calls the fallen back to fight at your side for 30 seconds.",
-              "LocalizedString": "Calls the fallen back to fight at your side for 30 seconds."
-            },
-            "UseAbilityClass_58_C99871DC465C861810BA07B35CF2FD7F": {
-              "ObjectName": "BlueprintGeneratedClass'BP_Ability_Base_C'",
-              "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Base.0"
-            },
-            "Icon_11_F8EF38624C72890DA50093880E07917C": {
-              "ObjectName": "Texture2D'daemon-skull'",
-              "ObjectPath": "/Game/CustomAssets/Icons2/daemon-skull.0"
-            }
-          }
-        },
         "Weapon_Graverobber": {
           "base": "Weapon_BlackSteelGreatsword",
           "fields": {
@@ -249,7 +57,31 @@
             ]
           }
         },
-        "StaffFlight": {
+        "SpellDeck": {
+          "base": "Collectible_Deck",
+          "fields": {
+            "ItemHandle_60_EFC3446F4BEB3A00026CE2A9EAC341F7": {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Items'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+              },
+              "RowName": "SpellDeck"
+            },
+            "Name_6_4BDAD3B24B564228353D28A42C703448": {
+              "Namespace": "",
+              "Key": "18D37BC070C13D688390D3B45002CC4A",
+              "SourceString": "Spell Deck",
+              "LocalizedString": "Spell Deck"
+            },
+            "Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0": {
+              "Namespace": "",
+              "Key": "04BCB8869454C142298F6B4AFA66644A",
+              "SourceString": "A deck of spell cards. Use it to see your sigils. Drag a card onto the hotbar to deploy its sigil.",
+              "LocalizedString": "A deck of spell cards. Use it to see your sigils. Drag a card onto the hotbar to deploy its sigil."
+            }
+          }
+        },
+        "SigilFireball": {
           "base": "Weapon_AllureStaff",
           "fields": {
             "ItemHandle_60_EFC3446F4BEB3A00026CE2A9EAC341F7": {
@@ -257,31 +89,33 @@
                 "ObjectName": "DataTable'DT_Items'",
                 "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
               },
-              "RowName": "StaffFlight"
+              "RowName": "SigilFireball"
             },
             "Name_6_4BDAD3B24B564228353D28A42C703448": {
               "Namespace": "",
-              "Key": "904B728C75D60A5F3A8E16F1CE40C1E2",
-              "SourceString": "Flight",
-              "LocalizedString": "Flight"
+              "Key": "003294CDA5D6EDA9D344497F339992D0",
+              "SourceString": "Fireball Sigil",
+              "LocalizedString": "Fireball Sigil"
             },
             "Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0": {
               "Namespace": "",
-              "Key": "25C4787D9834A76086D58F026B795BD1",
-              "SourceString": "Ride the wind for a short time. Hold W and look up or down to climb or dive. Cast again to land.",
-              "LocalizedString": "Ride the wind for a short time. Hold W and look up or down to climb or dive. Cast again to land."
+              "Key": "CE3E63EF836DE634660799049F8F3166",
+              "SourceString": "A rune-card bound to Fireball. Deploy it from the Spell Deck and select it on the hotbar to cast Fireball.",
+              "LocalizedString": "A rune-card bound to Fireball. Deploy it from the Spell Deck and select it on the hotbar to cast Fireball."
             },
             "UseAbilityClass_58_C99871DC465C861810BA07B35CF2FD7F": {
               "ObjectName": "BlueprintGeneratedClass'BP_Ability_Base_C'",
               "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Base.0"
             },
             "Icon_11_F8EF38624C72890DA50093880E07917C": {
-              "ObjectName": "Texture2D'meditation'",
-              "ObjectPath": "/Game/CustomAssets/Icons2/meditation.0"
-            }
+              "ObjectName": "Texture2D'thermometer-hot-red'",
+              "ObjectPath": "/Game/CustomAssets/Icons2/effects/thermometer-hot-red.0"
+            },
+            "Handles_68_3096FD37466273FC863D41933A1A1E1C": [],
+            "Weight_55_C78AF7A54A57615655795E9CE6AAF111": 0.1
           }
         },
-        "StaffCharm": {
+        "SigilStormBolt": {
           "base": "Weapon_AllureStaff",
           "fields": {
             "ItemHandle_60_EFC3446F4BEB3A00026CE2A9EAC341F7": {
@@ -289,19 +123,189 @@
                 "ObjectName": "DataTable'DT_Items'",
                 "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
               },
-              "RowName": "StaffCharm"
+              "RowName": "SigilStormBolt"
             },
             "Name_6_4BDAD3B24B564228353D28A42C703448": {
               "Namespace": "",
-              "Key": "E97FBD62DE1F9D2A1D9FC13219603D36",
-              "SourceString": "Charm",
-              "LocalizedString": "Charm"
+              "Key": "0F7435E3E6F089136C742654505CCDDF",
+              "SourceString": "Storm Bolt Sigil",
+              "LocalizedString": "Storm Bolt Sigil"
             },
             "Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0": {
               "Namespace": "",
-              "Key": "C59EB320CD1F8ACE01661700ACC9EE08",
-              "SourceString": "Charms a living creature at your aim to fight at your side for 30 seconds.",
-              "LocalizedString": "Charms a living creature at your aim to fight at your side for 30 seconds."
+              "Key": "D4F0E1DE10988A5FDAC98BFBC6BAC959",
+              "SourceString": "A rune-card bound to Storm Bolt. Deploy it from the Spell Deck and select it on the hotbar to cast Storm Bolt.",
+              "LocalizedString": "A rune-card bound to Storm Bolt. Deploy it from the Spell Deck and select it on the hotbar to cast Storm Bolt."
+            },
+            "UseAbilityClass_58_C99871DC465C861810BA07B35CF2FD7F": {
+              "ObjectName": "BlueprintGeneratedClass'BP_Ability_Base_C'",
+              "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Base.0"
+            },
+            "Icon_11_F8EF38624C72890DA50093880E07917C": {
+              "ObjectName": "Texture2D'embrassed-energy'",
+              "ObjectPath": "/Game/CustomAssets/Icons2/embrassed-energy.0"
+            },
+            "Handles_68_3096FD37466273FC863D41933A1A1E1C": [],
+            "Weight_55_C78AF7A54A57615655795E9CE6AAF111": 0.1
+          }
+        },
+        "SigilFrostSnare": {
+          "base": "Weapon_AllureStaff",
+          "fields": {
+            "ItemHandle_60_EFC3446F4BEB3A00026CE2A9EAC341F7": {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Items'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+              },
+              "RowName": "SigilFrostSnare"
+            },
+            "Name_6_4BDAD3B24B564228353D28A42C703448": {
+              "Namespace": "",
+              "Key": "DAC9B18FF48DB1697B3F281EE99D4A21",
+              "SourceString": "Frost Bolt Sigil",
+              "LocalizedString": "Frost Bolt Sigil"
+            },
+            "Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0": {
+              "Namespace": "",
+              "Key": "D5E47D47BCE2AEA207BBCAB245994B2E",
+              "SourceString": "A rune-card bound to Frost Bolt. Deploy it from the Spell Deck and select it on the hotbar to cast Frost Bolt.",
+              "LocalizedString": "A rune-card bound to Frost Bolt. Deploy it from the Spell Deck and select it on the hotbar to cast Frost Bolt."
+            },
+            "UseAbilityClass_58_C99871DC465C861810BA07B35CF2FD7F": {
+              "ObjectName": "BlueprintGeneratedClass'BP_Ability_Base_C'",
+              "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Base.0"
+            },
+            "Icon_11_F8EF38624C72890DA50093880E07917C": {
+              "ObjectName": "Texture2D'thermometer-cold-blue'",
+              "ObjectPath": "/Game/CustomAssets/Icons2/effects/thermometer-cold-blue.0"
+            },
+            "Handles_68_3096FD37466273FC863D41933A1A1E1C": [],
+            "Weight_55_C78AF7A54A57615655795E9CE6AAF111": 0.1
+          }
+        },
+        "SigilSanguineLance": {
+          "base": "Weapon_AllureStaff",
+          "fields": {
+            "ItemHandle_60_EFC3446F4BEB3A00026CE2A9EAC341F7": {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Items'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+              },
+              "RowName": "SigilSanguineLance"
+            },
+            "Name_6_4BDAD3B24B564228353D28A42C703448": {
+              "Namespace": "",
+              "Key": "A8993DAB78EA35A0E74801D800945166",
+              "SourceString": "Drain Life Sigil",
+              "LocalizedString": "Drain Life Sigil"
+            },
+            "Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0": {
+              "Namespace": "",
+              "Key": "4B9C1D720CB480F1EA674DCBD698CC8E",
+              "SourceString": "A rune-card bound to Drain Life. Deploy it from the Spell Deck and select it on the hotbar to cast Drain Life.",
+              "LocalizedString": "A rune-card bound to Drain Life. Deploy it from the Spell Deck and select it on the hotbar to cast Drain Life."
+            },
+            "UseAbilityClass_58_C99871DC465C861810BA07B35CF2FD7F": {
+              "ObjectName": "BlueprintGeneratedClass'BP_Ability_Base_C'",
+              "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Base.0"
+            },
+            "Icon_11_F8EF38624C72890DA50093880E07917C": {
+              "ObjectName": "Texture2D'bleeding-wound__1_'",
+              "ObjectPath": "/Game/CustomAssets/Icons2/effects/bleeding-wound__1_.0"
+            },
+            "Handles_68_3096FD37466273FC863D41933A1A1E1C": [],
+            "Weight_55_C78AF7A54A57615655795E9CE6AAF111": 0.1
+          }
+        },
+        "SigilTentacle": {
+          "base": "Weapon_AllureStaff",
+          "fields": {
+            "ItemHandle_60_EFC3446F4BEB3A00026CE2A9EAC341F7": {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Items'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+              },
+              "RowName": "SigilTentacle"
+            },
+            "Name_6_4BDAD3B24B564228353D28A42C703448": {
+              "Namespace": "",
+              "Key": "380B24A77549B630C0962895F9249B69",
+              "SourceString": "Tentacle Bloom Sigil",
+              "LocalizedString": "Tentacle Bloom Sigil"
+            },
+            "Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0": {
+              "Namespace": "",
+              "Key": "4930560399AE247655D1BBEC12342650",
+              "SourceString": "A rune-card bound to Tentacle Bloom. Deploy it from the Spell Deck and select it on the hotbar to cast Tentacle Bloom.",
+              "LocalizedString": "A rune-card bound to Tentacle Bloom. Deploy it from the Spell Deck and select it on the hotbar to cast Tentacle Bloom."
+            },
+            "UseAbilityClass_58_C99871DC465C861810BA07B35CF2FD7F": {
+              "ObjectName": "BlueprintGeneratedClass'BP_Ability_Base_C'",
+              "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Base.0"
+            },
+            "Icon_11_F8EF38624C72890DA50093880E07917C": {
+              "ObjectName": "Texture2D'tentacle-heart'",
+              "ObjectPath": "/Game/CustomAssets/Icons2/tentacle-heart.0"
+            },
+            "Handles_68_3096FD37466273FC863D41933A1A1E1C": [],
+            "Weight_55_C78AF7A54A57615655795E9CE6AAF111": 0.1
+          }
+        },
+        "SigilReanimate": {
+          "base": "Weapon_AllureStaff",
+          "fields": {
+            "ItemHandle_60_EFC3446F4BEB3A00026CE2A9EAC341F7": {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Items'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+              },
+              "RowName": "SigilReanimate"
+            },
+            "Name_6_4BDAD3B24B564228353D28A42C703448": {
+              "Namespace": "",
+              "Key": "F4DA521C2DF5B73F4364F3EAEEF7ED0A",
+              "SourceString": "Raise the Dead Sigil",
+              "LocalizedString": "Raise the Dead Sigil"
+            },
+            "Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0": {
+              "Namespace": "",
+              "Key": "5A796BF80ED5F453781F1F09056D31D8",
+              "SourceString": "A rune-card bound to Raise the Dead. Deploy it from the Spell Deck and select it on the hotbar to cast Raise the Dead.",
+              "LocalizedString": "A rune-card bound to Raise the Dead. Deploy it from the Spell Deck and select it on the hotbar to cast Raise the Dead."
+            },
+            "UseAbilityClass_58_C99871DC465C861810BA07B35CF2FD7F": {
+              "ObjectName": "BlueprintGeneratedClass'BP_Ability_Base_C'",
+              "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Base.0"
+            },
+            "Icon_11_F8EF38624C72890DA50093880E07917C": {
+              "ObjectName": "Texture2D'daemon-skull'",
+              "ObjectPath": "/Game/CustomAssets/Icons2/daemon-skull.0"
+            },
+            "Handles_68_3096FD37466273FC863D41933A1A1E1C": [],
+            "Weight_55_C78AF7A54A57615655795E9CE6AAF111": 0.1
+          }
+        },
+        "SigilCharm": {
+          "base": "Weapon_AllureStaff",
+          "fields": {
+            "ItemHandle_60_EFC3446F4BEB3A00026CE2A9EAC341F7": {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Items'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+              },
+              "RowName": "SigilCharm"
+            },
+            "Name_6_4BDAD3B24B564228353D28A42C703448": {
+              "Namespace": "",
+              "Key": "63670333951B9D1C8A5C620E6609FD77",
+              "SourceString": "Charm Sigil",
+              "LocalizedString": "Charm Sigil"
+            },
+            "Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0": {
+              "Namespace": "",
+              "Key": "431170685E06A21E414182153C17CE6A",
+              "SourceString": "A rune-card bound to Charm. Deploy it from the Spell Deck and select it on the hotbar to cast Charm.",
+              "LocalizedString": "A rune-card bound to Charm. Deploy it from the Spell Deck and select it on the hotbar to cast Charm."
             },
             "UseAbilityClass_58_C99871DC465C861810BA07B35CF2FD7F": {
               "ObjectName": "BlueprintGeneratedClass'BP_Ability_Base_C'",
@@ -310,7 +314,388 @@
             "Icon_11_F8EF38624C72890DA50093880E07917C": {
               "ObjectName": "Texture2D'charm'",
               "ObjectPath": "/Game/CustomAssets/Icons2/charm.0"
-            }
+            },
+            "Handles_68_3096FD37466273FC863D41933A1A1E1C": [],
+            "Weight_55_C78AF7A54A57615655795E9CE6AAF111": 0.1
+          }
+        },
+        "SigilFlight": {
+          "base": "Weapon_AllureStaff",
+          "fields": {
+            "ItemHandle_60_EFC3446F4BEB3A00026CE2A9EAC341F7": {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Items'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+              },
+              "RowName": "SigilFlight"
+            },
+            "Name_6_4BDAD3B24B564228353D28A42C703448": {
+              "Namespace": "",
+              "Key": "B11A5E7C9ACAA3AD81F9A88ECA0B36A7",
+              "SourceString": "Flight Sigil",
+              "LocalizedString": "Flight Sigil"
+            },
+            "Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0": {
+              "Namespace": "",
+              "Key": "974273ED5F9B1014E15A4B9401C9EBC3",
+              "SourceString": "A rune-card bound to Flight. Deploy it from the Spell Deck and select it on the hotbar to cast Flight.",
+              "LocalizedString": "A rune-card bound to Flight. Deploy it from the Spell Deck and select it on the hotbar to cast Flight."
+            },
+            "UseAbilityClass_58_C99871DC465C861810BA07B35CF2FD7F": {
+              "ObjectName": "BlueprintGeneratedClass'BP_Ability_Base_C'",
+              "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Base.0"
+            },
+            "Icon_11_F8EF38624C72890DA50093880E07917C": {
+              "ObjectName": "Texture2D'meditation'",
+              "ObjectPath": "/Game/CustomAssets/Icons2/meditation.0"
+            },
+            "Handles_68_3096FD37466273FC863D41933A1A1E1C": [],
+            "Weight_55_C78AF7A54A57615655795E9CE6AAF111": 0.1
+          }
+        },
+        "SigilReturnHome": {
+          "base": "Weapon_AllureStaff",
+          "fields": {
+            "ItemHandle_60_EFC3446F4BEB3A00026CE2A9EAC341F7": {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Items'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+              },
+              "RowName": "SigilReturnHome"
+            },
+            "Name_6_4BDAD3B24B564228353D28A42C703448": {
+              "Namespace": "",
+              "Key": "9D852BE40FE66D2268B754BF20E040EC",
+              "SourceString": "Return Home Sigil",
+              "LocalizedString": "Return Home Sigil"
+            },
+            "Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0": {
+              "Namespace": "",
+              "Key": "BA864615D60F42163AA7E79DBD8B33FF",
+              "SourceString": "A rune-card bound to Return Home. Deploy it from the Spell Deck and select it on the hotbar to cast Return Home.",
+              "LocalizedString": "A rune-card bound to Return Home. Deploy it from the Spell Deck and select it on the hotbar to cast Return Home."
+            },
+            "UseAbilityClass_58_C99871DC465C861810BA07B35CF2FD7F": {
+              "ObjectName": "BlueprintGeneratedClass'BP_Ability_Base_C'",
+              "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Base.0"
+            },
+            "Icon_11_F8EF38624C72890DA50093880E07917C": {
+              "ObjectName": "Texture2D'magic-portal'",
+              "ObjectPath": "/Game/CustomAssets/Icons2/magic-portal.0"
+            },
+            "Handles_68_3096FD37466273FC863D41933A1A1E1C": [],
+            "Weight_55_C78AF7A54A57615655795E9CE6AAF111": 0.1
+          }
+        },
+        "SigilFeast": {
+          "base": "Weapon_AllureStaff",
+          "fields": {
+            "ItemHandle_60_EFC3446F4BEB3A00026CE2A9EAC341F7": {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Items'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+              },
+              "RowName": "SigilFeast"
+            },
+            "Name_6_4BDAD3B24B564228353D28A42C703448": {
+              "Namespace": "",
+              "Key": "3F6C2A8E5B1D4C7A9E0F2B6D8C4A1E73",
+              "SourceString": "Feast Sigil",
+              "LocalizedString": "Feast Sigil"
+            },
+            "Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0": {
+              "Namespace": "",
+              "Key": "C4A8E2F6B1D94C3A8F7E5B2D6C0A9E14",
+              "SourceString": "A rune-card bound to Feast. Deploy it from the Spell Deck and select it on the hotbar to cast Feast.",
+              "LocalizedString": "A rune-card bound to Feast. Deploy it from the Spell Deck and select it on the hotbar to cast Feast."
+            },
+            "UseAbilityClass_58_C99871DC465C861810BA07B35CF2FD7F": {
+              "ObjectName": "BlueprintGeneratedClass'BP_Ability_Base_C'",
+              "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Base.0"
+            },
+            "Icon_11_F8EF38624C72890DA50093880E07917C": {
+              "ObjectName": "Texture2D'chicken-leg'",
+              "ObjectPath": "/Game/CustomAssets/Icons2/chicken-leg.0"
+            },
+            "Handles_68_3096FD37466273FC863D41933A1A1E1C": [],
+            "Weight_55_C78AF7A54A57615655795E9CE6AAF111": 0.1
+          }
+        },
+        "SigilMend": {
+          "base": "Weapon_AllureStaff",
+          "fields": {
+            "ItemHandle_60_EFC3446F4BEB3A00026CE2A9EAC341F7": {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Items'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+              },
+              "RowName": "SigilMend"
+            },
+            "Name_6_4BDAD3B24B564228353D28A42C703448": {
+              "Namespace": "",
+              "Key": "5A9E3C1F7B2D48E6A0C4F8B1D3E6A927",
+              "SourceString": "Mend Sigil",
+              "LocalizedString": "Mend Sigil"
+            },
+            "Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0": {
+              "Namespace": "",
+              "Key": "6B0F4D2A8C3E59F7B1D5A9C2E4F7B038",
+              "SourceString": "A rune-card bound to Mend. Deploy it from the Spell Deck and select it on the hotbar to cast Mend.",
+              "LocalizedString": "A rune-card bound to Mend. Deploy it from the Spell Deck and select it on the hotbar to cast Mend."
+            },
+            "UseAbilityClass_58_C99871DC465C861810BA07B35CF2FD7F": {
+              "ObjectName": "BlueprintGeneratedClass'BP_Ability_Base_C'",
+              "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Base.0"
+            },
+            "Icon_11_F8EF38624C72890DA50093880E07917C": {
+              "ObjectName": "Texture2D'hand-bandage__1_'",
+              "ObjectPath": "/Game/CustomAssets/Icons2/effects/hand-bandage__1_.0"
+            },
+            "Handles_68_3096FD37466273FC863D41933A1A1E1C": [],
+            "Weight_55_C78AF7A54A57615655795E9CE6AAF111": 0.1
+          }
+        },
+        "SigilVeil": {
+          "base": "Weapon_AllureStaff",
+          "fields": {
+            "ItemHandle_60_EFC3446F4BEB3A00026CE2A9EAC341F7": {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Items'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+              },
+              "RowName": "SigilVeil"
+            },
+            "Name_6_4BDAD3B24B564228353D28A42C703448": {
+              "Namespace": "",
+              "Key": "9C2A6E4B8D1F73A5C9E3B7D0F2A6C84D",
+              "SourceString": "Veil Sigil",
+              "LocalizedString": "Veil Sigil"
+            },
+            "Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0": {
+              "Namespace": "",
+              "Key": "0D3B7F5C9E2A84B6D0F4C8E1A3B7D95E",
+              "SourceString": "A rune-card bound to Veil. Deploy it from the Spell Deck and select it on the hotbar to cast Veil.",
+              "LocalizedString": "A rune-card bound to Veil. Deploy it from the Spell Deck and select it on the hotbar to cast Veil."
+            },
+            "UseAbilityClass_58_C99871DC465C861810BA07B35CF2FD7F": {
+              "ObjectName": "BlueprintGeneratedClass'BP_Ability_Base_C'",
+              "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/Abilities/Base/BP_Ability_Base.0"
+            },
+            "Icon_11_F8EF38624C72890DA50093880E07917C": {
+              "ObjectName": "Texture2D'bat'",
+              "ObjectPath": "/Game/CustomAssets/Icons2/bat.0"
+            },
+            "Handles_68_3096FD37466273FC863D41933A1A1E1C": [],
+            "Weight_55_C78AF7A54A57615655795E9CE6AAF111": 0.1
+          }
+        },
+        "Equipment_WarmageTop": {
+          "base": "Equipment_NomadsChest",
+          "fields": {
+            "ItemHandle_60_EFC3446F4BEB3A00026CE2A9EAC341F7": {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Items'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+              },
+              "RowName": "Equipment_WarmageTop"
+            },
+            "Name_6_4BDAD3B24B564228353D28A42C703448": {
+              "Namespace": "",
+              "Key": "4C3523C380F688138B6AFD52A9E5568F",
+              "SourceString": "Warmage Top",
+              "LocalizedString": "Warmage Top"
+            },
+            "Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0": {
+              "Namespace": "",
+              "Key": "3EC14D7DBEB52345AE862A89252690B4",
+              "SourceString": "Light armour in the style of the tower warmages.",
+              "LocalizedString": "Light armour in the style of the tower warmages."
+            },
+            "EquipmentAttributes_42_EA72711E462B319EAEF758964FF2416D": [
+              {
+                "GameplayTag_2_9682C35B48A5160809F4BFB3A6AECB2C": {
+                  "TagName": "EasyRPG.Attributes.Base.Armor"
+                },
+                "Value_5_43BD33CA455ADE70795B28BCBCDB22CD": 105.0
+              },
+              {
+                "GameplayTag_2_9682C35B48A5160809F4BFB3A6AECB2C": {
+                  "TagName": "EasyRPG.Attributes.Base.Evasion"
+                },
+                "Value_5_43BD33CA455ADE70795B28BCBCDB22CD": 0.16
+              },
+              {
+                "GameplayTag_2_9682C35B48A5160809F4BFB3A6AECB2C": {
+                  "TagName": "EasyRPG.Attributes.Base.MoveSpeed"
+                },
+                "Value_5_43BD33CA455ADE70795B28BCBCDB22CD": 0.15
+              }
+            ],
+            "MaxDurability_20_1F5A413E4DE4565794CBD38CAAF2CAD9": 300.0,
+            "ItemTags_35_3503C2784ACEE59E3DACB1B8942FF342": [
+              "EasyRPG.Items.Repairable",
+              "EasyRPG.Items.Equipment.Body",
+              "EasyRPG.Items.Equipment.LightArmor",
+              "EasyRPG.Items.Equipment.AllowBreastJiggle",
+              "EasyRPG.Items.Equipment.Warmage"
+            ],
+            "Weight_55_C78AF7A54A57615655795E9CE6AAF111": 0.8
+          }
+        },
+        "Equipment_WarmageLegs": {
+          "base": "Equipment_NomadsLegs",
+          "fields": {
+            "ItemHandle_60_EFC3446F4BEB3A00026CE2A9EAC341F7": {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Items'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+              },
+              "RowName": "Equipment_WarmageLegs"
+            },
+            "Name_6_4BDAD3B24B564228353D28A42C703448": {
+              "Namespace": "",
+              "Key": "089DBB8EE629D63A8E3B39788F1A4715",
+              "SourceString": "Warmage Legs",
+              "LocalizedString": "Warmage Legs"
+            },
+            "Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0": {
+              "Namespace": "",
+              "Key": "3EC14D7DBEB52345AE862A89252690B4",
+              "SourceString": "Light armour in the style of the tower warmages.",
+              "LocalizedString": "Light armour in the style of the tower warmages."
+            },
+            "EquipmentAttributes_42_EA72711E462B319EAEF758964FF2416D": [
+              {
+                "GameplayTag_2_9682C35B48A5160809F4BFB3A6AECB2C": {
+                  "TagName": "EasyRPG.Attributes.Base.Armor"
+                },
+                "Value_5_43BD33CA455ADE70795B28BCBCDB22CD": 105.0
+              },
+              {
+                "GameplayTag_2_9682C35B48A5160809F4BFB3A6AECB2C": {
+                  "TagName": "EasyRPG.Attributes.Base.Evasion"
+                },
+                "Value_5_43BD33CA455ADE70795B28BCBCDB22CD": 0.16
+              },
+              {
+                "GameplayTag_2_9682C35B48A5160809F4BFB3A6AECB2C": {
+                  "TagName": "EasyRPG.Attributes.Base.MoveSpeed"
+                },
+                "Value_5_43BD33CA455ADE70795B28BCBCDB22CD": 0.15
+              }
+            ],
+            "MaxDurability_20_1F5A413E4DE4565794CBD38CAAF2CAD9": 300.0,
+            "ItemTags_35_3503C2784ACEE59E3DACB1B8942FF342": [
+              "EasyRPG.Items.Repairable",
+              "EasyRPG.Items.Equipment.Pants",
+              "EasyRPG.Items.Equipment.LightArmor",
+              "EasyRPG.Items.Equipment.Warmage"
+            ],
+            "Weight_55_C78AF7A54A57615655795E9CE6AAF111": 0.8
+          }
+        },
+        "Equipment_WarmageBoots": {
+          "base": "Equipment_NomadsBoots",
+          "fields": {
+            "ItemHandle_60_EFC3446F4BEB3A00026CE2A9EAC341F7": {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Items'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+              },
+              "RowName": "Equipment_WarmageBoots"
+            },
+            "Name_6_4BDAD3B24B564228353D28A42C703448": {
+              "Namespace": "",
+              "Key": "37AE1C9647D4357C10DA185AEE4B94C0",
+              "SourceString": "Warmage Boots",
+              "LocalizedString": "Warmage Boots"
+            },
+            "Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0": {
+              "Namespace": "",
+              "Key": "3EC14D7DBEB52345AE862A89252690B4",
+              "SourceString": "Light armour in the style of the tower warmages.",
+              "LocalizedString": "Light armour in the style of the tower warmages."
+            },
+            "EquipmentAttributes_42_EA72711E462B319EAEF758964FF2416D": [
+              {
+                "GameplayTag_2_9682C35B48A5160809F4BFB3A6AECB2C": {
+                  "TagName": "EasyRPG.Attributes.Base.Armor"
+                },
+                "Value_5_43BD33CA455ADE70795B28BCBCDB22CD": 45.0
+              },
+              {
+                "GameplayTag_2_9682C35B48A5160809F4BFB3A6AECB2C": {
+                  "TagName": "EasyRPG.Attributes.Base.Evasion"
+                },
+                "Value_5_43BD33CA455ADE70795B28BCBCDB22CD": 0.07
+              },
+              {
+                "GameplayTag_2_9682C35B48A5160809F4BFB3A6AECB2C": {
+                  "TagName": "EasyRPG.Attributes.Base.MoveSpeed"
+                },
+                "Value_5_43BD33CA455ADE70795B28BCBCDB22CD": 0.1
+              }
+            ],
+            "MaxDurability_20_1F5A413E4DE4565794CBD38CAAF2CAD9": 300.0,
+            "ItemTags_35_3503C2784ACEE59E3DACB1B8942FF342": [
+              "EasyRPG.Items.Repairable",
+              "EasyRPG.Items.Equipment.Feet",
+              "EasyRPG.Items.Equipment.LightArmor",
+              "EasyRPG.Items.Equipment.Warmage"
+            ],
+            "Weight_55_C78AF7A54A57615655795E9CE6AAF111": 0.5
+          }
+        },
+        "Equipment_WarmageGloves": {
+          "base": "Equipment_NomadsGloves",
+          "fields": {
+            "ItemHandle_60_EFC3446F4BEB3A00026CE2A9EAC341F7": {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Items'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+              },
+              "RowName": "Equipment_WarmageGloves"
+            },
+            "Name_6_4BDAD3B24B564228353D28A42C703448": {
+              "Namespace": "",
+              "Key": "BFEF877675E9D37F95E6BE7C64E3637B",
+              "SourceString": "Warmage Gloves",
+              "LocalizedString": "Warmage Gloves"
+            },
+            "Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0": {
+              "Namespace": "",
+              "Key": "3EC14D7DBEB52345AE862A89252690B4",
+              "SourceString": "Light armour in the style of the tower warmages.",
+              "LocalizedString": "Light armour in the style of the tower warmages."
+            },
+            "EquipmentAttributes_42_EA72711E462B319EAEF758964FF2416D": [
+              {
+                "GameplayTag_2_9682C35B48A5160809F4BFB3A6AECB2C": {
+                  "TagName": "EasyRPG.Attributes.Base.Armor"
+                },
+                "Value_5_43BD33CA455ADE70795B28BCBCDB22CD": 45.0
+              },
+              {
+                "GameplayTag_2_9682C35B48A5160809F4BFB3A6AECB2C": {
+                  "TagName": "EasyRPG.Attributes.Base.Evasion"
+                },
+                "Value_5_43BD33CA455ADE70795B28BCBCDB22CD": 0.07
+              },
+              {
+                "GameplayTag_2_9682C35B48A5160809F4BFB3A6AECB2C": {
+                  "TagName": "EasyRPG.Attributes.Base.MoveSpeed"
+                },
+                "Value_5_43BD33CA455ADE70795B28BCBCDB22CD": 0.1
+              }
+            ],
+            "MaxDurability_20_1F5A413E4DE4565794CBD38CAAF2CAD9": 300.0,
+            "ItemTags_35_3503C2784ACEE59E3DACB1B8942FF342": [
+              "EasyRPG.Items.Repairable",
+              "EasyRPG.Items.Equipment.Hands",
+              "EasyRPG.Items.Equipment.LightArmor",
+              "EasyRPG.Items.Equipment.Warmage"
+            ],
+            "Weight_55_C78AF7A54A57615655795E9CE6AAF111": 0.3
           }
         }
       }
@@ -318,564 +703,6 @@
     "DT_Blueprints": {
       "modified": {},
       "added": {
-        "Workbench_PyromancyStaff": {
-          "base": "Workbench_BlackSteelGreatSword",
-          "fields": {
-            "ID_2_5D33C3D44B2F46F0C201B7B76F6E3124": "Workbench_PyromancyStaff",
-            "Name_5_632E02094B28A246B04C2CA5B804E37C": {
-              "Namespace": "",
-              "Key": "8B1B8D9337C900DE3D7E9DD29C076C53",
-              "SourceString": "Fireball",
-              "LocalizedString": "Fireball"
-            },
-            "Description_7_5952DABF49426EFF4C6E3FB906A6FD5F": {
-              "Namespace": "",
-              "Key": "3F60215CD2B87A0198E4B013A15442D5",
-              "SourceString": "Hurls a fireball that burns the target.",
-              "LocalizedString": "Hurls a fireball that burns the target."
-            },
-            "ResultItems_24_F29B467446646A483FF74CA145FC557C": [
-              {
-                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
-                  "DataTable": {
-                    "ObjectName": "DataTable'DT_Items'",
-                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
-                  },
-                  "RowName": "PyromancyStaff"
-                },
-                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
-                "Charges_10_339CC79547E72677180335A322817578": -1,
-                "Durability_13_57164427438EA821765796B788C2C8ED": -1,
-                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1
-              }
-            ],
-            "Icon_10_A5D49F7340C7BED9BBB6F9B908FCC12E": {
-              "ObjectName": "Texture2D'thermometer-hot-red'",
-              "ObjectPath": "/Game/CustomAssets/Icons2/effects/thermometer-hot-red.0"
-            },
-            "RequiredItems_14_787199FF4FABAE653A7F83B78A886C02": [
-              {
-                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
-                  "DataTable": {
-                    "ObjectName": "DataTable'DT_Items'",
-                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
-                  },
-                  "RowName": "Component_Crystal"
-                },
-                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
-                "Charges_10_339CC79547E72677180335A322817578": -1,
-                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
-                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
-              },
-              {
-                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
-                  "DataTable": {
-                    "ObjectName": "DataTable'DT_Items'",
-                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
-                  },
-                  "RowName": "Component_BlackSteelIngot"
-                },
-                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
-                "Charges_10_339CC79547E72677180335A322817578": -1,
-                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
-                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
-              },
-              {
-                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
-                  "DataTable": {
-                    "ObjectName": "DataTable'DT_Items'",
-                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
-                  },
-                  "RowName": "Component_Resin"
-                },
-                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 5,
-                "Charges_10_339CC79547E72677180335A322817578": -1,
-                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
-                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
-              },
-              {
-                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
-                  "DataTable": {
-                    "ObjectName": "DataTable'DT_Items'",
-                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
-                  },
-                  "RowName": "Component_Brimstone"
-                },
-                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 5,
-                "Charges_10_339CC79547E72677180335A322817578": -1,
-                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
-                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
-              }
-            ],
-            "RequiredTime_20_1C7078854704790C348DF88754E704F4": 20.0,
-            "Experience_27_84A6FD1241D1EA6DF0A8229B559B23C3": 1000.0
-          }
-        },
-        "Workbench_NecromancyStaff": {
-          "base": "Workbench_BlackSteelGreatSword",
-          "fields": {
-            "ID_2_5D33C3D44B2F46F0C201B7B76F6E3124": "Workbench_NecromancyStaff",
-            "Name_5_632E02094B28A246B04C2CA5B804E37C": {
-              "Namespace": "",
-              "Key": "B00AA6925721E4ECE1C5C331B8E49FE0",
-              "SourceString": "Drain Life",
-              "LocalizedString": "Drain Life"
-            },
-            "Description_7_5952DABF49426EFF4C6E3FB906A6FD5F": {
-              "Namespace": "",
-              "Key": "13CA93716C09F4154F227018E4540243",
-              "SourceString": "A bleeding wound that heals you.",
-              "LocalizedString": "A bleeding wound that heals you."
-            },
-            "ResultItems_24_F29B467446646A483FF74CA145FC557C": [
-              {
-                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
-                  "DataTable": {
-                    "ObjectName": "DataTable'DT_Items'",
-                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
-                  },
-                  "RowName": "NecromancyStaff"
-                },
-                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
-                "Charges_10_339CC79547E72677180335A322817578": -1,
-                "Durability_13_57164427438EA821765796B788C2C8ED": -1,
-                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1
-              }
-            ],
-            "Icon_10_A5D49F7340C7BED9BBB6F9B908FCC12E": {
-              "ObjectName": "Texture2D'bleeding-wound__1_'",
-              "ObjectPath": "/Game/CustomAssets/Icons2/effects/bleeding-wound__1_.0"
-            },
-            "RequiredItems_14_787199FF4FABAE653A7F83B78A886C02": [
-              {
-                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
-                  "DataTable": {
-                    "ObjectName": "DataTable'DT_Items'",
-                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
-                  },
-                  "RowName": "Component_Crystal"
-                },
-                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
-                "Charges_10_339CC79547E72677180335A322817578": -1,
-                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
-                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
-              },
-              {
-                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
-                  "DataTable": {
-                    "ObjectName": "DataTable'DT_Items'",
-                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
-                  },
-                  "RowName": "Component_BlackSteelIngot"
-                },
-                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
-                "Charges_10_339CC79547E72677180335A322817578": -1,
-                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
-                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
-              },
-              {
-                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
-                  "DataTable": {
-                    "ObjectName": "DataTable'DT_Items'",
-                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
-                  },
-                  "RowName": "Component_Resin"
-                },
-                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 5,
-                "Charges_10_339CC79547E72677180335A322817578": -1,
-                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
-                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
-              },
-              {
-                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
-                  "DataTable": {
-                    "ObjectName": "DataTable'DT_Items'",
-                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
-                  },
-                  "RowName": "Component_Deathroot"
-                },
-                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 5,
-                "Charges_10_339CC79547E72677180335A322817578": -1,
-                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
-                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
-              }
-            ],
-            "RequiredTime_20_1C7078854704790C348DF88754E704F4": 20.0,
-            "Experience_27_84A6FD1241D1EA6DF0A8229B559B23C3": 1000.0
-          }
-        },
-        "Workbench_IllusionStaff": {
-          "base": "Workbench_BlackSteelGreatSword",
-          "fields": {
-            "ID_2_5D33C3D44B2F46F0C201B7B76F6E3124": "Workbench_IllusionStaff",
-            "Name_5_632E02094B28A246B04C2CA5B804E37C": {
-              "Namespace": "",
-              "Key": "F15B5FBBEB43076D3D85461D4DF2E342",
-              "SourceString": "Frost Bolt",
-              "LocalizedString": "Frost Bolt"
-            },
-            "Description_7_5952DABF49426EFF4C6E3FB906A6FD5F": {
-              "Namespace": "",
-              "Key": "6AC7490D8DD34918CE554A7C275943CC",
-              "SourceString": "An icy bolt that slows the target.",
-              "LocalizedString": "An icy bolt that slows the target."
-            },
-            "ResultItems_24_F29B467446646A483FF74CA145FC557C": [
-              {
-                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
-                  "DataTable": {
-                    "ObjectName": "DataTable'DT_Items'",
-                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
-                  },
-                  "RowName": "IllusionStaff"
-                },
-                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
-                "Charges_10_339CC79547E72677180335A322817578": -1,
-                "Durability_13_57164427438EA821765796B788C2C8ED": -1,
-                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1
-              }
-            ],
-            "Icon_10_A5D49F7340C7BED9BBB6F9B908FCC12E": {
-              "ObjectName": "Texture2D'thermometer-cold-blue'",
-              "ObjectPath": "/Game/CustomAssets/Icons2/effects/thermometer-cold-blue.0"
-            },
-            "RequiredItems_14_787199FF4FABAE653A7F83B78A886C02": [
-              {
-                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
-                  "DataTable": {
-                    "ObjectName": "DataTable'DT_Items'",
-                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
-                  },
-                  "RowName": "Component_Crystal"
-                },
-                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
-                "Charges_10_339CC79547E72677180335A322817578": -1,
-                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
-                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
-              },
-              {
-                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
-                  "DataTable": {
-                    "ObjectName": "DataTable'DT_Items'",
-                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
-                  },
-                  "RowName": "Component_BlackSteelIngot"
-                },
-                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
-                "Charges_10_339CC79547E72677180335A322817578": -1,
-                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
-                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
-              },
-              {
-                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
-                  "DataTable": {
-                    "ObjectName": "DataTable'DT_Items'",
-                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
-                  },
-                  "RowName": "Component_Resin"
-                },
-                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 5,
-                "Charges_10_339CC79547E72677180335A322817578": -1,
-                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
-                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
-              },
-              {
-                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
-                  "DataTable": {
-                    "ObjectName": "DataTable'DT_Items'",
-                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
-                  },
-                  "RowName": "Component_BlueFlowers"
-                },
-                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 5,
-                "Charges_10_339CC79547E72677180335A322817578": -1,
-                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
-                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
-              }
-            ],
-            "RequiredTime_20_1C7078854704790C348DF88754E704F4": 20.0,
-            "Experience_27_84A6FD1241D1EA6DF0A8229B559B23C3": 1000.0
-          }
-        },
-        "Workbench_StormStaff": {
-          "base": "Workbench_BlackSteelGreatSword",
-          "fields": {
-            "ID_2_5D33C3D44B2F46F0C201B7B76F6E3124": "Workbench_StormStaff",
-            "Name_5_632E02094B28A246B04C2CA5B804E37C": {
-              "Namespace": "",
-              "Key": "049A2E498BE4E713756D43FA8B541B6E",
-              "SourceString": "Storm Bolt",
-              "LocalizedString": "Storm Bolt"
-            },
-            "Description_7_5952DABF49426EFF4C6E3FB906A6FD5F": {
-              "Namespace": "",
-              "Key": "A269CD6E66B3B2E0904415C27F33B48A",
-              "SourceString": "Calls down lightning that stuns and sets off burns.",
-              "LocalizedString": "Calls down lightning that stuns and sets off burns."
-            },
-            "ResultItems_24_F29B467446646A483FF74CA145FC557C": [
-              {
-                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
-                  "DataTable": {
-                    "ObjectName": "DataTable'DT_Items'",
-                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
-                  },
-                  "RowName": "StormStaff"
-                },
-                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
-                "Charges_10_339CC79547E72677180335A322817578": -1,
-                "Durability_13_57164427438EA821765796B788C2C8ED": -1,
-                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1
-              }
-            ],
-            "Icon_10_A5D49F7340C7BED9BBB6F9B908FCC12E": {
-              "ObjectName": "Texture2D'embrassed-energy'",
-              "ObjectPath": "/Game/CustomAssets/Icons2/embrassed-energy.0"
-            },
-            "RequiredItems_14_787199FF4FABAE653A7F83B78A886C02": [
-              {
-                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
-                  "DataTable": {
-                    "ObjectName": "DataTable'DT_Items'",
-                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
-                  },
-                  "RowName": "Component_Crystal"
-                },
-                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
-                "Charges_10_339CC79547E72677180335A322817578": -1,
-                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
-                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
-              },
-              {
-                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
-                  "DataTable": {
-                    "ObjectName": "DataTable'DT_Items'",
-                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
-                  },
-                  "RowName": "Component_BlackSteelIngot"
-                },
-                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
-                "Charges_10_339CC79547E72677180335A322817578": -1,
-                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
-                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
-              },
-              {
-                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
-                  "DataTable": {
-                    "ObjectName": "DataTable'DT_Items'",
-                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
-                  },
-                  "RowName": "Component_Resin"
-                },
-                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 5,
-                "Charges_10_339CC79547E72677180335A322817578": -1,
-                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
-                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
-              },
-              {
-                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
-                  "DataTable": {
-                    "ObjectName": "DataTable'DT_Items'",
-                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
-                  },
-                  "RowName": "Component_Copper"
-                },
-                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 5,
-                "Charges_10_339CC79547E72677180335A322817578": -1,
-                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
-                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
-              }
-            ],
-            "RequiredTime_20_1C7078854704790C348DF88754E704F4": 20.0,
-            "Experience_27_84A6FD1241D1EA6DF0A8229B559B23C3": 1000.0
-          }
-        },
-        "Workbench_StaffTentacle": {
-          "base": "Workbench_BlackSteelGreatSword",
-          "fields": {
-            "ID_2_5D33C3D44B2F46F0C201B7B76F6E3124": "Workbench_StaffTentacle",
-            "Name_5_632E02094B28A246B04C2CA5B804E37C": {
-              "Namespace": "",
-              "Key": "B7F53BFEE1882606FD4EAB0C23BAEE02",
-              "SourceString": "Tentacle Bloom",
-              "LocalizedString": "Tentacle Bloom"
-            },
-            "Description_7_5952DABF49426EFF4C6E3FB906A6FD5F": {
-              "Namespace": "",
-              "Key": "13811CCD7C8310AE5056DAA6D7CAC590",
-              "SourceString": "Calls a tentacle flower out of the ground where you aim.",
-              "LocalizedString": "Calls a tentacle flower out of the ground where you aim."
-            },
-            "ResultItems_24_F29B467446646A483FF74CA145FC557C": [
-              {
-                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
-                  "DataTable": {
-                    "ObjectName": "DataTable'DT_Items'",
-                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
-                  },
-                  "RowName": "StaffTentacle"
-                },
-                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
-                "Charges_10_339CC79547E72677180335A322817578": -1,
-                "Durability_13_57164427438EA821765796B788C2C8ED": -1,
-                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1
-              }
-            ],
-            "Icon_10_A5D49F7340C7BED9BBB6F9B908FCC12E": {
-              "ObjectName": "Texture2D'tentacle-heart'",
-              "ObjectPath": "/Game/CustomAssets/Icons2/tentacle-heart.0"
-            },
-            "RequiredItems_14_787199FF4FABAE653A7F83B78A886C02": [
-              {
-                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
-                  "DataTable": {
-                    "ObjectName": "DataTable'DT_Items'",
-                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
-                  },
-                  "RowName": "Component_Crystal"
-                },
-                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
-                "Charges_10_339CC79547E72677180335A322817578": -1,
-                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
-                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
-              },
-              {
-                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
-                  "DataTable": {
-                    "ObjectName": "DataTable'DT_Items'",
-                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
-                  },
-                  "RowName": "Component_BlackSteelIngot"
-                },
-                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
-                "Charges_10_339CC79547E72677180335A322817578": -1,
-                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
-                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
-              },
-              {
-                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
-                  "DataTable": {
-                    "ObjectName": "DataTable'DT_Items'",
-                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
-                  },
-                  "RowName": "Component_Resin"
-                },
-                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 5,
-                "Charges_10_339CC79547E72677180335A322817578": -1,
-                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
-                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
-              },
-              {
-                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
-                  "DataTable": {
-                    "ObjectName": "DataTable'DT_Items'",
-                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
-                  },
-                  "RowName": "Component_Mushroom"
-                },
-                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 5,
-                "Charges_10_339CC79547E72677180335A322817578": -1,
-                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
-                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
-              }
-            ],
-            "RequiredTime_20_1C7078854704790C348DF88754E704F4": 20.0,
-            "Experience_27_84A6FD1241D1EA6DF0A8229B559B23C3": 1000.0
-          }
-        },
-        "Workbench_StaffGrave": {
-          "base": "Workbench_BlackSteelGreatSword",
-          "fields": {
-            "ID_2_5D33C3D44B2F46F0C201B7B76F6E3124": "Workbench_StaffGrave",
-            "Name_5_632E02094B28A246B04C2CA5B804E37C": {
-              "Namespace": "",
-              "Key": "7A963D79F1A673C45A75B5283E771288",
-              "SourceString": "Raise the Dead",
-              "LocalizedString": "Raise the Dead"
-            },
-            "Description_7_5952DABF49426EFF4C6E3FB906A6FD5F": {
-              "Namespace": "",
-              "Key": "5D87AE59BFE7EA6724FF2FF8642DB734",
-              "SourceString": "Calls the fallen back to fight at your side for 30 seconds.",
-              "LocalizedString": "Calls the fallen back to fight at your side for 30 seconds."
-            },
-            "ResultItems_24_F29B467446646A483FF74CA145FC557C": [
-              {
-                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
-                  "DataTable": {
-                    "ObjectName": "DataTable'DT_Items'",
-                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
-                  },
-                  "RowName": "StaffGrave"
-                },
-                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
-                "Charges_10_339CC79547E72677180335A322817578": -1,
-                "Durability_13_57164427438EA821765796B788C2C8ED": -1,
-                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1
-              }
-            ],
-            "Icon_10_A5D49F7340C7BED9BBB6F9B908FCC12E": {
-              "ObjectName": "Texture2D'daemon-skull'",
-              "ObjectPath": "/Game/CustomAssets/Icons2/daemon-skull.0"
-            },
-            "RequiredItems_14_787199FF4FABAE653A7F83B78A886C02": [
-              {
-                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
-                  "DataTable": {
-                    "ObjectName": "DataTable'DT_Items'",
-                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
-                  },
-                  "RowName": "Component_Crystal"
-                },
-                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
-                "Charges_10_339CC79547E72677180335A322817578": -1,
-                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
-                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
-              },
-              {
-                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
-                  "DataTable": {
-                    "ObjectName": "DataTable'DT_Items'",
-                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
-                  },
-                  "RowName": "Component_BlackSteelIngot"
-                },
-                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
-                "Charges_10_339CC79547E72677180335A322817578": -1,
-                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
-                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
-              },
-              {
-                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
-                  "DataTable": {
-                    "ObjectName": "DataTable'DT_Items'",
-                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
-                  },
-                  "RowName": "Component_Resin"
-                },
-                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 5,
-                "Charges_10_339CC79547E72677180335A322817578": -1,
-                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
-                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
-              },
-              {
-                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
-                  "DataTable": {
-                    "ObjectName": "DataTable'DT_Items'",
-                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
-                  },
-                  "RowName": "Component_Herbs"
-                },
-                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 5,
-                "Charges_10_339CC79547E72677180335A322817578": -1,
-                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
-                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
-              }
-            ],
-            "RequiredTime_20_1C7078854704790C348DF88754E704F4": 20.0,
-            "Experience_27_84A6FD1241D1EA6DF0A8229B559B23C3": 1000.0
-          }
-        },
         "Workbench_Graverobber": {
           "base": "Workbench_BlackSteelGreatSword",
           "fields": {
@@ -965,21 +792,21 @@
             "Experience_27_84A6FD1241D1EA6DF0A8229B559B23C3": 1500.0
           }
         },
-        "Workbench_StaffFlight": {
+        "Workbench_SpellDeck": {
           "base": "Workbench_BlackSteelGreatSword",
           "fields": {
-            "ID_2_5D33C3D44B2F46F0C201B7B76F6E3124": "Workbench_StaffFlight",
+            "ID_2_5D33C3D44B2F46F0C201B7B76F6E3124": "Workbench_SpellDeck",
             "Name_5_632E02094B28A246B04C2CA5B804E37C": {
               "Namespace": "",
-              "Key": "904B728C75D60A5F3A8E16F1CE40C1E2",
-              "SourceString": "Flight",
-              "LocalizedString": "Flight"
+              "Key": "79210ABB9FC427B557F74BFA159136AD",
+              "SourceString": "Spell Deck",
+              "LocalizedString": "Spell Deck"
             },
             "Description_7_5952DABF49426EFF4C6E3FB906A6FD5F": {
               "Namespace": "",
-              "Key": "25C4787D9834A76086D58F026B795BD1",
-              "SourceString": "Ride the wind for a short time. Hold W and look up or down to climb or dive. Cast again to land.",
-              "LocalizedString": "Ride the wind for a short time. Hold W and look up or down to climb or dive. Cast again to land."
+              "Key": "BDC81F1D3D46492112FB5FDF889BC745",
+              "SourceString": "A deck of spell cards. Use it to see your sigils and drag them onto your hotbar.",
+              "LocalizedString": "A deck of spell cards. Use it to see your sigils and drag them onto your hotbar."
             },
             "ResultItems_24_F29B467446646A483FF74CA145FC557C": [
               {
@@ -988,7 +815,7 @@
                     "ObjectName": "DataTable'DT_Items'",
                     "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
                   },
-                  "RowName": "StaffFlight"
+                  "RowName": "SpellDeck"
                 },
                 "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
                 "Charges_10_339CC79547E72677180335A322817578": -1,
@@ -996,10 +823,6 @@
                 "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1
               }
             ],
-            "Icon_10_A5D49F7340C7BED9BBB6F9B908FCC12E": {
-              "ObjectName": "Texture2D'meditation'",
-              "ObjectPath": "/Game/CustomAssets/Icons2/meditation.0"
-            },
             "RequiredItems_14_787199FF4FABAE653A7F83B78A886C02": [
               {
                 "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
@@ -1011,8 +834,8 @@
                 },
                 "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
                 "Charges_10_339CC79547E72677180335A322817578": -1,
-                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
-                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1
               },
               {
                 "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
@@ -1024,8 +847,8 @@
                 },
                 "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
                 "Charges_10_339CC79547E72677180335A322817578": -1,
-                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
-                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1
               },
               {
                 "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
@@ -1037,8 +860,8 @@
                 },
                 "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 5,
                 "Charges_10_339CC79547E72677180335A322817578": -1,
-                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
-                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1
               },
               {
                 "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
@@ -1050,29 +873,33 @@
                 },
                 "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 5,
                 "Charges_10_339CC79547E72677180335A322817578": -1,
-                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
-                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1
               }
             ],
             "RequiredTime_20_1C7078854704790C348DF88754E704F4": 20.0,
-            "Experience_27_84A6FD1241D1EA6DF0A8229B559B23C3": 1000.0
+            "Experience_27_84A6FD1241D1EA6DF0A8229B559B23C3": 1000.0,
+            "Icon_10_A5D49F7340C7BED9BBB6F9B908FCC12E": {
+              "ObjectName": "Texture2D'Thumb_SM_Deck2'",
+              "ObjectPath": "/Game/Thumbnails/Thumb_SM_Deck2.0"
+            }
           }
         },
-        "Workbench_StaffCharm": {
+        "Workbench_WarmageTop": {
           "base": "Workbench_BlackSteelGreatSword",
           "fields": {
-            "ID_2_5D33C3D44B2F46F0C201B7B76F6E3124": "Workbench_StaffCharm",
+            "ID_2_5D33C3D44B2F46F0C201B7B76F6E3124": "Workbench_WarmageTop",
             "Name_5_632E02094B28A246B04C2CA5B804E37C": {
               "Namespace": "",
-              "Key": "E97FBD62DE1F9D2A1D9FC13219603D36",
-              "SourceString": "Charm",
-              "LocalizedString": "Charm"
+              "Key": "4C3523C380F688138B6AFD52A9E5568F",
+              "SourceString": "Warmage Top",
+              "LocalizedString": "Warmage Top"
             },
             "Description_7_5952DABF49426EFF4C6E3FB906A6FD5F": {
               "Namespace": "",
-              "Key": "C59EB320CD1F8ACE01661700ACC9EE08",
-              "SourceString": "Charms a living creature at your aim to fight at your side for 30 seconds.",
-              "LocalizedString": "Charms a living creature at your aim to fight at your side for 30 seconds."
+              "Key": "3EC14D7DBEB52345AE862A89252690B4",
+              "SourceString": "Light armour in the style of the tower warmages.",
+              "LocalizedString": "Light armour in the style of the tower warmages."
             },
             "ResultItems_24_F29B467446646A483FF74CA145FC557C": [
               {
@@ -1081,7 +908,7 @@
                     "ObjectName": "DataTable'DT_Items'",
                     "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
                   },
-                  "RowName": "StaffCharm"
+                  "RowName": "Equipment_WarmageTop"
                 },
                 "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
                 "Charges_10_339CC79547E72677180335A322817578": -1,
@@ -1089,10 +916,6 @@
                 "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1
               }
             ],
-            "Icon_10_A5D49F7340C7BED9BBB6F9B908FCC12E": {
-              "ObjectName": "Texture2D'charm'",
-              "ObjectPath": "/Game/CustomAssets/Icons2/charm.0"
-            },
             "RequiredItems_14_787199FF4FABAE653A7F83B78A886C02": [
               {
                 "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
@@ -1104,8 +927,8 @@
                 },
                 "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
                 "Charges_10_339CC79547E72677180335A322817578": -1,
-                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
-                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1
               },
               {
                 "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
@@ -1117,8 +940,8 @@
                 },
                 "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
                 "Charges_10_339CC79547E72677180335A322817578": -1,
-                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
-                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1
               },
               {
                 "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
@@ -1130,8 +953,8 @@
                 },
                 "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 5,
                 "Charges_10_339CC79547E72677180335A322817578": -1,
-                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
-                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1
               },
               {
                 "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
@@ -1139,16 +962,299 @@
                     "ObjectName": "DataTable'DT_Items'",
                     "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
                   },
-                  "RowName": "Component_RedFlowers"
+                  "RowName": "Component_Silk"
                 },
                 "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 5,
                 "Charges_10_339CC79547E72677180335A322817578": -1,
-                "Durability_13_57164427438EA821765796B788C2C8ED": -1.0,
-                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1.0
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1
               }
             ],
             "RequiredTime_20_1C7078854704790C348DF88754E704F4": 20.0,
-            "Experience_27_84A6FD1241D1EA6DF0A8229B559B23C3": 1000.0
+            "Experience_27_84A6FD1241D1EA6DF0A8229B559B23C3": 1000.0,
+            "Icon_10_A5D49F7340C7BED9BBB6F9B908FCC12E": {
+              "ObjectName": "Texture2D'Thumb_Tier1LightTop_SectionMerge1'",
+              "ObjectPath": "/Game/Thumbnails/Thumb_Tier1LightTop_SectionMerge1.0"
+            }
+          }
+        },
+        "Workbench_WarmageLegs": {
+          "base": "Workbench_BlackSteelGreatSword",
+          "fields": {
+            "ID_2_5D33C3D44B2F46F0C201B7B76F6E3124": "Workbench_WarmageLegs",
+            "Name_5_632E02094B28A246B04C2CA5B804E37C": {
+              "Namespace": "",
+              "Key": "089DBB8EE629D63A8E3B39788F1A4715",
+              "SourceString": "Warmage Legs",
+              "LocalizedString": "Warmage Legs"
+            },
+            "Description_7_5952DABF49426EFF4C6E3FB906A6FD5F": {
+              "Namespace": "",
+              "Key": "3EC14D7DBEB52345AE862A89252690B4",
+              "SourceString": "Light armour in the style of the tower warmages.",
+              "LocalizedString": "Light armour in the style of the tower warmages."
+            },
+            "ResultItems_24_F29B467446646A483FF74CA145FC557C": [
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Equipment_WarmageLegs"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1
+              }
+            ],
+            "RequiredItems_14_787199FF4FABAE653A7F83B78A886C02": [
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_Crystal"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1
+              },
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_BlackSteelIngot"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1
+              },
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_Resin"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 5,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1
+              },
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_Silk"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 4,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1
+              }
+            ],
+            "RequiredTime_20_1C7078854704790C348DF88754E704F4": 20.0,
+            "Experience_27_84A6FD1241D1EA6DF0A8229B559B23C3": 1000.0,
+            "Icon_10_A5D49F7340C7BED9BBB6F9B908FCC12E": {
+              "ObjectName": "Texture2D'Thumb_Tier1LightLegs_SectionMerge1'",
+              "ObjectPath": "/Game/Thumbnails/Thumb_Tier1LightLegs_SectionMerge1.0"
+            }
+          }
+        },
+        "Workbench_WarmageBoots": {
+          "base": "Workbench_BlackSteelGreatSword",
+          "fields": {
+            "ID_2_5D33C3D44B2F46F0C201B7B76F6E3124": "Workbench_WarmageBoots",
+            "Name_5_632E02094B28A246B04C2CA5B804E37C": {
+              "Namespace": "",
+              "Key": "37AE1C9647D4357C10DA185AEE4B94C0",
+              "SourceString": "Warmage Boots",
+              "LocalizedString": "Warmage Boots"
+            },
+            "Description_7_5952DABF49426EFF4C6E3FB906A6FD5F": {
+              "Namespace": "",
+              "Key": "3EC14D7DBEB52345AE862A89252690B4",
+              "SourceString": "Light armour in the style of the tower warmages.",
+              "LocalizedString": "Light armour in the style of the tower warmages."
+            },
+            "ResultItems_24_F29B467446646A483FF74CA145FC557C": [
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Equipment_WarmageBoots"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1
+              }
+            ],
+            "RequiredItems_14_787199FF4FABAE653A7F83B78A886C02": [
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_Crystal"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1
+              },
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_BlackSteelIngot"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1
+              },
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_Resin"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 5,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1
+              },
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_Leather"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 4,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1
+              }
+            ],
+            "RequiredTime_20_1C7078854704790C348DF88754E704F4": 20.0,
+            "Experience_27_84A6FD1241D1EA6DF0A8229B559B23C3": 1000.0,
+            "Icon_10_A5D49F7340C7BED9BBB6F9B908FCC12E": {
+              "ObjectName": "Texture2D'Thumb_Tier1LightBoots_SectionMerge1'",
+              "ObjectPath": "/Game/Thumbnails/Thumb_Tier1LightBoots_SectionMerge1.0"
+            }
+          }
+        },
+        "Workbench_WarmageGloves": {
+          "base": "Workbench_BlackSteelGreatSword",
+          "fields": {
+            "ID_2_5D33C3D44B2F46F0C201B7B76F6E3124": "Workbench_WarmageGloves",
+            "Name_5_632E02094B28A246B04C2CA5B804E37C": {
+              "Namespace": "",
+              "Key": "BFEF877675E9D37F95E6BE7C64E3637B",
+              "SourceString": "Warmage Gloves",
+              "LocalizedString": "Warmage Gloves"
+            },
+            "Description_7_5952DABF49426EFF4C6E3FB906A6FD5F": {
+              "Namespace": "",
+              "Key": "3EC14D7DBEB52345AE862A89252690B4",
+              "SourceString": "Light armour in the style of the tower warmages.",
+              "LocalizedString": "Light armour in the style of the tower warmages."
+            },
+            "ResultItems_24_F29B467446646A483FF74CA145FC557C": [
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Equipment_WarmageGloves"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1
+              }
+            ],
+            "RequiredItems_14_787199FF4FABAE653A7F83B78A886C02": [
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_Crystal"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1
+              },
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_BlackSteelIngot"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 1,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1
+              },
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_Resin"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 5,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1
+              },
+              {
+                "ItemHandle_7_C710A1C84E59897AF5D07A9F7AEC8675": {
+                  "DataTable": {
+                    "ObjectName": "DataTable'DT_Items'",
+                    "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.0"
+                  },
+                  "RowName": "Component_Leather"
+                },
+                "Amount_6_4E9E27B048CE9B81CC24A195AFBC1B95": 3,
+                "Charges_10_339CC79547E72677180335A322817578": -1,
+                "Durability_13_57164427438EA821765796B788C2C8ED": -1,
+                "Decay_15_5179498C4EF3D3A6F5D208A100EA90C4": -1
+              }
+            ],
+            "RequiredTime_20_1C7078854704790C348DF88754E704F4": 20.0,
+            "Experience_27_84A6FD1241D1EA6DF0A8229B559B23C3": 1000.0,
+            "Icon_10_A5D49F7340C7BED9BBB6F9B908FCC12E": {
+              "ObjectName": "Texture2D'Thumb_Tier1LightGloves_SectionMerge1'",
+              "ObjectPath": "/Game/Thumbnails/Thumb_Tier1LightGloves_SectionMerge1.0"
+            }
           }
         }
       }
@@ -1439,48 +1545,6 @@
                 "ObjectName": "DataTable'DT_Blueprints'",
                 "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
               },
-              "RowName": "Workbench_PyromancyStaff"
-            },
-            {
-              "DataTable": {
-                "ObjectName": "DataTable'DT_Blueprints'",
-                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
-              },
-              "RowName": "Workbench_NecromancyStaff"
-            },
-            {
-              "DataTable": {
-                "ObjectName": "DataTable'DT_Blueprints'",
-                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
-              },
-              "RowName": "Workbench_IllusionStaff"
-            },
-            {
-              "DataTable": {
-                "ObjectName": "DataTable'DT_Blueprints'",
-                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
-              },
-              "RowName": "Workbench_StormStaff"
-            },
-            {
-              "DataTable": {
-                "ObjectName": "DataTable'DT_Blueprints'",
-                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
-              },
-              "RowName": "Workbench_StaffTentacle"
-            },
-            {
-              "DataTable": {
-                "ObjectName": "DataTable'DT_Blueprints'",
-                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
-              },
-              "RowName": "Workbench_StaffGrave"
-            },
-            {
-              "DataTable": {
-                "ObjectName": "DataTable'DT_Blueprints'",
-                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
-              },
               "RowName": "Workbench_Graverobber"
             },
             {
@@ -1488,14 +1552,35 @@
                 "ObjectName": "DataTable'DT_Blueprints'",
                 "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
               },
-              "RowName": "Workbench_StaffFlight"
+              "RowName": "Workbench_SpellDeck"
             },
             {
               "DataTable": {
                 "ObjectName": "DataTable'DT_Blueprints'",
                 "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
               },
-              "RowName": "Workbench_StaffCharm"
+              "RowName": "Workbench_WarmageTop"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Workbench_WarmageLegs"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Workbench_WarmageBoots"
+            },
+            {
+              "DataTable": {
+                "ObjectName": "DataTable'DT_Blueprints'",
+                "ObjectPath": "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.0"
+              },
+              "RowName": "Workbench_WarmageGloves"
             }
           ]
         }

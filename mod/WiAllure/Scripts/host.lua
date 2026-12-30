@@ -55,6 +55,44 @@ local function fname_str(fn)
   return tostring(fn)
 end
 
+-- v1.52: FString / FText / Lua string -> plain Lua string (nil when unreadable). Struct string fields come back as
+-- an FString userdata whose tostring is only "FString: 0x..." (v1.36 probe log) -> :ToString() gives the real text.
+local function text_str(v, depth)
+  if v == nil then return nil end
+  depth = depth or 0
+  if depth > 4 then return nil end
+  local u = unwrap(v)
+  if u == nil then return nil end
+  local t = type(u)
+  if t == 'string' then
+    if u == '' or u == 'nil' or u:match('^FString: ') or u:match('^FText: ') then return nil end
+    return u
+  end
+  if t == 'table' then
+    for _, k in ipairs({ 'SourceString', 'Text', 'Name', 'String' }) do
+      local sub = rawget(u, k)
+      if sub ~= nil and sub ~= u then
+        local s = text_str(sub, depth + 1)
+        if s ~= nil then return s end
+      end
+    end
+    for _, sub in pairs(u) do
+      if sub ~= u and type(sub) ~= 'function' then
+        local s = text_str(sub, depth + 1)
+        if s ~= nil then return s end
+      end
+    end
+    return nil
+  end
+  local ok1, s1 = pcall(function() return u:ToString() end)
+  if ok1 and type(s1) == 'string' and s1 ~= '' and s1 ~= 'nil' and not s1:match('^FString: ') and not s1:match('^FText: ') then return s1 end
+  local ok2, s2 = pcall(function() return u:GetString() end)
+  if ok2 and type(s2) == 'string' and s2 ~= '' and s2 ~= 'nil' and not s2:match('^FString: ') then return s2 end
+  local ok3, g = pcall(function() return u:get() end)
+  if ok3 and g ~= nil and g ~= u then return text_str(g, depth + 1) end
+  return nil
+end
+
 local function obj_name(o)
   if o == nil then return 'nil' end
   local ok, s = pcall(function() return o:GetName() end)
@@ -469,7 +507,7 @@ local function get_hud(player)
 end
 
 return {
-  valid = valid, unwrap = unwrap, idx = idx, fname_str = fname_str, obj_name = obj_name,
+  valid = valid, unwrap = unwrap, idx = idx, fname_str = fname_str, text_str = text_str, obj_name = obj_name,
   hint = hint, get_hud = get_hud,
   safe_tostring = safe_tostring, get_comp = get_comp,
   row_from_item_data = row_from_item_data, read_held = read_held, find_player = find_player,
