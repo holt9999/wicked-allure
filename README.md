@@ -2,7 +2,7 @@
 
 A magic kit for **Wicked Island** (adult modding community): a **Spell Deck** with **12 spell sigils**, the Graverobber greatsword, Warmage gear and a companion Fireball Familiar. Built with the game's own systems - no new meshes, no new animation assets, no pak edits. Runtime-only UE4SS mod: everything lives in memory; uninstall by deleting the folder.
 
-**Status: alpha (v1.92.0-alpha).** Feedback very welcome - please include the log lines starting with `[WiAllure]` from `Wicked Island\WickedIsland\Binaries\Win64\ue4ss\UE4SS.log`.
+**Status: alpha (1.93.0-alpha).** Feedback very welcome - please include the log lines starting with `[WiAllure]` from `Wicked Island\WickedIsland\Binaries\Win64\ue4ss\UE4SS.log`.
 
 **Mod page:** https://ayakamods.com/mods/wicked-allure-spell-deck.6661/ (also mirrored on the GitHub releases page below).
 
@@ -38,10 +38,12 @@ A magic kit for **Wicked Island** (adult modding community): a **Spell Deck** wi
 - **Warmage gear** (Artificer's Bench): Top / Legs / Boots / Gloves - light mage clothing with Velyra-style stats (armor, evasion, move speed); equipping them shows the Mage outfit on your character.
 - **Familiar** (F10 ON/OFF): your human follower casts a companion Fireball at enemies in sight.
 - **Aim facing** (F7 ON/OFF): while a spell is in hand your body faces the crosshair.
+- **Isabell look** (F6 ON/OFF): your customized-slave human followers are dressed as Isabell (Mage top/legs/boots + hair); purely cosmetic, yields to real gear.
 
 ## Hotkeys
 
 - **F7** = aim facing ON/OFF
+- **F6** = Isabell look ON/OFF
 - **F10** = Familiar companion Fireball ON/OFF
 
 (Right-click on a utility card in the open Spell Deck casts it - a mouse action, not a keybind.)
@@ -55,13 +57,13 @@ A magic kit for **Wicked Island** (adult modding community): a **Spell Deck** wi
 
 ### Slate Mod Manager (recommended)
 
-1. Download `WiAllure-1.92.0-alpha-smm.zip` from the Releases page.
+1. Download `WiAllure-1.93.0-alpha-smm.zip` from the Releases page.
 2. Open Slate Mod Manager, click **Import mod** (or drag the ZIP in).
 3. Switch the **Wicked Allure** card on and click **Launch modded**.
 
 ### Manual
 
-1. Download `WiAllure-1.92.0-alpha-manual.zip` and extract it into your main Wicked Island folder (`...\Steam\steamapps\common\Wicked Island\`), so that `WickedIsland\Binaries\Win64\ue4ss\Mods\WiAllure\` ends up under the game folder.
+1. Download `WiAllure-1.93.0-alpha-manual.zip` and extract it into your main Wicked Island folder (`...\Steam\steamapps\common\Wicked Island\`), so that `WickedIsland\Binaries\Win64\ue4ss\Mods\WiAllure\` ends up under the game folder.
 2. Make sure UE4SS is installed and running (the mod ships its own `enabled.txt`).
 3. Uninstall: delete the `WiAllure` folder.
 
@@ -77,7 +79,7 @@ This is a standalone build - don't run another copy of this mod at the same time
 - Mend runs standing (the sit-down animation is parked for now).
 - Veil is out of combat only; breaks when hit, when you attack, cast another spell (Return Home is fine) or open a locked chest.
 - Flight has no cast swing animation, so it fires after a short (~0.55 s) fallback.
-- Harvest and the Isabell follower look are not part of this release (parked for later).
+- Harvest is not part of this release (parked for later).
 
 ## Notes
 

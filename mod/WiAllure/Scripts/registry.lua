@@ -731,8 +731,7 @@ Registry.FAMILIAR = {
 }
 -- ---------------------------------------------------------------------------
 -- v0.88 ISABELL LOOK — dresses the human follower (customized slave) as Isabell (isabell_look.lua, F6 toggles).
--- v1.91 PARKED (user: "park isabell too please. thats pbly going to be part of an npc pak"): module moved to
--- Scripts_parked/isabell_look.lua, F6 unbound; this table is kept for the future NPC pak (unused for now).
+-- v1.91 parked, v1.93 RESTORED (user: "isabell lost her look, i think i misunderstood earlier") - active again.
 -- From BP_UAI_Isabell: base female body + MageTop / MageLegs / MageBoots clothing meshes (leader-posed from
 -- her body) + hair SK_FHair_07 (MI_Hair_02) on the head socket (loc -166,1,0; pitch -90; scale 1.2,1.1,1.0).
 -- ---------------------------------------------------------------------------

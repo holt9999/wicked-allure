@@ -1,4 +1,8 @@
-# Wicked Allure - v1.92.0-alpha (Spell Deck)
+# Wicked Allure - v1.93.0-alpha (Spell Deck)
+
+## What's new in v1.93.0-alpha
+
+- **Isabell look is back (F6):** the 1.92 build accidentally parked the cosmetic Isabell look for human followers - your customized-slave followers are dressed as Isabell again (Mage top/legs/boots + hair), toggled with F6. Cosmetic only, yields to real gear.
 
 Second public alpha. The 8-spell "Basic Magic" pack grew into the **Spell Deck** release: 12 sigils, a card-hand UI, and big reworks of Charm, Feast and the stealth kit.
 
@@ -15,7 +19,6 @@ Second public alpha. The 8-spell "Basic Magic" pack grew into the **Spell Deck**
 
 ## Parked for now
 
-- Isabell follower look (F6) - parked (may return as part of an NPC pak).
 - Mend sit-down animation - parked; Mend channels standing.
 - Harvest - not included in this release.
 - Lab/test hotkeys (F5, F8) are not bound in the public build.
@@ -23,8 +26,8 @@ Second public alpha. The 8-spell "Basic Magic" pack grew into the **Spell Deck**
 ## Install
 
 - **AyakaMods page:** https://ayakamods.com/mods/wicked-allure-spell-deck.6661/
-- **Slate Mod Manager:** Import `WiAllure-1.92.0-alpha-smm.zip` -> switch on -> Launch modded.
-- **Manual:** extract `WiAllure-1.92.0-alpha-manual.zip` into the Wicked Island folder; `WickedIsland\Binaries\Win64\ue4ss\Mods\WiAllure\` appears under it.
+- **Slate Mod Manager:** Import `WiAllure-1.93.0-alpha-smm.zip` -> switch on -> Launch modded.
+- **Manual:** extract `WiAllure-1.93.0-alpha-manual.zip` into the Wicked Island folder; `WickedIsland\Binaries\Win64\ue4ss\Mods\WiAllure\` appears under it.
 
 Requires UE4SS 4.0.0+. Standalone build - don't run another copy of this mod at the same time.
 

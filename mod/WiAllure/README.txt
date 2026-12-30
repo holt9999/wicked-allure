@@ -1,4 +1,4 @@
-Wicked Allure v1.92 (alpha) - adult magic kit for Wicked Island (UE4SS 4.0.0+ / Lua 5.4)
+Wicked Allure v1.93 (alpha) - adult magic kit for Wicked Island (UE4SS 4.0.0+ / Lua 5.4)
 ================================================================================
 
 WHAT IT IS
@@ -45,10 +45,13 @@ WARMAGE GEAR (craftable, Artificer's Bench)
 - Warmage Top / Legs / Boots / Gloves -> light mage clothing with Velyra-style stats (armor, evasion,
   move speed). Equipping them shows the Mage outfit on your character. The player's own craftable set.
 
-FAMILIAR (human followers / customized slave followers)
+ISABELL LOOK + FAMILIAR (human followers / customized slave followers)
+- Every customized-slave human follower is dressed as Isabell (Mage top/legs/boots + hair). Purely
+  cosmetic; it yields to real gear from outfit mods. F6 toggles it ON/OFF.
 - Familiar: your human follower casts a companion Fireball at enemies in line of sight (F10 ON/OFF).
 
 HOTKEYS
+- F6  = Isabell look ON/OFF
 - F7  = aim facing ON/OFF (body faces the crosshair while a spell is in hand)
 - F10 = Familiar companion Fireball ON/OFF
 - right-click on a utility card in the open Spell Deck = cast it (no key needed; see above)
@@ -81,7 +84,6 @@ KNOWN QUIRKS (alpha)
   so the next Feast serves a full feast again (buffs + satiation fill) without waiting out the 35-minute
   window.
 - Mend: sit-down animation parked (v1.90); the hammer-strike channel runs standing.
-- Isabell look (F6) is parked for now (v1.91); it may come back as part of an NPC pak.
 - Flight has no cast swing animation, so it fires after a short (~0.55 s) fallback.
 
 NOTES (18+)
