@@ -536,8 +536,8 @@
        "EasyRPG.Items.Repairable",
        "EasyRPG.Items.Equipment.Body",
        "EasyRPG.Items.Equipment.LightArmor",
-       "EasyRPG.Items.Equipment.AllowBreastJiggle",
-       "EasyRPG.Items.Equipment.Warmage"
+       "EasyRPG.Items.Equipment.Nomads",
+       "EasyRPG.Items.Equipment.AllowBreastJiggle"
       ],
       "Weight_55_C78AF7A54A57615655795E9CE6AAF111": 0.8
      }
@@ -589,7 +589,7 @@
        "EasyRPG.Items.Repairable",
        "EasyRPG.Items.Equipment.Pants",
        "EasyRPG.Items.Equipment.LightArmor",
-       "EasyRPG.Items.Equipment.Warmage"
+       "EasyRPG.Items.Equipment.Nomads"
       ],
       "Weight_55_C78AF7A54A57615655795E9CE6AAF111": 0.8
      }
@@ -639,9 +639,9 @@
       "MaxDurability_20_1F5A413E4DE4565794CBD38CAAF2CAD9": 300.0,
       "ItemTags_35_3503C2784ACEE59E3DACB1B8942FF342": [
        "EasyRPG.Items.Repairable",
-       "EasyRPG.Items.Equipment.Feet",
        "EasyRPG.Items.Equipment.LightArmor",
-       "EasyRPG.Items.Equipment.Warmage"
+       "EasyRPG.Items.Equipment.Nomads",
+       "EasyRPG.Items.Equipment.Feet"
       ],
       "Weight_55_C78AF7A54A57615655795E9CE6AAF111": 0.5
      }
@@ -693,7 +693,7 @@
        "EasyRPG.Items.Repairable",
        "EasyRPG.Items.Equipment.Hands",
        "EasyRPG.Items.Equipment.LightArmor",
-       "EasyRPG.Items.Equipment.Warmage"
+       "EasyRPG.Items.Equipment.Nomads"
       ],
       "Weight_55_C78AF7A54A57615655795E9CE6AAF111": 0.3
      }

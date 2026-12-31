@@ -1,6 +1,6 @@
-# Wicked Allure - v1.134.0-alpha (Effigies + Pyromancy)
+# Wicked Allure - v1.135.0-alpha (Effigies + Pyromancy)
 
-## What's new in v1.134.0-alpha (since v1.93.0-alpha)
+## What's new in v1.135.0-alpha (since v1.93.0-alpha)
 
 - **Effigy spells (2 new sigils, 14 total):**
   - **Effigy: Young Isabelle** - aim at a customized follower and left-click to call Young Isabelle onto her (Isabell outfit, preset face/body/skin/eyes/hair, Isabell stature, slave collars hidden). Cast again to let the effigy fade.
@@ -11,6 +11,7 @@
 - **Follower fireballs reworked:** your customized human follower's melee swings now also loose a companion Fireball (Lua-driven single bolt, her own 22 base damage, ~1 per second, 25 m, line of sight, never targets passive wildlife) and plays the staff cast animation; she still fights in melee.
 - **Return Home in dungeons:** lands you in the exit doorway (inside the room) instead of at the transition actor origin; optional manual per-level exit spots in `registry.lua`.
 - **Fixes:** Effigy card icons (smitten / GodessIcon), effigy stat persistence, effigy appearance holding through scenes, follower stat recalculation, charm/raise kill credit, and a bunch of cleanup.
+- **Warmage gear equip fix (v1.135):** the Warmage armour rows now use the exact vanilla item tags of their base gear (an unregistered custom tag was dropped) - right-click / drag equip behaves like any other LightArmor piece, also with other mods loaded.
 
 ## Parked for now
 
@@ -23,8 +24,8 @@
 
 - **AyakaMods page:** https://ayakamods.com/mods/wicked-allure-spell-deck.6664/
 - **Discord post:** https://discord.com/channels/949556158564298783/1587840375660220466
-- **Slate Mod Manager:** Import `WiAllure-1.134.0-alpha-smm.zip` -> switch on -> Launch modded.
-- **Manual:** extract `WiAllure-1.134.0-alpha-manual.zip` into the Wicked Island folder; `WickedIsland\Binaries\Win64\ue4ss\Mods\WiAllure\` appears under it.
+- **Slate Mod Manager:** Import `WiAllure-1.135.0-alpha-smm.zip` -> switch on -> Launch modded.
+- **Manual:** extract `WiAllure-1.135.0-alpha-manual.zip` into the Wicked Island folder; `WickedIsland\Binaries\Win64\ue4ss\Mods\WiAllure\` appears under it.
 - Always get the newest release from: https://github.com/holt9999/wicked-allure/releases/latest
 
 Requires UE4SS 4.0.0+. Standalone build - don't run another copy of this mod at the same time. Runtime only: no paks, no asset edits, no disk writes (Pyromancy progress lives in the Tome item inside your save).
