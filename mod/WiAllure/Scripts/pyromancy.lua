@@ -52,7 +52,7 @@ local function cfg()
   return o
 end
 
-local S = { xp = 0.0, loaded = false, lastRank = nil, writes = 0, preload = 0.0, dirty = false, pendingHint = nil, failLogTick = -99 }
+local S = { xp = 0.0, loaded = false, lastRank = nil, writes = 0, preload = 0.0, dirty = false, pendingHint = nil, failLogTick = -99, cleanupXp = nil }
 
 local function addr_of(o)
   if not valid(o) then return nil end
@@ -104,15 +104,21 @@ end
 -- ---------------------------------------------------------------------------
 -- Tome item (XP in Charges)
 -- ---------------------------------------------------------------------------
-local function tome_entry(player)
+local function tome_entries(player)
   local Inv = WI.Inventory
-  if not (Inv and Inv.list and valid(player)) then return nil end
+  local out = {}
+  if not (Inv and Inv.list and valid(player)) then return out end
   local _, list = Inv.list(player)
-  if type(list) ~= 'table' then return nil end
+  if type(list) ~= 'table' then return out end
+  local row = cfg().tomeRow
   for _, e in ipairs(list) do
-    if e.row == cfg().tomeRow then return e end
+    if e.row == row then out[#out + 1] = e end
   end
-  return nil
+  return out
+end
+
+local function tome_entry(player)
+  return tome_entries(player)[1]
 end
 
 local function item_charges(raw)
@@ -151,7 +157,44 @@ end
 -- load xp from the Tome once it exists in the inventory (after spawn settle)
 local function try_load(player, c)
   if S.loaded then return true end
-  local e = tome_entry(player)
+  local entries = tome_entries(player)
+  if #entries > 1 and S.cleanupXp == nil then
+    -- v1.140: duplicate Tomes (hot-fix test builds / an auto-grant while the Tome was momentarily not found).
+    -- XP never goes down, so the highest Charges value is the latest snapshot: collapse all Tome stacks
+    -- into one fresh Tome carrying that XP (remove every stack, then give one).
+    local best = 0
+    for _, ent in ipairs(entries) do
+      local ch = item_charges(ent.raw) or 0
+      if ch > best then best = ch end
+    end
+    S.cleanupXp = math.floor(best)
+    log(string.format('pyromancy: duplicate Tomes found (%d) - collapsing to one, keeping XP=%d', #entries, S.cleanupXp))
+  end
+  if S.cleanupXp ~= nil then
+    local want = S.cleanupXp
+    local guard = 0
+    while #tome_entries(player) > 0 and guard < 12 do
+      WI.Inventory.take({ { row = c.tomeRow, amount = 1 } }, player)
+      guard = guard + 1
+    end
+    local left = #tome_entries(player)
+    if left > 0 then
+      log(string.format('pyromancy: Tome cleanup remove incomplete (%d left) - retry next tick', left))
+      return false
+    end
+    local okG, noteG = WI.Inventory.give({ { row = c.tomeRow, amount = 1, charges = want } }, player)
+    local after = tome_entries(player)
+    local rb = after[1] and item_charges(after[1].raw) or nil
+    if okG == true and #after == 1 and rb ~= nil and math.floor(rb) == want then
+      log(string.format('pyromancy: duplicate Tomes cleaned -> 1 Tome, kept XP=%d', want))
+      S.cleanupXp = nil
+      entries = after
+    else
+      log(string.format('pyromancy: Tome cleanup give failed (ok=%s note=%s count=%d rb=%s) - retry next tick', tostring(okG), tostring(noteG), #after, tostring(rb)))
+      return false
+    end
+  end
+  local e = entries[1]
   if e == nil then
     -- grant a fresh Tome after the settle delay (first time the mod runs on this save)
     if Pyromancy.giveAt == nil then Pyromancy.giveAt = (M.ticks or 0) + (tonumber(c.giveTomeDelayTicks) or 40) end

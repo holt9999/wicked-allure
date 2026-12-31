@@ -1,4 +1,4 @@
-Wicked Allure v1.139 (alpha) - adult magic kit for Wicked Island (requires UE4SS 4.0.0+ - NOT included, see INSTALL / Lua 5.4)
+Wicked Allure v1.140 (alpha) - adult magic kit for Wicked Island (requires UE4SS 4.0.0+ - NOT included, see INSTALL / Lua 5.4)
 ================================================================================
 
 WHAT IT IS
@@ -119,7 +119,7 @@ STEP 2 - the mod itself
    Wicked Island\WickedIsland\Binaries\Win64\ue4ss\Mods\
    (Slate Mod Manager: import the -smm.zip instead and switch Wicked Allure on.)
 2. Launch the game and look for this line in UE4SS.log:
-   [WiAllure] script loaded (Wicked Allure v1.139)
+   [WiAllure] script loaded (Wicked Allure v1.140)
 3. This is a standalone build - don't run another copy of this mod (or older lab builds of it) at the same time.
 
 UNINSTALL
@@ -138,13 +138,16 @@ KNOWN QUIRKS (alpha)
   window.
 - Mend: sit-down animation parked (v1.90); the hammer-strike channel runs standing.
 - Flight has no cast swing animation, so it fires after a short (~0.55 s) fallback.
-- Spell Deck drag: dragging a card onto the hotbar can land it in a neighbouring slot (the hotbar rectangle is
-  estimated); click the card once and then click the hotbar slot for exact placement.
+- Spell Deck: left-click a card, then left-click the hotbar slot you want its sigil in - the slot must be empty.
+  (Dragging a card onto the hotbar can land it in a neighbouring slot - the hotbar rectangle is estimated.)
+  Don't rearrange the cards while the deck is open - that can cause issues.
 - Effigies: Goddess locomotion anims (she floats in idle pose while moving), effigy use on followers inside the
   breeding station / bench (vanilla can't target bench thralls either) - both parked for later.
 - Return Home in dungeons lands you near the area-exit doorway (walk through it); if a dungeon landing is off,
   the exit spot can be pinned per level in registry.lua (SPELLS.return_home.return_home.spotsByLevel).
 - Pyromancy: the Tome of Pyromancy carries XP in its Charges field inside your save; it is auto-granted if missing.
+  If a save has more than one Tome (e.g. from the hot-fix test builds), the mod collapses them on load into one
+  fresh Tome carrying the highest Charges value (your XP), and logs it.
 
 NOTES (18+)
 - Adult content: this mod only uses the game's own existing scenes/animations through the game's

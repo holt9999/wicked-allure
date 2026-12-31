@@ -2,7 +2,7 @@
 
 A magic kit for **Wicked Island** (adult modding community): a **Spell Deck** with **14 spell sigils** (including the two **Effigy** transformation cards), **Pyromancy** spell leveling, the Graverobber greatsword, Warmage gear and a companion Fireball familiar. Built with the game's own systems - no new meshes, no new animation assets, no pak edits. Runtime-only UE4SS mod: everything lives in memory; uninstall by deleting the folder.
 
-**Status: alpha (1.139.0-alpha).** Feedback very welcome - please include the log lines starting with `[WiAllure]` from `Wicked Island\WickedIsland\Binaries\Win64\ue4ss\UE4SS.log`.
+**Status: alpha (1.140.0-alpha).** Feedback very welcome - please include the log lines starting with `[WiAllure]` from `Wicked Island\WickedIsland\Binaries\Win64\ue4ss\UE4SS.log`.
 
 **Mod page:** https://ayakamods.com/mods/wicked-allure-spell-deck.6664/ (also mirrored on the GitHub releases page below).
 
@@ -78,13 +78,13 @@ A magic kit for **Wicked Island** (adult modding community): a **Spell Deck** wi
 
 ### Slate Mod Manager (recommended)
 
-1. Download `WiAllure-1.139.0-alpha-smm.zip` from the Releases page.
+1. Download `WiAllure-1.140.0-alpha-smm.zip` from the Releases page.
 2. Open Slate Mod Manager, click **Import mod** (or drag the ZIP in).
 3. Switch the **Wicked Allure** card on and click **Launch modded**.
 
 ### Manual
 
-1. Download `WiAllure-1.139.0-alpha-manual.zip` and extract it into your main Wicked Island folder (`...\Steam\steamapps\common\Wicked Island\`), so that `WickedIsland\Binaries\Win64\ue4ss\Mods\WiAllure\` ends up under the game folder.
+1. Download `WiAllure-1.140.0-alpha-manual.zip` and extract it into your main Wicked Island folder (`...\Steam\steamapps\common\Wicked Island\`), so that `WickedIsland\Binaries\Win64\ue4ss\Mods\WiAllure\` ends up under the game folder.
 2. Make sure UE4SS 4.0.0+ is installed and running (see the note above - the mod ships its own `enabled.txt`, not UE4SS).
 3. Uninstall: delete the `WiAllure` folder.
 
@@ -98,9 +98,9 @@ This is a standalone build - don't run another copy of this mod at the same time
 - Saving and reloading while a Raise the Dead ally is active can leave its servant token in your pack.
 - Feast: sleeping in a bed clears the food buffs and resets Feast's cooldown, so the next Feast serves a full feast again without waiting out the 35-minute window.
 - Mend runs standing (sit-down animation parked).
-- Spell Deck drag: a card dragged onto the hotbar can land in a neighbouring slot (hotbar rectangle is estimated) - click the card, then click the hotbar slot for exact placement.
+- Spell Deck: left-click a card, then left-click the hotbar slot you want its sigil in - the slot must be empty. (Dragging a card onto the hotbar can land in a neighbouring slot - the rectangle is estimated.) Don't rearrange the cards while the deck is open - that can cause issues.
 - Goddess effigy: no locomotion anims yet (she floats in idle pose while moving) and followers in the breeding station / on benches can't be targeted (vanilla can't target bench thralls either) - both parked for animation/pak work.
-- Pyromancy: the Tome of Pyromancy is auto-granted if missing; its XP lives in its Charges inside your save.
+- Pyromancy: the Tome of Pyromancy is auto-granted if missing; its XP lives in its Charges inside your save. If a save has more than one Tome (e.g. from the hot-fix test builds), the mod collapses them on load into one fresh Tome carrying the highest Charges value (your XP) and logs it.
 - Harvest is not part of this release (parked for later).
 
 ## Notes
