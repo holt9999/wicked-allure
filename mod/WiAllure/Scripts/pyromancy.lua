@@ -52,7 +52,7 @@ local function cfg()
   return o
 end
 
-local S = { xp = 0.0, loaded = false, lastRank = nil, writes = 0 }
+local S = { xp = 0.0, loaded = false, lastRank = nil, writes = 0, preload = 0.0, dirty = false, pendingHint = nil, failLogTick = -99 }
 
 local function addr_of(o)
   if not valid(o) then return nil end
@@ -164,7 +164,9 @@ local function try_load(player, c)
   end
   local ch = item_charges(e.raw)
   if ch == nil then return false end
-  S.xp = math.max(0.0, math.floor(ch))
+  S.xp = math.max(0.0, math.floor(ch)) + (S.preload or 0.0)
+  if (S.preload or 0.0) > 0 then S.dirty = true end
+  S.preload = 0.0
   S.loaded = true
   local rank, inRank, need = Pyromancy.rank_info(S.xp, c)
   S.lastRank = rank
@@ -190,25 +192,32 @@ function Pyromancy.gain(base, why, player)
   if c.enabled == false then return end
   player = player or M.player
   if not valid(player) then return end
-  if not S.loaded then
-    if not try_load(player, c) then return end
-  end
   local gm = global_mult(player, c)
   local delta = (tonumber(base) or 0.0) * gm
-  S.xp = S.xp + delta
-  local rank, inRank, need = Pyromancy.rank_info(S.xp, c)
-  local okW, rb = write_tome_xp(player, S.xp)
+  -- v1.136: NO inventory writes here - gain() runs inside cast / death-event callbacks (user report: game crashed
+  -- after the 2nd fireball cast). XP is accumulated in memory and the Tome is written once per tick in
+  -- Pyromancy.tick (flush) - container mutations stay out of the cast / kill code paths.
+  if S.loaded then
+    S.xp = S.xp + delta
+  else
+    S.preload = (S.preload or 0.0) + delta
+  end
+  S.dirty = true
+  local shown = S.loaded and S.xp or (S.preload or 0.0)
+  local rank, inRank, need = Pyromancy.rank_info(shown, c)
   local parts = {}
   if why ~= nil and why ~= '' then parts[#parts + 1] = tostring(why) end
   parts[#parts + 1] = string.format('x%.2f global', gm)
-  if okW == false then parts[#parts + 1] = 'TOME WRITE FAILED rb=' .. tostring(rb) end
+  if not S.loaded then parts[#parts + 1] = 'pending load' end
   log(string.format('pyromancy: +%.1f XP (%s) -> %d total, rank %d (%d/%d)', delta, table.concat(parts, ', '),
-    math.floor(S.xp), rank, math.floor(inRank), math.floor(need)))
-  local prev = S.lastRank
-  S.lastRank = rank
-  if prev ~= nil and rank > prev then
-    log(string.format('pyromancy: RANK UP %d -> %d (damage x%.2f)', prev, rank, Pyromancy.mods(nil).damageMult))
-    pcall(function() Host.hint(player, 'Pyromancy rank ' .. tostring(rank), 2.5) end)
+    math.floor(shown), rank, math.floor(inRank), math.floor(need)))
+  if S.loaded then
+    local prev = S.lastRank
+    S.lastRank = rank
+    if prev ~= nil and rank > prev then
+      log(string.format('pyromancy: RANK UP %d -> %d (damage x%.2f)', prev, rank, Pyromancy.mods(nil).damageMult))
+      S.pendingHint = 'Pyromancy rank ' .. tostring(rank)
+    end
   end
 end
 
@@ -402,6 +411,21 @@ function Pyromancy.tick()
   if not valid(player) then return end
   install_hooks()
   if c.giveTome then pcall(try_load, player, c) end
+  -- v1.136: flush accumulated XP into the Tome here (10 Hz, off the cast / death-event callbacks)
+  if S.dirty and S.loaded then
+    local okW, rb = write_tome_xp(player, S.xp)
+    if okW then
+      S.dirty = false
+    elseif ((M.ticks or 0) - (S.failLogTick or -99)) >= 30 then
+      S.failLogTick = M.ticks or 0
+      log('pyromancy: Tome flush failed (will retry) rb=' .. tostring(rb))
+    end
+  end
+  if S.pendingHint ~= nil then
+    local txt = S.pendingHint
+    S.pendingHint = nil
+    pcall(function() Host.hint(player, txt, 2.5) end)
+  end
   if c.probe then pcall(probe_tick, player, c) end
 end
 
