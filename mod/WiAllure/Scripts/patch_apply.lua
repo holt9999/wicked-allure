@@ -472,10 +472,36 @@ local function apply_fields(tname, dt, row, rn, fields)
       skipped = skipped + 1
       log(tname .. ' ' .. rn .. ' ' .. raw_key .. ': SKIP (' .. tostring(err) .. ')')
     else
-      local ok, set_err = pcall(function() row[raw_key] = converted end)
+      local ok, set_err = pcall(function()
+        -- v1.139 FIX (official UE4SS 4.0.0 release, Git SHA 30afe5ff): assigning a Lua table to a struct property
+        -- as a whole loses nested arrays - for ItemTags (FGameplayTagContainer) the GameplayTags array ended up
+        -- EMPTY, so ItemIsEquipment returned false -> Warmage armour showed no "Equipment: Body"/stats and could
+        -- not be equipped (Experimental build da9cd413 accepted the whole-table form, which is why it only broke
+        -- for players). Mutate the existing struct's fields one by one and assign the struct back - verified
+        -- working on the official release build (probe: GameplayTags 5/5, ParentTags 3/3).
+        if type(converted) == 'table' and ud_kind(old_val) == 'ud:UScriptStruct' then
+          for k, v in pairs(converted) do old_val[k] = v end
+          row[raw_key] = old_val
+        else
+          row[raw_key] = converted
+        end
+      end)
       if ok then
         applied = applied + 1
-        log(tname .. ' ' .. rn .. ' ' .. raw_key .. ': OK')
+        local extra = ''
+        if tostring(raw_key):match('^ItemTags_') then
+          pcall(function()
+            local c = row[raw_key]
+            local n = #c.GameplayTags
+            extra = ' (GameplayTags=' .. tostring(n) .. (n == 0 and ' WARN EMPTY TAG CONTAINER' or '') .. ')'
+          end)
+        elseif tostring(raw_key):match('^ItemHandle_') then
+          pcall(function()
+            local h = row[raw_key]
+            extra = ' (RowNameSelf=' .. tostring(h.RowName == FName(rn)) .. ')'
+          end)
+        end
+        log(tname .. ' ' .. rn .. ' ' .. raw_key .. ': OK' .. extra)
       else
         skipped = skipped + 1
         log(tname .. ' ' .. rn .. ' ' .. raw_key .. ': SET FAILED (' .. tostring(set_err) .. ')')
