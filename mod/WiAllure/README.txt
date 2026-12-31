@@ -1,4 +1,4 @@
-Wicked Allure v1.137 (alpha) - adult magic kit for Wicked Island (UE4SS 4.0.0+ / Lua 5.4)
+Wicked Allure v1.138 (alpha) - adult magic kit for Wicked Island (requires UE4SS 4.0.0+ - NOT included, see INSTALL / Lua 5.4)
 ================================================================================
 
 WHAT IT IS
@@ -103,9 +103,23 @@ HOW TO GET THE ITEMS
 - Cheat menu: search "Spell Deck", "Sigil" (e.g. "Sigil Fireball"), "Graverobber" or "Warmage".
 
 INSTALL
+STEP 1 - UE4SS 4.0.0+ (NOT included in this zip)
+WiAllure is a pure UE4SS Lua mod, so it only runs when UE4SS is installed in the game. If WiAllure is
+your ONLY mod, nothing else has put UE4SS there - install it yourself first:
+  a. Download UE4SS 4.0.0 (or newer 4.x) from https://github.com/UE4SS-RE/RE4-UE4SS/releases
+  b. Extract it into:  Wicked Island\WickedIsland\Binaries\Win64\
+     so that dwmapi.dll sits next to WickedIsland-Win64-Shipping.exe and the ue4ss\ folder is beside them.
+  c. Launch the game once. The log WickedIsland\Binaries\Win64\ue4ss\UE4SS.log should appear and
+     start with "UE4SS - v4.0.0" (older UE4SS like 3.0.1 is not supported).
+  Note: Slate Mod Manager only deploys mod folders - it does not install UE4SS. If SMM warns
+  "Possible missing UE4SS loader", this step is what's missing.
+
+STEP 2 - the mod itself
 1. Copy the "WiAllure" folder into the game's UE4SS Mods folder:
    Wicked Island\WickedIsland\Binaries\Win64\ue4ss\Mods\
-2. Make sure UE4SS is installed and running (the same as for other UE4SS mods).
+   (Slate Mod Manager: import the -smm.zip instead and switch Wicked Allure on.)
+2. Launch the game and look for this line in UE4SS.log:
+   [WiAllure] script loaded (Wicked Allure v1.138)
 3. This is a standalone build - don't run another copy of this mod (or older lab builds of it) at the same time.
 
 UNINSTALL

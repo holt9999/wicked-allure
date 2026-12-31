@@ -2,7 +2,7 @@
 
 A magic kit for **Wicked Island** (adult modding community): a **Spell Deck** with **14 spell sigils** (including the two **Effigy** transformation cards), **Pyromancy** spell leveling, the Graverobber greatsword, Warmage gear and a companion Fireball familiar. Built with the game's own systems - no new meshes, no new animation assets, no pak edits. Runtime-only UE4SS mod: everything lives in memory; uninstall by deleting the folder.
 
-**Status: alpha (1.137.0-alpha).** Feedback very welcome - please include the log lines starting with `[WiAllure]` from `Wicked Island\WickedIsland\Binaries\Win64\ue4ss\UE4SS.log`.
+**Status: alpha (1.138.0-alpha).** Feedback very welcome - please include the log lines starting with `[WiAllure]` from `Wicked Island\WickedIsland\Binaries\Win64\ue4ss\UE4SS.log`.
 
 **Mod page:** https://ayakamods.com/mods/wicked-allure-spell-deck.6664/ (also mirrored on the GitHub releases page below).
 
@@ -68,19 +68,27 @@ A magic kit for **Wicked Island** (adult modding community): a **Spell Deck** wi
 
 ## Install
 
+> **UE4SS 4.0.0+ is required - and it is NOT included in the mod zips.** WiAllure is a pure UE4SS Lua mod; the zips only contain the `WiAllure` mod folder. If WiAllure is your **only** mod, nothing else has installed UE4SS for you, so do this first:
+>
+> 1. Download UE4SS 4.0.0 (or newer 4.x) from https://github.com/UE4SS-RE/RE4-UE4SS/releases
+> 2. Extract it into `...\Steam\steamapps\common\Wicked Island\WickedIsland\Binaries\Win64\` so that `dwmapi.dll` sits next to `WickedIsland-Win64-Shipping.exe` and the `ue4ss\` folder is beside them.
+> 3. Launch the game once - `WickedIsland\Binaries\Win64\ue4ss\UE4SS.log` should appear and start with `UE4SS - v4.0.0` (older UE4SS such as 3.0.1 is not supported).
+>
+> Slate Mod Manager only deploys mod folders, it does not install UE4SS - if SMM warns **"Possible missing UE4SS loader"**, this is the step that is missing.
+
 ### Slate Mod Manager (recommended)
 
-1. Download `WiAllure-1.137.0-alpha-smm.zip` from the Releases page.
+1. Download `WiAllure-1.138.0-alpha-smm.zip` from the Releases page.
 2. Open Slate Mod Manager, click **Import mod** (or drag the ZIP in).
 3. Switch the **Wicked Allure** card on and click **Launch modded**.
 
 ### Manual
 
-1. Download `WiAllure-1.137.0-alpha-manual.zip` and extract it into your main Wicked Island folder (`...\Steam\steamapps\common\Wicked Island\`), so that `WickedIsland\Binaries\Win64\ue4ss\Mods\WiAllure\` ends up under the game folder.
-2. Make sure UE4SS is installed and running (the mod ships its own `enabled.txt`).
+1. Download `WiAllure-1.138.0-alpha-manual.zip` and extract it into your main Wicked Island folder (`...\Steam\steamapps\common\Wicked Island\`), so that `WickedIsland\Binaries\Win64\ue4ss\Mods\WiAllure\` ends up under the game folder.
+2. Make sure UE4SS 4.0.0+ is installed and running (see the note above - the mod ships its own `enabled.txt`, not UE4SS).
 3. Uninstall: delete the `WiAllure` folder.
 
-**Requirements:** Wicked Island (tested on the v1.0 / UE 5.8 build, including the Dec 29 2026 update), UE4SS 4.0.0+.
+**Requirements:** Wicked Island (tested on the v1.0 / UE 5.8 build, including the Dec 29 2026 update), **UE4SS 4.0.0+ (not bundled - see the note at the top of Install)**.
 This is a standalone build - don't run another copy of this mod at the same time.
 
 ## Known quirks (alpha)
