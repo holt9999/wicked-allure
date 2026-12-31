@@ -1,36 +1,33 @@
-# Wicked Allure - v1.93.0-alpha (Spell Deck)
+# Wicked Allure - v1.134.0-alpha (Effigies + Pyromancy)
 
-## What's new in v1.93.0-alpha
+## What's new in v1.134.0-alpha (since v1.93.0-alpha)
 
-- **Isabell look is back (F6):** the 1.92 build accidentally parked the cosmetic Isabell look for human followers - your customized-slave followers are dressed as Isabell again (Mage top/legs/boots + hair), toggled with F6. Cosmetic only, yields to real gear.
-
-Second public alpha. The 8-spell "Basic Magic" pack grew into the **Spell Deck** release: 12 sigils, a card-hand UI, and big reworks of Charm, Feast and the stealth kit.
-
-## What's new since v0.36.0-alpha
-
-- **Spell Deck + sigils** (replaces equipping spell items directly): open the deck, drag a card to a hotbar slot to conjure its sigil, select the slot and left-click to cast. Drag a sigil back into your pack and its card returns to the deck.
-- **Right-click cast from the deck** for utility spells - Feast, Veil, Mend, Return Home, Tentacle Bloom - straight from the open deck, no hotbar slot needed. Combat spells and Flight stay hotbar-only.
-- **4 new spells (12 total):** **Return Home** (teleport to your bed at home, or the nearest area exit), **Feast** (burst heal + Demon burger & Deathbread buffs + clears tiredness + fills hunger; heals you and nearby followers), **Mend** (4 hammer strikes, one-time +50% max durability repair for every damaged item you carry), **Veil** (out-of-combat stealth: hides you, muffles footsteps, pacifies enemies within 25 m, breaks on hit / attack / other spell / locked chest).
-- **Charm rework:** faction flip on the same creature - it turns on its own kind for 30 s and fights for you, then its faction is restored. Works on any living creature; 3 s re-charm cooldown; if the charmed creature dies the slot frees immediately.
-- **Dropped sigils** are removed from the ground and go back to your deck.
-- **Warmage gear** (Top / Legs / Boots / Gloves - mage look + Velyra-style stats) and the **Familiar** companion Fireball (F10) for human followers.
-- **Aim facing** (F7): your body follows the crosshair while a spell is in hand.
-- **Sleeping in a bed** clears the Feast food buffs and resets Feast's cooldown, so a fresh Feast can be served right after resting.
+- **Effigy spells (2 new sigils, 14 total):**
+  - **Effigy: Young Isabelle** - aim at a customized follower and left-click to call Young Isabelle onto her (Isabell outfit, preset face/body/skin/eyes/hair, Isabell stature, slave collars hidden). Cast again to let the effigy fade.
+  - **Effigy: Goddess** - layers the Goddess's look (skin, glowing magenta eyes, hair `SK_FHairA10`, Velyra's jewellery pieces) over the follower while keeping her own armor; hides her collars; grants Velyra's floating staff idle (`ABP_Godess` idle played as a slot montage on her own anim BP) that steps aside for attacks and scenes so combat/cast/scene animations play. No aura particles.
+  - Both effigies: one per follower (casting the other swaps them), session-persistent per follower (servant GUID), yield to a Fleshmark/preset, and grant **Velyra armour base stats** (+255 Armor, +0.39 Evasion, +0.40 Move Speed) while active - only if the follower has no equipment bonuses from another mod (that gear wins and the effigy stats step aside).
+- **Pyromancy leveling:** the **Tome of Pyromancy** (weight 0, auto-granted) carries your spell XP in its Charges inside the game's own save. Any spell cast = small XP (+40); any spell-related kill = bigger XP (+350) - spell hits, burn/bleed ticks, charmed-creature kills and raised-dead kills all count the same. Gains scale with the game's **Experience Multiplier** slider and use the vanilla skill rank curve (next rank at rank L = 2300 + (L-1)x300). Each rank = +5% spell damage (up to +100%). Rank-up hint on screen.
+- **Damage rebalance:** direct-damage spells now share a similar baseline - Fireball ~46/bolt, Storm Bolt 45, Frost Bolt 40, Drain Life 44 (3 bolts each) plus their burn/bleed/slow/stun effects; Firebomb 120; stronger burn/bleed ticks (faster kills, less "damage is weak").
+- **Follower fireballs reworked:** your customized human follower's melee swings now also loose a companion Fireball (Lua-driven single bolt, her own 22 base damage, ~1 per second, 25 m, line of sight, never targets passive wildlife) and plays the staff cast animation; she still fights in melee.
+- **Return Home in dungeons:** lands you in the exit doorway (inside the room) instead of at the transition actor origin; optional manual per-level exit spots in `registry.lua`.
+- **Fixes:** Effigy card icons (smitten / GodessIcon), effigy stat persistence, effigy appearance holding through scenes, follower stat recalculation, charm/raise kill credit, and a bunch of cleanup.
 
 ## Parked for now
 
-- Mend sit-down animation - parked; Mend channels standing.
-- Harvest - not included in this release.
-- Lab/test hotkeys (F5, F8) are not bound in the public build.
+- Goddess locomotion animations (she floats in idle pose while moving) - animation/pak work.
+- Effigy use on followers inside the breeding station / bench (vanilla can't target bench thralls either) - pak work.
+- Mend sit-down animation; Harvest.
+- Spell Deck drag placement can land a card in a neighbouring hotbar slot - workaround: click the card, then click the slot.
 
 ## Install
 
 - **AyakaMods page:** https://ayakamods.com/mods/wicked-allure-spell-deck.6664/
 - **Discord post:** https://discord.com/channels/949556158564298783/1587840375660220466
-- **Slate Mod Manager:** Import `WiAllure-1.93.0-alpha-smm.zip` -> switch on -> Launch modded.
-- **Manual:** extract `WiAllure-1.93.0-alpha-manual.zip` into the Wicked Island folder; `WickedIsland\Binaries\Win64\ue4ss\Mods\WiAllure\` appears under it.
+- **Slate Mod Manager:** Import `WiAllure-1.134.0-alpha-smm.zip` -> switch on -> Launch modded.
+- **Manual:** extract `WiAllure-1.134.0-alpha-manual.zip` into the Wicked Island folder; `WickedIsland\Binaries\Win64\ue4ss\Mods\WiAllure\` appears under it.
+- Always get the newest release from: https://github.com/holt9999/wicked-allure/releases/latest
 
-Requires UE4SS 4.0.0+. Standalone build - don't run another copy of this mod at the same time.
+Requires UE4SS 4.0.0+. Standalone build - don't run another copy of this mod at the same time. Runtime only: no paks, no asset edits, no disk writes (Pyromancy progress lives in the Tome item inside your save).
 
 ## Known quirks
 
@@ -38,7 +35,9 @@ Requires UE4SS 4.0.0+. Standalone build - don't run another copy of this mod at 
 - Raise the Dead / Charm allies end when you change areas.
 - Charmed creatures are friendly to you (your attacks don't hurt them) - intended.
 - Flight has no swing animation; fires after the 0.55 s fallback.
-- Feast does not grant the game's "Well Rested" sleep buff (the bed's own rest system does that).
+- The older companion Fireball caster (F10) is OFF by default - follower fireballs are triggered automatically by their melee swings.
+- Spell Deck drag can land a card in a neighbouring hotbar slot; click-card-then-click-slot is exact.
+- Goddess effigy: no locomotion anims yet (pak work), and she can't be targeted inside the breeding station.
 
 ## Feedback
 

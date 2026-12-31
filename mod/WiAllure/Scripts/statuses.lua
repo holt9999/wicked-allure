@@ -103,6 +103,9 @@ local function detonate_burn(bucket)
   local causedBy, pc = player_context()
   local ok, err = pcall(function() actor:ChangeHealth_BPI(-burst, false, causedBy, pc) end)
   local hp1, mx1 = read_hp(actor)
+  if hp0 ~= nil and hp1 ~= nil and hp1 < hp0 and WI.Pyromancy ~= nil and WI.Pyromancy.mark_spell_hit ~= nil then
+    pcall(WI.Pyromancy.mark_spell_hit, actor) -- v1.128: shock detonation damage = spell-related kill credit
+  end
   log(string.format('shock detonate: %s burn x%d ticks consumed -> -%.1f hp %s -> %s/%s ok=%s%s', tostring(b.name), ticksLeft, burst,
     hp0 and string.format('%.0f', hp0) or '?', hp1 and string.format('%.0f', hp1) or '?', mx1 and string.format('%.0f', mx1) or '?',
     tostring(ok), (not ok) and (' err=' .. tostring(err)) or ''))
@@ -267,6 +270,9 @@ function Statuses.tick()
           local ok, err = pcall(function() actor:ChangeHealth_BPI(-dmg, false, causedBy, pc) end)
           local hp1, mx1 = read_hp(actor)
           local landed = ok and hp0 ~= nil and hp1 ~= nil and hp1 < hp0
+          if landed and WI.Pyromancy ~= nil and WI.Pyromancy.mark_spell_hit ~= nil then
+            pcall(WI.Pyromancy.mark_spell_hit, actor) -- v1.128: DoT tick landed = spell-related kill credit
+          end
           st.nextTickAt = st.nextTickAt + st.tickTicks
           log(string.format('%s tick: %s -%.1f (stacks=%d) hp %s -> %s/%s ok=%s%s', kind, st.name, dmg, st.stacks or 1,
             hp0 and string.format('%.0f', hp0) or '?', hp1 and string.format('%.0f', hp1) or '?',

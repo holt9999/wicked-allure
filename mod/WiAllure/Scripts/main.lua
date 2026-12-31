@@ -13,6 +13,31 @@ _G.WI = WI
 function WI.log(msg) print(WI.TAG .. tostring(msg) .. '\n') end
 local log = WI.log
 
+-- v1.97: RegisterKeyBind callbacks run OFF the game thread. Engine calls from there fail or are unsafe:
+--   * F4 native-ranged probe: LoadAsset(class) failed -> 'familiar-native: fireball class not resolved'
+--   * F6 Isabell look in a map where SK_FHair_07 was not loaded yet: LoadAsset(mesh) failed ->
+--     'hair=FAILED: hair mesh asset not found' (worked only where the asset was already in memory)
+-- Every keybind callback now bounces onto the game thread via ExecuteInGameThread (inline when already there).
+local function on_game_thread(label, fn)
+  local function guarded()
+    local okk, err = pcall(fn)
+    if not okk then log((label or 'keybind') .. ' error ' .. tostring(err)) end
+  end
+  if type(ExecuteInGameThread) == 'function' then
+    local inNow = nil
+    if type(IsInGameThread) == 'function' then
+      local okI, vI = pcall(IsInGameThread)
+      if okI then inNow = vI end
+    end
+    if inNow ~= true then
+      local okE, errE = pcall(ExecuteInGameThread, guarded)
+      if okE then return end
+      log('keybind: ExecuteInGameThread failed (' .. tostring(errE) .. ') - running inline')
+    end
+  end
+  guarded()
+end
+
 WI.M = {
   player = nil,
   ticks = 0,
@@ -43,6 +68,7 @@ local Registry = load_module('registry'); WI.Registry = Registry
 WI.SPELL = Registry and Registry.SPELLS and Registry.SPELLS.fireball
 local Events = load_module('events'); WI.Events = Events
 local Host = load_module('host'); WI.Host = Host
+local EffigyStats = load_module('effigy_stats'); WI.EffigyStats = EffigyStats -- v1.118: Velyra base stats for both effigies (concede to other-mod gear)
 local Statuses = load_module('statuses'); WI.Statuses = Statuses
 local Projectiles = load_module('projectiles'); WI.Projectiles = Projectiles
 local Raise = load_module('raise'); WI.Raise = Raise
@@ -61,10 +87,16 @@ local Feast = load_module('feast'); WI.Feast = Feast -- v1.62: Feast spell (food
 local Mend = load_module('mend'); WI.Mend = Mend -- v1.63: Mend spell (repairs durability of items in the player's containers)
 local Veil = load_module('veil'); WI.Veil = Veil -- v1.63: Veil spell (unseen: AIDetector off + nearby hostiles lose target/threat)
 -- v1.76: Harvest PARKED (harvest.lua moved to Scripts_parked; SigilHarvest row removed from wi_release_patch.json - Lua could not reach the FoliagePlugin harvest; pak-project concept)
+local IsabellPreset = load_module('isabell_preset'); WI.IsabellPreset = IsabellPreset -- v1.101: curated Isabelle_base preset applied by the transformation
 local IsabellLook = load_module('isabell_look'); WI.IsabellLook = IsabellLook -- v0.88: dresses the human follower as Isabell (Mage outfit + hair, F6 toggles); v1.93 RESTORED (v1.91 park was a misunderstanding)
+local GoddessEffigy = load_module('goddess_effigy'); WI.GoddessEffigy = GoddessEffigy -- v1.117: Effigy: Goddess layer (Godess/Velyra materials + hair on the aimed follower)
+local Pyromancy = load_module('pyromancy'); WI.Pyromancy = Pyromancy -- v1.127 PROBE: vanilla AC_SkillProficiency XP probe + Tome of Pyromancy scaffold (leveling, design in progress)
+local FamiliarNative = load_module('familiar_native'); WI.FamiliarNative = FamiliarNative -- v1.94 PROBE (F4): native ranged follower (Satyr-style Ranged=true + fireball projectile)
 local Warmage = load_module('warmage'); WI.Warmage = Warmage -- v0.98: sets the Mage outfit mesh on the crafted Warmage gear rows at runtime (TMap:Add MakeSoftObjectPath)
 -- v1.61: Isabelle's Collar (isabelle.lua) PARKED out of the release (record-write risk + one good playtest only; see STATUS
 -- v1.61). The file lives in runtime/WiAllure/Scripts_parked/; its item row + recipe are no longer in wi_release_patch.json.
+-- v1.107 tidy-up: its unused Registry.ISABELLE config block was moved out of registry.lua to
+-- Scripts_parked/isabelle_registry_block.lua (live kit carries no collar leftovers; parked files are not shipped).
 -- v1.40 CLEANUP: parked modules are NOT loaded and have NO hotkeys (files live in runtime/WiAllure/Scripts_parked/):
 --   lockon.lua (parked lock-on), polymorph_probe.lua (F5/ESC/F4 polymorph probe), isabelle_probe.lua (F3 collar probe),
 --   isabelle.lua (v1.41-1.60 Isabelle's Collar - needs Registry.ISABELLE + its Collar_Isabelle/Workbench_CollarIsabelle patch rows),
@@ -74,7 +106,7 @@ local Warmage = load_module('warmage'); WI.Warmage = Warmage -- v0.98: sets the 
 -- v0.29: probe_attach module no longer loaded/bound (socket-attach experiment finished; F3/F4/F6/F7/PageUp../Home/End
 -- keys freed). The file stays in Scripts as a dormant dev tool; load_module('probe_attach') to re-enable + bind keys.
 
-if Registry and Events and Host and Statuses and Projectiles and Raise and Tentacle and Graverobber and CastController and StaffFX and Flight and Charm and Inventory and Cards and DeckCast and Familiar and IsabellLook and ReturnHome and Feast and Mend and Veil and Warmage then
+if Registry and Events and Host and EffigyStats and Statuses and Projectiles and Raise and Tentacle and Graverobber and CastController and StaffFX and Flight and Charm and Inventory and Cards and DeckCast and Familiar and IsabellLook and GoddessEffigy and Pyromancy and ReturnHome and Feast and Mend and Veil and Warmage then
   local M = WI.M
   local valid, read_held, find_player, obj_name, get_comp = Host.valid, Host.read_held, Host.find_player, Host.obj_name, Host.get_comp
   local HIDE_MESH_ROWS = Registry.HIDE_MESH_ROWS or {}
@@ -178,8 +210,12 @@ if Registry and Events and Host and Statuses and Projectiles and Raise and Tenta
       pcall(Cards.tick) -- v0.38: Spell Deck hook + sigil cleanup + deploy probes
       pcall(Graverobber.tick)
       pcall(Familiar.tick) -- v0.83: companion Fireball caster (human follower -> fireballs at enemies, F12 toggles)
+      pcall(FamiliarNative.tick) -- v1.99: native ranged fireballs are the DEFAULT for customized followers (auto; F4 = manual override)
       local okLk, errLk = pcall(IsabellLook.tick) -- v0.88: Isabell look on the human follower (Mage outfit + hair, F6 toggles); v1.93 restored
       if not okLk then log('look: tick error ' .. tostring(errLk)) end -- v1.50: never swallow look errors again
+      local okGd, errGd = pcall(GoddessEffigy.tick) -- v1.117: Effigy: Goddess layer (yield/re-apply per servant GUID)
+      if not okGd then log('goddess: tick error ' .. tostring(errGd)) end
+      pcall(Pyromancy.tick) -- v1.127 PROBE: vanilla skill XP probe + Tome scaffold
       pcall(Warmage.tick) -- v0.98: Mage outfit meshes on the Warmage gear rows (runtime TMap:Add)
       pcall(Flight.tick) -- v0.10: Flight spell auto-land / cooldown
       pcall(Feast.tick) -- v1.62: Feast burst VFX cleanup (ttl)
@@ -195,6 +231,22 @@ if Registry and Events and Host and Statuses and Projectiles and Raise and Tenta
     pcall(Flight.loop)
     pcall(Cards.right_click_loop) -- v1.87: right-click fallback poll for the Spell Deck (deck_cast.lua)
   end)
+  -- v1.94 PROBE (F4): native ranged follower (Satyr-style Ranged=true + fireball projectile) - familiar_native.lua
+  log('keybinds: ExecuteInGameThread=' .. tostring(type(ExecuteInGameThread) == 'function') .. ' IsInGameThread=' .. tostring(type(IsInGameThread) == 'function'))
+  if Key.F4 ~= nil and FamiliarNative ~= nil then
+    local ok4 = pcall(RegisterKeyBind, Key.F4, function()
+      on_game_thread('familiar-native: F4', function()
+        FamiliarNative.toggle()
+        local inT = '?'
+        if type(IsInGameThread) == 'function' then
+          local okI, vI = pcall(IsInGameThread)
+          if okI then inT = tostring(vI) end
+        end
+        log('familiar-native: F4 handled on game thread (IsInGameThread=' .. inT .. ')')
+      end)
+    end)
+    log('familiar-native: F4 native-ranged probe registered=' .. tostring(ok4))
+  end
   -- v1.92 RELEASE CLEANUP: the dev/test hotkeys F5 (Feast VFX cycle) and F8 (Feast test clear) are NO LONGER
   -- BOUND in the public build (Feast.cycle_vfx / Feast.dev_clear_buffs stay in feast.lua, callable from a dev
   -- build). Shipped keys: F6 Isabell look (v1.93 restored), F7 aim facing, F10 Familiar (+ right-click = deck cast via deck_cast.lua).
@@ -204,8 +256,7 @@ if Registry and Events and Host and Statuses and Projectiles and Raise and Tenta
     -- (deck_cast.lua). UE4SS Key table: mouse buttons are Key.RIGHT_MOUSE_BUTTON (Key.RightMouseButton was nil).
     if Key.RIGHT_MOUSE_BUTTON ~= nil then
       local okr = pcall(RegisterKeyBind, Key.RIGHT_MOUSE_BUTTON, function()
-        local okk, err = pcall(Cards.on_right_mouse, 'keybind')
-        if not okk then log('deck: right-mouse keybind error ' .. tostring(err)) end
+        on_game_thread('deck: right-mouse keybind', function() Cards.on_right_mouse('keybind') end)
       end)
       log('deck: right-mouse keybind registered=' .. tostring(okr))
     else
@@ -215,28 +266,25 @@ if Registry and Events and Host and Statuses and Projectiles and Raise and Tenta
     -- toggle moved F12 -> F10; F12 left alone (Steam screenshot); old dev probes (F10 isabell / F11 slave) unbound.
     if Key.F10 ~= nil then
       local ok10 = pcall(RegisterKeyBind, Key.F10, function()
-        local okk, err = pcall(Familiar.toggle)
-        if not okk then log('familiar: toggle error ' .. tostring(err)) end
+        on_game_thread('familiar: toggle', Familiar.toggle)
       end)
       log('familiar: F10 companion fireball toggle registered=' .. tostring(ok10))
     end
-    if Key.F6 ~= nil then -- v0.88: Isabell look ON/OFF (v1.93 restored after the v1.91 park)
+    if Key.F6 ~= nil then -- v0.88: Isabell look; v1.95: per-follower opt-in toggle for the follower under the crosshair
       local ok6 = pcall(RegisterKeyBind, Key.F6, function()
-        local okk, err = pcall(IsabellLook.toggle)
-        if not okk then log('look: toggle error ' .. tostring(err)) end
+        on_game_thread('look: toggle', IsabellLook.toggle)
       end)
       log('look: F6 Isabell-look toggle registered=' .. tostring(ok6))
     end
     if Key.F7 ~= nil then
       local okf = pcall(RegisterKeyBind, Key.F7, function()
-        local okk, err = pcall(CastController.toggle_face) -- v0.82: F7 = aim-facing ON/OFF (was the parked lock-on facing lock)
-        if not okk then log('face: F7 error ' .. tostring(err)) end
+        on_game_thread('face: F7', CastController.toggle_face) -- v0.82: F7 = aim-facing ON/OFF (was the parked lock-on facing lock)
       end)
       log('face: F7 aim-facing toggle registered=' .. tostring(okf))
     end
   end
   -- v0.29: socket-attach probe unbound (keys F3/F4/F6/F7/PageUp/PageDown/Insert/Delete/Home/End freed)
-  log('script loaded (Wicked Allure v1.93) - WiAllure release kit: Spell Deck (12 sigils; right-click a utility card = cast from the deck (deck_cast.lua): + Feast (heal + DemonBurger/Deathbread buffs also on companions, Well Rested removed v1.86, bed sleep clears food buffs; flowers vfx), + Mend (4 hammer strikes + hammer-on-anvil sound, one-time item repair, standing - sit gate parked v1.90; no vfx), + Veil (out-of-combat only: Combat state or an enemy targeting you - Tension allowed, passive wildlife excluded by faction/name; hide mesh + noise muffle (PawnNoiseEmitter SetActive(false,false)/compat off + AI hearing sense off - v1.77 lookup fixes) + footstep dust markers + ash-puff cast/end vfx + 5s-left warning + 25 m pacify bubble, breaks on hit/attack/other spell [not Return Home]/locked chest, unlocked chests ok); Harvest PARKED v1.76 (Lua could not reach the FoliagePlugin harvest; harvest.lua in Scripts_parked)) + Charm (FACTION-FLIP: same creature fights for you 30 s, faction restored on expiry; v1.80 nudge chain: clear aggro + force nearest enemy each second) + Graverobber + Warmage gear (Top/Legs/Boots/Gloves, Artificer\'s Bench) + Familiar companion Fireball (F10) + Isabell look (F6) + aim facing (F7) | v1.64c fixes: sound arg counts, Mend sitDelaySec 0.4 s + VFX height, Feast RemoveStatusEffectByID 1-arg, Return Home home = bed near RespawnPoint (+ no-home guard) | hotkeys: F6 Isabell look, F7 aim facing, F10 Familiar, right-click = deck cast (right-mouse on a utility card while the Spell Deck is open) | dev probes parked')
+  log('script loaded (Wicked Allure v1.134) - WiAllure release kit: Spell Deck (14 sigils; right-click a utility card = cast from the deck (deck_cast.lua): + Feast (heal + DemonBurger/Deathbread buffs also on companions, Well Rested removed v1.86, bed sleep clears food buffs; flowers vfx), + Mend (4 hammer strikes + hammer-on-anvil sound, one-time item repair, standing - sit gate parked v1.90; no vfx), + Veil (out-of-combat only: Combat state or an enemy targeting you - Tension allowed, passive wildlife excluded by faction/name; hide mesh + noise muffle (PawnNoiseEmitter SetActive(false,false)/compat off + AI hearing sense off - v1.77 lookup fixes) + footstep dust markers + ash-puff cast/end vfx + 5s-left warning + 25 m pacify bubble, breaks on hit/attack/other spell [not Return Home]/locked chest, unlocked chests ok); Harvest PARKED v1.76 (Lua could not reach the FoliagePlugin harvest; harvest.lua in Scripts_parked)) + Charm (FACTION-FLIP: same creature fights for you 30 s, faction restored on expiry; v1.80 nudge chain: clear aggro + force nearest enemy each second) + Graverobber + Warmage gear (Top/Legs/Boots/Gloves, Artificer\'s Bench) + Familiar companion Fireball (F10) + Isabell look (F6) + aim facing (F7) | v1.64c fixes: sound arg counts, Mend sitDelaySec 0.4 s + VFX height, Feast RemoveStatusEffectByID 1-arg, Return Home home = bed near RespawnPoint (+ no-home guard) | hotkeys: F4 native-ranged probe, F6 Isabell look, F7 aim facing, F10 Familiar, right-click = deck cast (right-mouse on a utility card while the Spell Deck is open) | dev probes parked')
 else
   log('script loaded with module errors - release kit disabled')
 end

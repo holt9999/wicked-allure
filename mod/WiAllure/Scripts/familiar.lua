@@ -217,7 +217,59 @@ local function companion_spell(c)
   sp.baseDamage = tonumber(c.baseDamage) or 22.0
   sp.ttlSeconds = tonumber(c.ttlSec) or 4.0
   sp.burst = nil
+  sp.noPyromancy = true -- v1.128: follower fireball stays on FAMILIAR.baseDamage, independent of player Pyromancy rank
   return sp
+end
+
+-- v1.94: passive-wildlife fence (same logic as veil.lua) - feedback: followers fireballed peaceful animals
+local FACTION_NAMES = { [0] = 'Player', [1] = 'Undead', [2] = 'SmallAnimals', [3] = 'Human', [4] = 'Chickens',
+  [5] = 'Pigs', [6] = 'Feral', [7] = 'Werebeast', [8] = 'Trollkin', [9] = 'Dragon', [10] = 'Wildling', [11] = 'Demon',
+  [12] = 'FriendlyToPlayer', [13] = 'Slave', [14] = 'IronCreed' }
+
+local function enum_to_int(v)
+  local u = unwrap(v)
+  if type(u) == 'number' then return u end
+  if type(u) == 'string' then
+    local n = tonumber(u)
+    if n ~= nil then return n end
+    local ne = u:match('NewEnumerator(%d+)')
+    if ne ~= nil then
+      ne = tonumber(ne)
+      if ne <= 4 then return ne end
+      return ne - 1
+    end
+  end
+  return nil
+end
+
+local function read_faction(a)
+  if not valid(a) then return nil end
+  local f = nil
+  local okP, pv = pcall(function() return idx(a, 'Faction') end)
+  if okP and pv ~= nil then f = enum_to_int(pv) end
+  if f == nil then
+    pcall(function()
+      local o = {}
+      local r = a['GetFaction_BPI'](a, o)
+      local v = unwrap(idx(o, 'Faction'))
+      if v == nil then v = r end
+      f = enum_to_int(v)
+    end)
+  end
+  return f
+end
+
+local function is_passive_wildlife(a, c)
+  local skipFac = (c and c.nonHostileFactions) or {}
+  local skipCls = (c and c.nonHostileClasses) or {}
+  local fac = read_faction(a)
+  if fac ~= nil and skipFac[fac] ~= nil then return true, fac end
+  local cls, sh = nil, short_name(a)
+  pcall(function() cls = tostring(obj_name(a:GetClass())) end)
+  for _, nm in ipairs(skipCls) do
+    if nm == cls or nm == sh then return true, fac end
+  end
+  return false, fac
 end
 
 local function pick_target(f, player, c, arr, fl)
@@ -229,7 +281,7 @@ local function pick_target(f, player, c, arr, fl)
       -- v1.28 test — Isabelle kept fireballing the wild wolf we had just borrowed (it still had aggro on the player)
       local pb = WI.M.polyState
       local isBody = (pb ~= nil and pb.wolf ~= nil and same_obj(a, pb.wolf))
-      if (not isBody) and call_bool_fn(a, 'Is Dead') ~= true and call_bool_fn(a, 'Is Entity Servant') ~= true and call_bool_fn(a, 'GetIsFollower') ~= true then
+      if (not isBody) and (not is_passive_wildlife(a, c)) and call_bool_fn(a, 'Is Dead') ~= true and call_bool_fn(a, 'Is Entity Servant') ~= true and call_bool_fn(a, 'GetIsFollower') ~= true then
         if is_enemy_of(a, player) == true then
           -- v0.89 (user: "casting for no reason or targeting through walls at creatures i dont see yet"):
           -- only creatures that are actually fighting us (their AI target is the player or this follower)...
@@ -262,6 +314,105 @@ local function pick_target(f, player, c, arr, fl)
     end
   end
   return best, bestAim, bestD
+end
+
+-- v1.111 (v1.110 run: AttackMelee hooks fired every ~0.55 s from 26 m away while she ran in, but pick_target
+-- returned nil until the enemy was aggro'd/LOS -> only 1 cast in 13 swings): trigger target priority =
+--   1. her own AI target (read_target_of(f), the enemy she is swinging at; non-passive, enemy, within triggerRange)
+--   2. pick_target (old familiar filter: aggro + LOS + range)
+--   3. nearest hostile of the player within triggerRange with line of sight (aggro not required)
+local function trigger_target(f, player, c, arr, fl)
+  local maxR = tonumber(c.triggerRange) or 3000.0
+  local t0 = read_target_of(f)
+  if valid(t0) and t0 ~= player and t0 ~= f then
+    if call_bool_fn(t0, 'Is Dead') ~= true and call_bool_fn(t0, 'GetIsFollower') ~= true and call_bool_fn(t0, 'Is Entity Servant') ~= true then
+      if is_enemy_of(t0, player) == true and not is_passive_wildlife(t0, c) then
+        local l = Host.get_player_loc(t0)
+        local aim = aim_point(t0)
+        if l ~= nil and aim ~= nil then
+          local dx, dy, dz = l.X - fl.X, l.Y - fl.Y, l.Z - fl.Z
+          local d = math.sqrt(dx * dx + dy * dy + dz * dz)
+          if d <= maxR then return t0, aim, d, 'ai-target' end
+        end
+      end
+    end
+  end
+  local tgt, aim, dist = pick_target(f, player, c, arr, fl)
+  if tgt ~= nil then return tgt, aim, dist, 'pick_target' end
+  local best, bestAim, bestD = nil, nil, nil
+  for _, cand in ipairs(arr) do
+    local a = unwrap(cand)
+    if valid(a) and a ~= f and a ~= player then
+      if call_bool_fn(a, 'Is Dead') ~= true and call_bool_fn(a, 'GetIsFollower') ~= true and call_bool_fn(a, 'Is Entity Servant') ~= true then
+        if is_enemy_of(a, player) == true and not is_passive_wildlife(a, c) then
+          local l = Host.get_player_loc(a)
+          if l ~= nil then
+            local dx, dy, dz = l.X - fl.X, l.Y - fl.Y, l.Z - fl.Z
+            local d = math.sqrt(dx * dx + dy * dy + dz * dz)
+            if d >= 100.0 and d <= maxR and (bestD == nil or d < bestD) then
+              local am = aim_point(a)
+              if am ~= nil then
+                local orig = muzzle(f, am)
+                local los = (orig == nil) or has_line_of_sight(f, a, orig, am, c)
+                if los then best, bestAim, bestD = a, am, d end
+              end
+            end
+          end
+        end
+      end
+    end
+  end
+  if best ~= nil then return best, bestAim, bestD, 'nearest-hostile' end
+  return nil, nil, nil, 'none'
+end
+
+-- v1.109 (user: 'can we have her trigger our spell chain with her melee attack?'): one-shot cast for a single
+-- follower, called from the AttackMelee hook (familiar_native.lua) - same chain as tick: pick_target -> cast anim ->
+-- Projectiles.companion_fire. Cooldown shared per follower (address key) via M.familiarNext.
+function Familiar.cast_for(f, why)
+  local c = cfg()
+  local player = M.player or WI.M.player
+  if not valid(f) or not valid(player) then return false end
+  local Projectiles = WI.Projectiles
+  if not (Projectiles and Projectiles.companion_fire) then return false end
+  local now = os.clock()
+  M.familiarNext = M.familiarNext or {}
+  local akey = tostring(obj_name(f))
+  pcall(function() akey = tostring(f:GetAddress()) end)
+  local nextAt = M.familiarNext[akey] or 0
+  if now < nextAt then return false end
+  -- v1.110: trigger cooldown (default 0.3 s) so every AI melee swing (~0.55 s) casts; cooldownSec stays for the tick
+  local trigCd = tonumber(c.triggerCooldownSec) or 0.3
+  local okA, arr = pcall(FindAllOf, 'BP_UAI_Base_C')
+  if not (okA and type(arr) == 'table') then return false end
+  local fl = Host.get_player_loc(f)
+  if fl == nil then return false end
+  local tgt, aim, dist, how = trigger_target(f, player, c, arr, fl)
+  if tgt == nil or aim == nil then
+    if not M.familiarTrigNoTarget then M.familiarTrigNoTarget = true; log('familiar: trigger (' .. tostring(why) .. ') on ' .. akey .. ' - no valid target (none of ai-target/pick_target/nearest-hostile)') end
+    return false
+  end
+  local spell = companion_spell(c)
+  local orig = muzzle(f, aim)
+  -- v1.112 (user: 'switch the anim back to punches that cast the fireball and i'll check the aesthetics'):
+  -- triggerCastAnim=false keeps her normal AttackMelee punch animation on melee-triggered casts (flaming punches)
+  if (why == nil) or (c.triggerCastAnim ~= false) then
+    local animOk, animHow = play_cast_anim(f, c)
+    if animOk then
+      if not M.familiarAnimLogged then M.familiarAnimLogged = true; log('familiar: cast anim OK via ' .. tostring(animHow)) end
+    elseif not M.familiarAnimErr then
+      M.familiarAnimErr = true; log('familiar: cast anim FAILED (' .. tostring(animHow) .. ')')
+    end
+  end
+  if spell == nil or orig == nil then return false end
+  local okF, res = pcall(Projectiles.companion_fire, f, spell, orig, aim)
+  if not okF then log('familiar: cast error ' .. tostring(res)); return false end
+  if res == true then
+    M.familiarNext[akey] = now + (why and trigCd or (tonumber(c.cooldownSec) or 2.5))
+    log(string.format('familiar: %s casts Fireball at %s (dist=%.0f cm) [trigger=%s via %s]', short_name(f), short_name(tgt), dist or 0, tostring(why), tostring(how)))
+    return true
+  end
+  return false
 end
 
 -- F12 toggle

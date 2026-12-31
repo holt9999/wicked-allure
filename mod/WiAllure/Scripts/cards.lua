@@ -55,6 +55,8 @@ local SPELL_ART = {
   mend           = '/Game/CustomAssets/Icons2/effects/hand-bandage__1_', -- v1.63: Mend item repair (same icon as SigilMend in the patch)
   veil           = '/Game/CustomAssets/Icons2/bat', -- v1.63: Veil invisibility (same icon as SigilVeil in the patch)
   harvest        = '/Game/CustomAssets/Icons2/oak-leaf__1_', -- v1.64: Harvest placeholder icon (same icon as SigilHarvest in the patch)
+  effigy         = '/Game/CustomAssets/Icons2/effects/smitten__1_', -- v1.115/v1.119: Effigy: Young Isabelle (icon lives under Icons2/effects/; same as SigilEffigy in the patch)
+  effigy_goddess = '/Game/CustomAssets/Icons2/GodessIcon', -- v1.117: Effigy: Goddess (same icon as SigilEffigyGoddess in the patch)
 }
 local CARD_ART = {
   pyromancer = '/Game/Thumbnails/Thumb_Fire',

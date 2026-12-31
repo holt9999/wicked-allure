@@ -177,6 +177,27 @@ local function bed_home(player, rp, nearRadius)
   return best, bestD, nearRp, count, list, rpBest, rpBestD
 end
 
+-- v1.132 (user: 'return home stuck me in the wall in a dungeon' / 'return home inside the consorts dungeon'):
+-- a level-transition actor's ORIGIN can sit inside the wall/void while the real doorway is one of its child
+-- components (e.g. BP_CryptDoorway_LevelTransition's PortalSphereCollision at relative (-400,-9,193), the two
+-- door meshes at -266 / -531). Teleport to the portal/trigger component's world location when there is one.
+local PORTAL_COMP_NAMES = { 'PortalSphereCollision', 'PortalSphere', 'PortalCollision', 'Portal', 'PortalTrigger',
+  'ExitTrigger', 'DoorTrigger', 'TriggerSphere', 'TriggerBox', 'Trigger', 'InteractionSphere', 'Interaction' }
+local function exit_spot(actor, fallback)
+  if not valid(actor) then return fallback, 'actor' end
+  for _, nm in ipairs(PORTAL_COMP_NAMES) do
+    local comp = Host.get_comp(actor, nm)
+    if valid(comp) then
+      local v = unwrap(Host.call_first(comp, { 'K2_GetComponentLocation', 'GetComponentLocation', 'GetWorldLocation' }))
+      local loc = Host.vec_table(v)
+      if loc ~= nil and not (loc.X == 0 and loc.Y == 0 and loc.Z == 0) then
+        return loc, 'portal:' .. nm
+      end
+    end
+  end
+  return fallback, 'actor'
+end
+
 -- nearest level-transition actor in the current level (the way out of a dungeon / away area)
 local function nearest_exit(player)
   local ploc = Host.get_player_loc(player)
@@ -218,6 +239,29 @@ local function teleport(player, pc, loc)
   end)
   if ok2 then return true, 'player:K2_TeleportTo' end
   return false, tostring(res)
+end
+
+-- v1.134: current level name (keys return_home.spotsByLevel). UGameplayStatics:GetCurrentLevelName, then World name.
+local function level_name(player)
+  local name = nil
+  local okU, UEHelpers = pcall(require, 'UEHelpers')
+  if okU and type(UEHelpers) == 'table' then
+    local okK, ksl = pcall(function() return UEHelpers.GetKismetSystemLibrary() end)
+    if okK and valid(ksl) then
+      local okN, n = pcall(function() return ksl:GetCurrentLevelName(player, true) end)
+      if okN and type(n) == 'string' and n ~= '' then name = n end
+    end
+  end
+  if name == nil then
+    local w = nil
+    pcall(function() w = player:GetWorld() end)
+    w = unwrap(w)
+    if valid(w) then
+      pcall(function() local s = w:GetName(); if type(s) == 'string' and s ~= '' then name = s end end)
+      if name == nil then pcall(function() local s = w:GetMapName(); if type(s) == 'string' and s ~= '' then name = s end end) end
+    end
+  end
+  return name
 end
 
 function ReturnHome.cast(spell)
@@ -296,7 +340,74 @@ function ReturnHome.cast(spell)
   if ex ~= nil then
     -- v0.94: straight onto the doorway actor's location (the transition trigger / doorway centre) instead of a
     -- rim spot around it (a rim spot could end up on the wrong side of the trigger -> "respawn inside the dungeon")
-    local dest = { X = ex.loc.X, Y = ex.loc.Y, Z = ex.loc.Z + 5.0 }
+    local spot, spotSrc = exit_spot(ex.actor, ex.loc)
+    local dest = { X = spot.X, Y = spot.Y, Z = spot.Z + 5.0 }
+    -- v1.134 (user: 'might have to set coordinates manually from each dungeon'): manual per-level spot wins.
+    local lvl = level_name(player)
+    local manual = (lvl ~= nil and spec.spotsByLevel ~= nil) and spec.spotsByLevel[lvl] or nil
+    if manual ~= nil and manual.X ~= nil and manual.Y ~= nil then
+      spotSrc = 'manual:' .. tostring(lvl)
+      if manual.Z ~= nil then
+        dest = { X = tonumber(manual.X), Y = tonumber(manual.Y), Z = tonumber(manual.Z) + 5.0 }
+      else
+        -- manual X/Y only (the coords shown on the dungeon HUD) -> ground trace picks Z (+92 capsule centre)
+        dest = { X = tonumber(manual.X), Y = tonumber(manual.Y), Z = spot.Z + 100.0 }
+        local okU, UEHelpers = pcall(require, 'UEHelpers')
+        if okU and type(UEHelpers) == 'table' then
+          local okK, ksl = pcall(function() return UEHelpers.GetKismetSystemLibrary() end)
+          if okK and valid(ksl) then
+            local hit = {}
+            local s1 = { X = dest.X, Y = dest.Y, Z = spot.Z + 200.0 }
+            local e1 = { X = dest.X, Y = dest.Y, Z = spot.Z - 300.0 }
+            local okT, wasHit = pcall(function()
+              return ksl:LineTraceSingle(player, s1, e1, 0, false, {}, 0, hit, true,
+                { R = 0, G = 0, B = 0, A = 0 }, { R = 0, G = 0, B = 0, A = 0 }, 0.0)
+            end)
+            if okT and wasHit then
+              local hl = Host.vec_table(idx(hit, 'Location')) or Host.vec_table(idx(hit, 'ImpactPoint'))
+              if hl ~= nil then dest.Z = hl.Z + 92.0 end
+            end
+          end
+        end
+      end
+      log(string.format('return_home: MANUAL exit spot for level %s -> %.0f,%.0f,%.0f (registry spotsByLevel)', tostring(lvl), dest.X, dest.Y, dest.Z))
+    end
+    -- v1.133 (user 2026-12-31: 'right on the line ... I could see the outside of the boundaries, but I'm still in the
+    -- dungeon' / 'If I step backwards, I'm stuck'): the portal sphere sits ON the boundary. Land exitOffset cm
+    -- INSIDE the dungeon (the direction the player came from), grounded with a downward line trace.
+    local ploc = Host.get_player_loc(player)
+    local off = tonumber(spec.exitOffset) or 180.0
+    if manual == nil and spotSrc ~= nil and spotSrc:sub(1, 6) == 'portal' and ploc ~= nil and off > 0 then
+      local dx, dy = ploc.X - spot.X, ploc.Y - spot.Y
+      local d = math.sqrt(dx * dx + dy * dy)
+      if d > 1.0 then
+        dest.X = spot.X + (dx / d) * off
+        dest.Y = spot.Y + (dy / d) * off
+        local hitZ = nil
+        local okU, UEHelpers = pcall(require, 'UEHelpers')
+        if okU and type(UEHelpers) == 'table' then
+          local okK, ksl = pcall(function() return UEHelpers.GetKismetSystemLibrary() end)
+          if okK and valid(ksl) then
+            local hit = {}
+            local s1 = { X = dest.X, Y = dest.Y, Z = dest.Z + 100.0 }
+            local e1 = { X = dest.X, Y = dest.Y, Z = dest.Z - 400.0 }
+            local okT, wasHit = pcall(function()
+              return ksl:LineTraceSingle(player, s1, e1, 0, false, {}, 0, hit, true,
+                { R = 0, G = 0, B = 0, A = 0 }, { R = 0, G = 0, B = 0, A = 0 }, 0.0)
+            end)
+            if okT and wasHit then
+              local hl = Host.vec_table(idx(hit, 'Location')) or Host.vec_table(idx(hit, 'ImpactPoint'))
+              if hl ~= nil then hitZ = hl.Z end
+            end
+          end
+        end
+        dest.Z = (hitZ ~= nil) and (hitZ + 92.0) or (spot.Z + 5.0)
+        log(string.format('return_home: exit rim spot = %.0f,%.0f,%.0f (%s cm inside from portal toward player, floorHitZ=%s)',
+          dest.X, dest.Y, dest.Z, tostring(off), tostring(hitZ)))
+      end
+    end
+    log(string.format('return_home: exit spot for %s = %.0f,%.0f,%.0f (actor %.0f,%.0f,%.0f, src=%s, level=%s)', tostring(ex.name),
+      spot.X, spot.Y, spot.Z, ex.loc.X, ex.loc.Y, ex.loc.Z, tostring(spotSrc), tostring(lvl)))
     local ok, how = teleport(player, pc, dest)
     if not ok then
       hint(player, 'Return Home: teleport failed (see log)')
@@ -308,8 +419,8 @@ function ReturnHome.cast(spell)
     pcall(clear_ally_aggro, player)
     M.returnHomeNext = now + exitCd
     hint(player, "Away from home - moved to the area exit. Walk through it, then cast again.")
-    log(string.format('return_home: away from home -> area exit %s at %.0f,%.0f,%.0f -> teleported to %.0f,%.0f,%.0f via %s (source=exit, spot=actor) cooldown=%ds',
-      tostring(ex.name), ex.loc.X, ex.loc.Y, ex.loc.Z, dest.X, dest.Y, dest.Z, tostring(how), math.floor(exitCd + 0.5)))
+    log(string.format('return_home: away from home -> area exit %s at %.0f,%.0f,%.0f -> teleported to %.0f,%.0f,%.0f via %s (source=exit, spot=%s) cooldown=%ds',
+      tostring(ex.name), ex.loc.X, ex.loc.Y, ex.loc.Z, dest.X, dest.Y, dest.Z, tostring(how), tostring(spotSrc), math.floor(exitCd + 0.5)))
     if WI.Events and WI.Events.emit then WI.Events.emit('cast', { spellId = spell and spell.id or 'return_home' }) end
     return
   end

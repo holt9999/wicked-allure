@@ -1,4 +1,4 @@
-Wicked Allure v1.93 (alpha) - adult magic kit for Wicked Island (UE4SS 4.0.0+ / Lua 5.4)
+Wicked Allure v1.134 (alpha) - adult magic kit for Wicked Island (UE4SS 4.0.0+ / Lua 5.4)
 ================================================================================
 
 WHAT IT IS
@@ -39,6 +39,21 @@ SPELLS AND GEAR
                       Unlocked boxes/chests can be looted unseen. Footstep dust puffs show where you are
                       while hidden. Breaks when you are hit, attack or cast another spell (Return Home is
                       fine) or open a locked chest; cast again to drop it (30 s cooldown starts when the veil ends)
+- Effigy: Young Isabelle -> utility sigil: aim at a customized follower (within ~4.5 m) and left-click to call
+                       Young Isabelle onto her (Isabell look + curated appearance); cast again to let the effigy fade
+- Effigy: Goddess   -> utility sigil: aim at a customized follower and left-click to layer the Goddess's look
+                       (her skin, glowing eyes and hair) over her; she keeps her own armor. Cast again to
+                       dismiss it. One effigy per follower (casting one replaces the other). If you apply a
+                       character preset with the Fleshmark Staff, the Goddess layer yields to your preset.
+                       Both effigies also grant the follower Velyra's armour base stats (Armour +255,
+                       Evasion +0.39, Move Speed +0.40) while active - only if she has no equipment
+                       bonuses from another mod; that gear wins and the effigy stats step aside.
+                       The Goddess effigy also adds Velyra's jewellery/armour pieces cosmetically (no aura
+                       particles), and hides her slave collars/cuffs.
+                       The Goddess effigy also gives the follower Velyra's floating staff idle animation
+                       (her own anim blueprint). Locomotion anims for her are pak work for later.
+                       While she attacks, her own combat animations play for the swing and the floating
+                       idle returns right after. The same happens during scenes, so scene animations play on her too.
 - Graverobber (greatsword) -> 25% chance on kill to Raise Dead on the enemy you just killed
 
 WARMAGE GEAR (craftable, Artificer's Bench)
@@ -46,20 +61,44 @@ WARMAGE GEAR (craftable, Artificer's Bench)
   move speed). Equipping them shows the Mage outfit on your character. The player's own craftable set.
 
 ISABELL LOOK + FAMILIAR (human followers / customized slave followers)
-- Every customized-slave human follower is dressed as Isabell (Mage top/legs/boots + hair). Purely
-  cosmetic; it yields to real gear from outfit mods. F6 toggles it ON/OFF.
-- Familiar: your human follower casts a companion Fireball at enemies in line of sight (F10 ON/OFF).
+- Isabell look (Mage top/legs/boots + hair): OPT-IN per follower, OFF by default - nobody's follower is
+  changed automatically. Aim at a customized human follower (within ~4.5 m, crosshair on her) and press
+  F6 to toggle the look for THAT follower only. While the look is on she is also scaled to Isabell's own
+  stature (the customized-follower blueprint is 1.1406x larger: capsule 1.068 x mesh 1.068), wears the
+  preset's own hairstyle/colour (younger Isabell), and her slave cuffs/collar mesh are hidden. Everything
+  returns on toggle off. Purely cosmetic; it yields to real gear from outfit mods.
+  The transformation also applies the curated "Isabelle" appearance (dark skin tone, glowing violet eyes,
+  makeup + red lipstick, the younger Isabell body/head morphs) through the follower's own customization
+  component; her original face/body/skin are snapshotted first and restored exactly when you toggle off.
+  The choice is remembered per follower (servant UID) for the session, so it follows her across area
+  transitions without pressing F6 again. If you apply a character preset with the game's Fleshmark Staff,
+  she keeps the Isabell armour + stature and adopts your preset's hair/body look (our look is released).
+- Familiar: your customized human follower fights with fire - every melee swing also looses a companion
+  Fireball at the enemy she is fighting (Lua-driven, single bolt, her own 22 base damage, ~1 per second with a 25 m
+  range and line-of-sight), while still punching in melee; the swing plays the staff cast animation. Never targets
+  passive wildlife (deer, rabbits, chickens, livestock, horses...). F10 toggles the older separate companion-Fireball
+  caster (off by default). F4 is the native ranged-mode comparison override (auto by default).
+
+PYROMANCY (spell leveling)
+- Tome of Pyromancy (weight 0) is added to your pack; it carries your Pyromancy progress inside the
+  game's own save (nothing is written to disk).
+- Any spell cast grants a little XP. Any kill scored by your magic grants more - spell hits, burn/bleed
+  ticks, your charmed creatures and your raised dead all count the same.
+- XP gains scale with the game's Experience Multiplier (cheat menu), and the rank curve matches vanilla
+  skill levels. Each rank adds +5% spell damage (up to +100%).
+- Direct-damage spells share a similar baseline now: Fireball ~46/bolt, Storm Bolt 45/bolt, Drain Life 44/bolt, Frost Bolt 40/bolt (3 bolts each) + their burn/bleed/slow/stun effects; Firebomb 120.
 
 HOTKEYS
-- F6  = Isabell look ON/OFF
+- F6  = Isabell look ON/OFF for the follower under your crosshair (dev toggle; Effigy: Young Isabelle card is the normal way)
+- F4  = native ranged follower mode ON/OFF (comparison override; auto by default)
 - F7  = aim facing ON/OFF (body faces the crosshair while a spell is in hand)
-- F10 = Familiar companion Fireball ON/OFF
+- F10 = older companion Fireball caster ON/OFF (fallback; OFF by default - follower fireballs are automatic)
 - right-click on a utility card in the open Spell Deck = cast it (no key needed; see above)
-(no other keys are bound by this mod)
+(the keys above are optional dev toggles - the Spell Deck cards are the normal way to do everything; no other keys are bound)
 
 HOW TO GET THE ITEMS
 - Artificer's Bench: craft the Spell Deck (Crystal x1, Black Steel Ingot x1, Resin x5, Cloth x5), the
-  Graverobber greatsword and the Warmage gear. The twelve spell sigils come from the Spell Deck itself -
+  Graverobber greatsword and the Warmage gear. The fourteen spell sigils come from the Spell Deck itself -
   no recipes needed.
 - Cheat menu: search "Spell Deck", "Sigil" (e.g. "Sigil Fireball"), "Graverobber" or "Warmage".
 
@@ -85,11 +124,18 @@ KNOWN QUIRKS (alpha)
   window.
 - Mend: sit-down animation parked (v1.90); the hammer-strike channel runs standing.
 - Flight has no cast swing animation, so it fires after a short (~0.55 s) fallback.
+- Spell Deck drag: dragging a card onto the hotbar can land it in a neighbouring slot (the hotbar rectangle is
+  estimated); click the card once and then click the hotbar slot for exact placement.
+- Effigies: Goddess locomotion anims (she floats in idle pose while moving), effigy use on followers inside the
+  breeding station / bench (vanilla can't target bench thralls either) - both parked for later.
+- Return Home in dungeons lands you near the area-exit doorway (walk through it); if a dungeon landing is off,
+  the exit spot can be pinned per level in registry.lua (SPELLS.return_home.return_home.spotsByLevel).
+- Pyromancy: the Tome of Pyromancy carries XP in its Charges field inside your save; it is auto-granted if missing.
 
 NOTES (18+)
 - Adult content: this mod only uses the game's own existing scenes/animations through the game's
   own abilities and servants. No new explicit assets are added.
-- Runtime only: no pak/asset edits, no disk writes. Restart the game to undo everything.
+- Runtime only: no pak/asset edits, no disk writes (Pyromancy progress lives in the Tome item, inside the game's own save). Restart the game to undo everything else.
 - AI note: I use AI as a coding and log-analysis assistant. Design, decisions and in-game testing are mine.
 
 CREDITS / THANKS

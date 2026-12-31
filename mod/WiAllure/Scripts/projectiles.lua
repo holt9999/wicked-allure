@@ -304,6 +304,8 @@ function Projectiles.register_hit_hook()
       local target = unwrap(DamagedActor)
       if not valid(target) then return end
       M.lastHitTarget = target -- v1.80: last character a spell damaged (devprobe corpse probe Ctrl+F9)
+      -- v1.128: Pyromancy kill credit - mark the victim as recently hit by our spell
+      if WI.Pyromancy ~= nil and WI.Pyromancy.mark_spell_hit ~= nil then pcall(WI.Pyromancy.mark_spell_hit, target) end
       WI.Statuses.apply_hit(target, sp) -- v1.28: applies every status the spell carries (burn / bleed / frost)
     end)
     if not okh then log('status hit hook err: ' .. tostring(errh)) end
@@ -534,6 +536,13 @@ local function spawn_ball(spell, player, heldActor, origin, aimedRot, dir, speed
       local okDm = pcall(function() proj.BaseDamage = curDmg * dm end)
       if PROBE and okDm then log(string.format('dmg mult x%.2f: BaseDamage %.1f -> %.1f', dm, curDmg, curDmg * dm)) end
     end
+  end
+  -- v1.128 baseline spell damage buff (per-spell damageMult) + Pyromancy rank multiplier (mods hook)
+  local sm = tonumber(spell.damageMult)
+  local curDmg2 = tonumber(idx(proj, 'BaseDamage'))
+  if curDmg2 ~= nil then
+    if sm ~= nil and sm ~= 1.0 then pcall(function() proj.BaseDamage = curDmg2 * sm end) end
+    if WI.Pyromancy ~= nil and WI.Pyromancy.on_projectile ~= nil then pcall(WI.Pyromancy.on_projectile, proj, spell) end
   end
 
   -- collision mesh: the preset leaves ProjectileMesh without a StaticMesh; give it SM_FireBall_001,
@@ -943,6 +952,8 @@ function Projectiles.cast(spellId)
     id = (row and (TEST_ROWS[row] or (WI.Registry.SIGILS and WI.Registry.SIGILS[row]))) or 'fireball'
   end
   local spell = WI.Registry.SPELLS[id] or SPELL
+  -- v1.128: Pyromancy XP - every spell that goes off grants small XP (global Exp Multiplier applied inside)
+  if WI.Pyromancy ~= nil and WI.Pyromancy.on_cast ~= nil then pcall(WI.Pyromancy.on_cast, id) end
   -- v1.63c: casting any other spell breaks an active Veil (Veil.on_player_cast ignores id == 'veil' itself)
   if WI.Veil and WI.Veil.on_player_cast then pcall(WI.Veil.on_player_cast, id) end
   if spell.kind == 'raise' then -- v1.89: Reanimate -> raise.lua (AC_ServantHandler)
@@ -983,6 +994,11 @@ function Projectiles.cast(spellId)
   if spell.kind == 'veil' then -- v1.63: Veil -> veil.lua (unseen: detector off + nearby hostiles lose target/threat)
     if WI.Veil and WI.Veil.cast then return WI.Veil.cast(spell) end
     log('cast: veil spell but the Veil module is missing')
+    return
+  end
+  if spell.kind == 'effigy' then -- v1.115: Effigy: Young Isabelle -> isabell_look.lua toggle on the aimed follower
+    if WI.IsabellLook and WI.IsabellLook.cast_effigy then return WI.IsabellLook.cast_effigy(spell) end
+    log('cast: effigy spell but the IsabellLook module is missing')
     return
   end
   if spell.kind == 'harvest' then -- v1.64: Harvest -> harvest.lua (ores + trees aimed cluster, stamina cost)

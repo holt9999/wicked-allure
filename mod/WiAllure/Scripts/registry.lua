@@ -50,7 +50,8 @@ Registry.SPELLS = {
     smokeTrailAsset = '/Game/Viking_Village/VFXUpdate/Niagara/NS_ChimneySmoke_02',
     smokeTrailScale = 0.7,
     -- v1.26 status effect pilot (MAGIC.md §11.9): BURN damage-over-time on hit (Lua-owned statuses.lua)
-    burn = { durationSec = 3.0, tickSec = 1.0, damage = 3.0, maxStacks = 3 },
+    damageMult = 2.0, -- v1.128-129 baseline damage (complaint: weak + direct spells should be similar): BP-computed ~23 -> ~46/bolt x3 = ~138 + burn
+    burn = { durationSec = 3.0, tickSec = 1.0, damage = 5.0, maxStacks = 3 }, -- v1.128 burn 3 -> 5
     -- muzzle offsets (cm): hand socket, body-centre fallback
     muzzle = { handFwd = 12.0, handUp = 2.0, bodyFwd = 70.0, bodyUp = 20.0 },
     -- cast gate (tuned from in-game traces; MAGIC.md §6.2): left hand reaches out; +8..+26 rest, +62..+70 out
@@ -87,7 +88,7 @@ Registry.SPELLS = {
     aimDistance = 2500.0,
     gravityScale = 0.0,
     -- v1.26 status pilot: heavier burn on a direct meteor hit (4 dmg/tick x 3 s, up to 3 stacks)
-    burn = { durationSec = 4.0, tickSec = 1.0, damage = 4.0, maxStacks = 3 },
+    burn = { durationSec = 4.0, tickSec = 1.0, damage = 6.0, maxStacks = 3 }, -- v1.128 burn 4 -> 6
     muzzle = { handFwd = 12.0, handUp = 2.0, bodyFwd = 70.0, bodyUp = 20.0 },
     cast = { hand = 'hand_l', reachOn = 45.0, reachOff = 32.0, wantedTtlTicks = 200, turnRate = 900.0, turnMaxSpeed = 40.0 },
     -- Meteor Shower (v1.13 look pass 4 — flaming rock core): each meteor is a visible Rock_Pack rock mesh
@@ -141,14 +142,14 @@ Registry.SPELLS = {
     speed = 1400.0,        -- heavier/slower than Fireball (1800)
     visualScale = 0.5,     -- small flame card; the round SM_FireBall_001 mesh is the visible body
     hitMeshScale = 1.0,    -- big round fireball hit sphere (50 cm radius)
-    baseDamage = 45.0,     -- override for the projectile's BaseDamage (fireball base is ~23; gear adds on top)
+    baseDamage = 120.0,    -- v1.129 normalized single-hit baseline (~120 + burn)
     ttlSeconds = 4,
     aimDistance = 2500.0,
     gravityScale = 0.0,    -- straight flight like Fireball (no lob)
     smokeTrailAsset = '/Game/Viking_Village/VFXUpdate/Niagara/NS_ChimneySmoke_02',
     smokeTrailScale = 0.9,
     -- v1.26 status pilot: each pellet hit adds a short low burn stack (5 pellets -> 5 stacks max, 1.5 dmg/tick)
-    burn = { durationSec = 2.0, tickSec = 1.0, damage = 1.5, maxStacks = 5 },
+    burn = { durationSec = 2.0, tickSec = 1.0, damage = 2.5, maxStacks = 5 }, -- v1.128 burn 1.5 -> 2.5
     muzzle = { handFwd = 30.0, handUp = 20.0, bodyFwd = 70.0, bodyUp = 20.0 },
     cast = { hand = 'hand_l', reachOn = 45.0, reachOff = 32.0, wantedTtlTicks = 200, turnRate = 900.0, turnMaxSpeed = 40.0 },
     -- v1.25 scatter shot: one cast = `count` fireballs fanned out horizontally from the hand (random jitter).
@@ -160,7 +161,7 @@ Registry.SPELLS = {
       pitchJitterDeg = 1.5,  -- random pitch jitter per pellet
       visualScale = 0.65,    -- pellet flame card
       hitMeshScale = 0.45,   -- pellet round mesh / hit radius (~22.5 cm)
-      baseDamage = 18.0,     -- per pellet
+      baseDamage = 26.0,     -- per pellet (v1.129 normalized: 5 x 26 = ~130)
       smokeTrailScale = 0.55,
     },
   },
@@ -178,14 +179,14 @@ Registry.SPELLS = {
     speed = 2600.0,        -- fast bolt (Fireball 1800)
     visualScale = 0.45,    -- small flame card
     hitMeshScale = 0.3,    -- small round bolt (~15 cm radius)
-    baseDamage = 14.0,     -- lighter direct hit than Fireball (~23)
+    baseDamage = 44.0,     -- v1.129 normalized baseline (user: direct damage spells similar): ~44/bolt x3 = ~132
     ttlSeconds = 2.5,
     aimDistance = 2500.0,
     gravityScale = 0.0,
     muzzle = { handFwd = 20.0, handUp = 10.0, bodyFwd = 70.0, bodyUp = 20.0 },
     cast = { hand = 'hand_l', reachOn = 45.0, reachOff = 32.0, wantedTtlTicks = 200, turnRate = 900.0, turnMaxSpeed = 40.0 },
     -- v1.27 Sanguine status: BLEED — damage over time that heals the caster a fraction (lifesteal)
-    bleed = { durationSec = 4.0, tickSec = 1.0, damage = 3.0, maxStacks = 3, healFrac = 0.5 },
+    bleed = { durationSec = 4.0, tickSec = 1.0, damage = 5.0, maxStacks = 3, healFrac = 0.5 }, -- v1.128 bleed 3 -> 5
     -- v1.34: blood impact instead of the fireball's fire explosion — empty hitVfx list clears the six fire
     -- hit-particle props and spawns nothing extra: the game's own damage system already shows the blood
     -- spatter on creatures (seen on the Storm Bolt test, 2026-12-26)
@@ -214,7 +215,7 @@ Registry.SPELLS = {
     speed = 1700.0,
     visualScale = 0.4,     -- small flame card (placeholder look until custom VFX)
     hitMeshScale = 0.35,
-    baseDamage = 8.0,      -- light direct hit
+    baseDamage = 40.0,     -- v1.129 normalized baseline: ~40/bolt x3 = ~120 (+ slow)
     ttlSeconds = 2.5,
     aimDistance = 2500.0,
     gravityScale = 0.0,
@@ -250,7 +251,7 @@ Registry.SPELLS = {
     speed = 3200.0,        -- fastest bolt yet (Fireball 1800, Drain Life 2600)
     visualScale = 0.4,
     hitMeshScale = 0.3,
-    baseDamage = 10.0,
+    baseDamage = 45.0, -- v1.129 normalized baseline: ~45/bolt x3 = ~135 (+ stun/detonate)
     ttlSeconds = 2.0,
     aimDistance = 2500.0,
     gravityScale = 0.0,
@@ -360,7 +361,14 @@ Registry.SPELLS = {
     school = 'tempest',
     cost = { resource = 'mana', amount = 25 }, -- cost model not enforced yet
     kind = 'return_home',
-    return_home = { cooldownSec = 30.0, exitCooldownSec = 3.0, exitOffset = 180.0, bedNearRadius = 1500.0, preferRespawnBed = true }, -- v1.64b: bed near RespawnPoint = home when any (multi-bed levels)
+    return_home = { cooldownSec = 30.0, exitCooldownSec = 3.0, exitOffset = 180.0, bedNearRadius = 1500.0, preferRespawnBed = true, -- v1.64b: bed near RespawnPoint = home when any (multi-bed levels)
+      -- v1.134 (user: 'might have to set coordinates manually from each dungeon'): optional per-level exit spots for the
+      -- 'away from home' teleport. Key = level name (return_home logs `level=<name>`), value = { X=, Y=, Z= } capsule
+      -- centre on the dungeon floor near the exit portal. If a level has an entry here it WINS over the computed
+      -- portal rim spot (180 cm inside) - pin a spot only for levels where the rim spot misbehaves. Z may be omitted
+      -- (manual X/Y from the dungeon HUD coords) -> a downward ground trace picks the floor.
+      spotsByLevel = {}, -- e.g. hidden_crypt = { X = -2200.0, Y = -1553.0, Z = 111.0 },
+    },
   },
   -- v1.62 (user 2026-12-29): Feast — Conjuration (hedge) support spell (feast.lua). Applies the game's own
   -- food buffs (Effect_DemonBurger + Effect_Deathbread, 35 min), fills hunger and clears Tired/Weary/Exhausted
@@ -597,6 +605,28 @@ Registry.SPELLS = {
       },
     },
   },
+  -- v1.116 FIX: v1.115 inserted this block INSIDE the parked `harvest` table (anchor matched the end of harvest,
+  -- not the end of SPELLS) -> Registry.SPELLS.effigy was nil and the card never appeared in the Spell Deck.
+  -- v1.115 (user: 'guess we can make it a sigil and test'): Effigy: Young Isabelle — utility spell cast on the
+  -- aimed customized follower (aim picker in isabell_look.lua); cast once = call Young Isabelle onto her,
+  -- cast again = the effigy fades. No cost, no cooldown; persists for the session (servant GUID) until cancelled.
+  effigy = {
+    id = 'effigy',
+    name = 'Effigy: Young Isabelle',
+    blurb = 'An effigy is a likeness called onto another\'s flesh.',
+    school = 'allure',
+    kind = 'effigy',
+  },
+  -- v1.117: Effigy: Goddess — second effigy (same descriptor). Layers the "Godess" (Velyra) look onto the aimed
+  -- follower: body + eye material overrides + hair SK_FHairA10 / MI_Hair; no jewelry parts, no aura (FPS cost).
+  -- Keeps her own armour; yields to a Fleshmark/preset. One effigy per follower (swaps Young Isabelle).
+  effigy_goddess = {
+    id = 'effigy_goddess',
+    name = 'Effigy: Goddess',
+    blurb = 'An effigy is a likeness called onto another\'s flesh.',
+    school = 'allure',
+    kind = 'effigy',
+  },
 }
 -- dev / display order for the spell list (F6 dev cycle in main.lua walks this)
 -- v1.36: the two spells tested back to back are adjacent in the cycle — F6: 1 Fireball -> 2 Storm Bolt
@@ -604,7 +634,7 @@ Registry.SPELLS = {
 -- -> 6 Meteor Shower -> catalyst default (fresh launch / no F6 = catalyst default = Fireball with Staff of Fireball)
 -- v1.89: + reanimate (7th in the F6 cycle; Ctrl+F1..F6 still pick indices 1..6)
 -- v0.38: release Spell Deck card order = the 8 release spells (all known from the start; no codex)
-Registry.SPELL_ORDER = { 'fireball', 'storm_bolt', 'frost_snare', 'sanguine_lance', 'tentacle', 'reanimate', 'charm', 'flight', 'return_home', 'feast', 'mend', 'veil' } -- v0.86: + Return Home; v1.62: + Feast (10); v1.63: + Mend + Veil (12); v1.64: + Harvest (13) PARKED v1.76 (harvest.lua in Scripts_parked, SigilHarvest row removed from the release patch - Lua cannot reach the FoliagePlugin harvest; pak project)
+Registry.SPELL_ORDER = { 'fireball', 'storm_bolt', 'frost_snare', 'sanguine_lance', 'tentacle', 'reanimate', 'charm', 'flight', 'return_home', 'feast', 'mend', 'veil', 'effigy', 'effigy_goddess' } -- v0.86: + Return Home; v1.62: + Feast (10); v1.63: + Mend + Veil (12); v1.64: + Harvest (13) PARKED v1.76 (harvest.lua in Scripts_parked, SigilHarvest row removed from the release patch - Lua cannot reach the FoliagePlugin harvest; pak project)
 -- v1.87 DECK RIGHT-CLICK CAST (deck_cast.lua; user 2026-12-30): spells that can be cast with a RIGHT-CLICK on
 -- their card in the Spell Deck (utility / non-combat only; the deck stays open, no hotbar slot needed).
 -- Pure combat spells (fireball, storm_bolt, frost_snare, sanguine_lance, charm, reanimate) stay hotbar-only.
@@ -672,6 +702,8 @@ Registry.SIGILS = {
   SigilFeast = 'feast', -- v1.62: Feast spell
   SigilMend = 'mend', -- v1.63: Mend spell (item repair)
   SigilVeil = 'veil', -- v1.63: Veil spell (invisibility-style utility)
+  SigilEffigy = 'effigy', -- v1.115: Effigy: Young Isabelle (Isabell look transformation)
+  SigilEffigyGoddess = 'effigy_goddess', -- v1.117: Effigy: Goddess (Godess/Velyra look layer)
   -- SigilHarvest = 'harvest', -- v1.64-v1.75: PARKED v1.76 (row removed from wi_release_patch.json; harvest.lua in Scripts_parked)
 }
 -- v1.104: sigil rows hide their mesh while equipped (bare-handed casting look); staffs stay visible in hand.
@@ -707,13 +739,27 @@ Registry.GRAVEROBBER = {
 -- Tune freely here; baseDamage is before Registry.DEV_DAMAGE_MULT (spawn_ball applies the multiplier).
 -- ---------------------------------------------------------------------------
 Registry.FAMILIAR = {
-  enabled = true,
+  -- v1.109 (user: 'can we have her trigger our spell chain with her melee attack?'): the Lua companion fireball
+  -- (proven damage, v0.83) is cast from the AttackMelee hook (familiar_native.lua -> Familiar.cast_for); the
+  -- autonomous 0.5 s tick is OFF (enabled=false). Set true to also cast on a timer (F10 toggles at runtime).
+  enabled = false,
   humanOnly = true,         -- only BP_UAI_Customized_* followers (the Isabell-look-alike route); false = any follower
   cooldownSec = 2.5,
+  -- v1.110 (user: 'lets go with every swing to be safe'): the melee-triggered cast (Familiar.cast_for from the
+  -- AttackMelee hook) uses this tiny throttle instead of cooldownSec -> her AI melee cadence (~0.55 s) drives the
+  -- cast cadence, so every swing triggers a fireball + cast anim while a valid target exists.
+  -- v1.113 (user: staff anim + 'slow down the attacks or lessen the damage'): 1.0 s throttle = roughly every other
+  -- melee swing casts (AI swing cadence ~0.55 s), reading like the player's own fireball cast
+  triggerCooldownSec = 1.0,
+  triggerRange = 3000.0,
+  triggerCastAnim = true, -- v1.113: melee-triggered casts play the staff cast animation again (looks like the player's fireball cast); false = punch anim (flaming punches) -- v1.111: melee-triggered fireball range (her AI swings from ~26 m while running in; pick_target's 2500 + aggro filter left most swings without a cast)
   range = 2500.0,           -- cm, follower -> target
   minRange = 200.0,
   speed = 1500.0,           -- cm/s
-  baseDamage = 22.0,
+  -- NOTE (user 2026-12-31): the follower gets her OWN fireball (companion_spell = copy of the fireball spell with
+  -- these values) and its damage is set specifically for followers here - independent of the player's spell
+  -- damage / DEV_DAMAGE_MULT / future spell progression.
+  baseDamage = 22.0, -- v1.114 (user: 'set the damage back to where it was. the slower attacks seem to offset that')
   ttlSec = 4.0,
   hint = false,             -- floating text 'Familiar: Fireball' on every cast (log line is always written)
   -- v0.85: cast animation on the follower when she throws a fireball. Isabell's own blueprint has NO dedicated
@@ -728,6 +774,35 @@ Registry.FAMILIAR = {
   requireLineOfSight = true,
   requireAggro = true,
   losToleranceCm = 90.0,
+  -- v1.94 (feedback - Izrok: followers "attack everything in range, including peaceful animals"): the same
+  -- passive-wildlife fence Veil uses (Registry.SPELLS.veil.veil.nonHostileFactions / nonHostileClasses) so
+  -- the companion fireballs never pick deer / stag / rabbit / goat / pig / boar / horse / passive wolf etc.
+  nonHostileFactions = { [2] = 'SmallAnimals', [4] = 'Chickens', [5] = 'Pigs', [12] = 'FriendlyToPlayer', [13] = 'Slave' },
+  nonHostileClasses = { 'BP_UAI_Deer_C', 'BP_UAI_Stag_C', 'BP_UAI_Rabbit_C', 'BP_UAI_Goat_C', 'BP_UAI_Pig_C',
+    'BP_UAI_Boar_C', 'BP_UAI_SimpleHorse_C', 'BP_UAI_Wolf_Passive_C' },
+}
+
+-- v1.94 PROBE (F4, familiar_native.lua): make a follower a NATIVE ranged attacker like the Satyr/Troll/Wildling
+-- archers - BP_UAI_Base has bool `Ranged` + class `RangedProjectile` + `RangedRange` + `RangedAttackDelayBase`.
+-- The probe sets Ranged=true + RangedProjectile=BP_Projectile_Fireball_C on the customized human follower(s).
+Registry.FAMILIAR_NATIVE = {
+  -- v1.99: auto = true -> applied to every customized follower as soon as she is found (F4 = manual override)
+  auto = true,
+  -- v1.108: stop forcing AttackRanged (its game projectile did no damage); Ranged/MeleeRange props stay on her
+  forceCast = false,
+  -- v1.105 PROBE (user idea: trick the AI into using a ranged attack by thinking it's doing a melee):
+  -- MeleeRange is inflated 200 -> 1200 so the melee task may trigger from fireball distance; hook AttackMelee logs
+  -- dist=<cm from player> to see whether the AI calls AttackMelee at range (then the hook can fire the fireball
+  -- instead of the whiffing punch + a cast anim). Set to nil/200 to disable the probe.
+  meleeRange = 1200.0,
+  projectile = '/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Projectiles/Presets/BP_Projectile_Fireball',
+  range = 1500.0,
+  attackDelay = 2.5,
+  -- v1.106 (user: 'lets swap the anim'): forced AttackRanged plays her MeleeAttack fist anim at range ->
+  -- play the player's staff magic cast anim on her mesh right after the AttackRanged call instead
+  castAnim = '/Game/_Game/Animations/Combat/Magic/Staff/UE5_BM_Attack_07_Seq',
+  castAnimOn = true,
+  castAnimBlend = 0.15,
 }
 -- ---------------------------------------------------------------------------
 -- v0.88 ISABELL LOOK — dresses the human follower (customized slave) as Isabell (isabell_look.lua, F6 toggles).
@@ -737,8 +812,29 @@ Registry.FAMILIAR = {
 -- ---------------------------------------------------------------------------
 Registry.ISABELL_LOOK = {
   enabled = true,
-  humanOnly = true,  -- only BP_UAI_Customized_* followers
-  equipSlots = true, -- also place the pieces in her AC_AIEquipment slots (BodyMesh / PantsMesh / BootsMesh)
+  humanOnly = true,   -- only BP_UAI_Customized_* followers
+  equipSlots = true,  -- also place the pieces in her AC_AIEquipment slots (BodyMesh / PantsMesh / BootsMesh)
+  -- v1.95 (user: "players should be able to decide which followers get the look ... we shouldn't touch players'
+  -- beloved followers from earlier saves"): OPT-IN PER FOLLOWER, default OFF for everyone. Aim at a follower +
+  -- F6 toggles the Isabell look for THAT follower only (session). Old onlyIsabelle name gate is gone.
+  hideOwnHair = true, -- hide her own customization hair comp while Isabell's hair mesh is on (stacked-hair fix)
+  aimRangeCm = 450.0, -- v1.124: back to 450 (600/160 in the live test picked a NEARBY follower when aiming at a bench follower; stations = pak)
+  aimSideCm = 110.0,  -- v1.124: back to 110
+  -- v1.96 (user: "the height difference is very noticable ... perhaps we are creating her younger self"): both use
+  -- SM_BaseFemale_UE5_Optimized, but BP_UAI_Customized_Human_Female scales capsule AND mesh by 1.068 each ->
+  -- mesh world 1.068*1.068 = 1.1406x; real Isabell (BP_UAI_Isabell) is 1.0 / 1.0. While the look is on: capsule
+  -- + body relative scale = isabellScale (1.0), saved and restored on OFF. Clothes/hair follow the body.
+  matchScale = true,
+  isabellScale = 1.0,
+  -- v1.98: transformation polish - slave cuffs (neckcuff/handcuffL/handcuffR) hidden while transformed; hair
+  -- material forced to Isabell's MI_Hair_02 (colour); per-follower choice keyed by servant UID so it survives
+  -- area transitions (session); if Fleshmark/a preset changes her customization, yield our hair/body layer but
+  -- keep armour + scale + cuffs.
+  hideCuffs = true,
+  yieldToPreset = true,
+  applyPreset = true, -- v1.101: apply Registry.ISABELL_PRESET (curated Isabelle_base look) while the look is on (snapshot/restore)
+  useIsabellHair = false, -- v1.103: use the preset's own hair (Set Hair Parameters) instead of overriding SM_Hair to SK_FHair_07/MI_Hair_02
+
   clothes = {
     -- hideInScene = true: our tick hides the piece while the follower or the player is in an AC_Sex scene
     -- (v0.89: scenes started by other mods didn't trigger the game's own gear removal)
@@ -757,6 +853,104 @@ Registry.ISABELL_LOOK = {
     scale = { X = 1.2, Y = 1.1, Z = 1.0 },
   },
 }
+
+-- ---------------------------------------------------------------------------
+-- v1.117 GODDESS EFFIGY (goddess_effigy.lua) — "Effigy: Goddess" layer for the aimed customized follower.
+--   Exports verified 2026-12-31: BP_Godess = SM_BaseFemale_UE5_Optimized with 5 override materials (this order:
+--   Torso, Face, Legs, Arms, Eye) + hair SK_FHairA10 / MI_Hair at relative (-166, 3, 0 / pitch -90 / scale 1,1,1).
+--   The effigy keeps the follower's own armor/scale; only these materials + the hair are layered on top and
+--   are restored on cancel or when a Fleshmark/preset overwrites her (yield). No jewelry (GodessArmor/EO*) and
+--   no aura VFX (NS_Aura_Custom* = heavy; maybe for the genie only).
+Registry.GODDESS_EFFIGY = {
+  enabled = true,
+  humanOnly = true,   -- only BP_UAI_Customized_* followers (same aim picker as IsabellLook)
+  aimRangeCm = 450.0, -- v1.124: back to 450 (wider cone picked a nearby follower)
+  aimSideCm = 110.0,  -- v1.124: back to 110
+  yieldToPreset = true, -- Fleshmark/preset change -> restore our materials/hair, keep the new preset look
+  hideOwnHair = true,   -- hide her own customization hair cards while the Goddess hair is on
+  -- body material slots by role (matched against the current slot material names; falls back to slot order)
+  materials = {
+    '/Game/_Game/Materials/HumanSKin/LayeredSkin/Common/RevampedSkin/MI_Skin_Torso_Godess',
+    '/Game/_Game/Materials/HumanSKin/LayeredSkin/Common/RevampedSkin/MI_Skin_Face_Godess',
+    '/Game/_Game/Materials/HumanSKin/LayeredSkin/Common/RevampedSkin/MI_Skin_Legs_Godess',
+    '/Game/_Game/Materials/HumanSKin/LayeredSkin/Common/RevampedSkin/MI_Skin_Arms_Godess',
+    '/Game/_Game/Models/Character/BaseFemale/MI_EyeDaz_Godess',
+  },
+  materialRoles = { 'Torso', 'Face', 'Legs', 'Arms', 'Eye' },
+  -- v1.120 (user: "the godes needs the staff idle and locomotion anims if you can add them"): Velyra's AnimBP
+  -- ABP_Godess_C on the follower's body mesh while the effigy is on = the floating staff idle (AnimSequence 01_idle
+  -- + DragonAimSolver). It has NO locomotion (that lives in BS_BaseFemaleUE5_Magic -> only the player's
+  -- ABP_BaseFemaleUE5_BlendSpaces uses it; followers use ABP_NPC -> locomotion needs a pak anim layer).
+  -- Set to nil/'' to disable the anim override.
+  -- v1.126: animClass override DISABLED: ABP_Godess has no montage slot, so swapping the whole AnimClass killed
+  -- scene (and attack) montages - even switching back at scene start lost the already-started scene montage.
+  -- Instead: keep her own ABP_NPC and layer Velyra's floating idle (AnimSequence 01_idle) on its DefaultSlot as a
+  -- looping dynamic montage (same call familiar.lua uses for the staff cast anim). Scene / attack montages play on
+  -- the same slot, replace it automatically, and the idle overlay comes back when they end (tick).
+  animClass = nil,
+  animClassBase = '/Game/_Game/Models/Character/BaseFemale/UE5/ABP_NPC',
+  idleAnim = {
+    seq = '/Game/_Game/Animations/Locomotion/Magic/Floating/01_idle',
+    slot = 'DefaultSlot', blendIn = 0.2, blendOut = 0.25, rate = 1.0, loops = 999,
+  },
+  hideCuffs = true, -- v1.122 (user: 'hide the collars'): hide neckcuff/handcuffL/handcuffR while the effigy is on
+  -- v1.122 (user: 'add the velyra armor set cosmetically without the particles'): BP_Godess' four GodessArmor
+  -- jewellery/armour skeletal meshes, added as own components leader-posed from her body (their mesh materials are
+  -- already MI_LegendaryGodess_*). No aura/particles (NS_Aura_Custom* stays off). Empty list disables.
+  armor = {
+    { name = 'EONeck', mesh = '/Game/_Game/Models/Clothing/GodessArmor/EONeck' },
+    { name = 'EOThighRight', mesh = '/Game/_Game/Models/Clothing/GodessArmor/EOThighRight' },
+    { name = 'EOShinLeft', mesh = '/Game/_Game/Models/Clothing/GodessArmor/EOShinLeft' },
+    { name = 'EOForearmLeft', mesh = '/Game/_Game/Models/Clothing/GodessArmor/EOForearmLeft' },
+  },
+  hair = {
+    mesh = '/Game/_Game/Models/Hair/G2_HairCard_03/Meshes/Hairs/Female/SK_FHairA10',
+    material = '/Game/_Game/Models/Hair/G2_HairCards_01/Materials/Hairs/MI_Hair',
+    loc = { X = -166.0, Y = 3.0, Z = 0.0 },
+    rot = { Pitch = -90.0, Yaw = 0.0, Roll = 0.0 },
+    scale = { X = 1.0, Y = 1.0, Z = 1.0 },
+  },
+}
+-- ---------------------------------------------------------------------------
+-- v1.118 EFFIGY STATS (effigy_stats.lua) — Velyra base stats for survival, shared by BOTH effigies
+--   (Effigy: Young Isabelle + Effigy: Goddess). User 2026-12-31: "effigies need those base stats for survival.
+--   if they have equipment added via another mod, they should concede those bonuses."
+--   Values = the Velyra/Warmage 3-piece set Isabell wears (Top 105/.16/.15 + Legs 105/.16/.15 + Boots 45/.07/.10).
+--   For the 4-piece total incl. gloves (45/.07/.10) use Armor 300.0, Evasion 0.46, MoveSpeed 0.50.
+--   Written to the follower's AttributesComponent_Old.EquipmentAttributes (never BaseAttributes) ONLY when she
+--   has no other equipment bonuses; another mod's gear (SlaveOutfit etc.) wins and the effigy stats are
+--   removed / not added until that gear is gone.
+Registry.EFFIGY_STATS = {
+  { tag = 'EasyRPG.Attributes.Base.Armor', value = 255.0 },
+  { tag = 'EasyRPG.Attributes.Base.Evasion', value = 0.39 },
+  { tag = 'EasyRPG.Attributes.Base.MoveSpeed', value = 0.40 },
+}
+
+-- ---------------------------------------------------------------------------
+-- v1.127 PYROMANCY (pyromancy.lua) — leveling system scaffold + vanilla skill probe.
+--   Progress = "Tome of Pyromancy" (DT_Items row PyromancyTome, weight 0; XP carried in the item's Charges) ->
+--   stays inside the game's own save, no disk writes. XP rules (design locked 2026-12-31): any spell cast = small
+--   XP; any spell-related kill = bigger XP the SAME from every source (direct hit, burn/bleed, tentacle, charmed
+--   creature kill, raised dead kill); gains multiplied by the player's AC_SkillProficiency 'Global Exp Multiplier'
+--   (cheat-menu Experience Multiplier); cast/kill XP + rank curve to be calibrated from the v1.127 probe log.
+Registry.PYROMANCY = {
+  -- v1.128: leveling v1 live. Progress = Tome of Pyromancy item (XP in Charges, pure save); rank curve = vanilla skill
+  -- formula (XP to next rank at rank L = 2300 + (L-1)*300, probed v1.127); gains x player AC_SkillProficiency
+  -- 'Global Exp Multiplier' (cheat-menu Experience Multiplier slider).
+  probe = false, -- v1.127 vanilla skill probe (set true to log vanilla skill XP changes again)
+  probeEveryTicks = 30,
+  giveTome = true,
+  tomeRow = 'PyromancyTome',
+  giveTomeDelayTicks = 40,
+  xpCast = 40.0,   -- any spell cast = small XP (base, before global multiplier)
+  xpKill = 350.0,  -- any spell-related kill = bigger XP (same from every source)
+  baseThreshold = 2300.0, -- vanilla formula: XP to next rank at rank L = base + step*(L-1)
+  thresholdStep = 300.0,
+  damagePerRank = 0.05, -- +5% spell damage per rank
+  maxDamageMult = 2.0,  -- cap at rank ~21
+  killMarkSec = 6.0,    -- a kill counts as spell-related if our spell/DoT hit the victim within this many seconds
+  useGlobalXpMult = true,
+}
 -- ---------------------------------------------------------------------------
 -- v1.56 ISABELLE - data for the parked collar module (Scripts_parked/isabelle.lua; the collar is not in the v1.61
 -- release - this table is unused until it is re-enabled). What the collar-woven Isabelle gets on her servant record:
@@ -765,26 +959,6 @@ Registry.ISABELL_LOOK = {
 --     goodTraits she rolled stay; she never ends up without a trait (minGoodTraits) - "not every one, but no bad ones".
 --   baseStats: Velyra's armour set = our Warmage Top/Legs/Boots/Gloves (105+105+45+45 Armor = 300,
 --     0.16+0.16+0.07+0.07 Evasion = 0.46, 0.15+0.15+0.10+0.10 MoveSpeed = 0.50) added to her base attributes.
--- ---------------------------------------------------------------------------
-Registry.ISABELLE = {
-  -- v1.60: the original Isabell NPC has NO character customization at all (plain base female body + stock NPC skin
-  -- materials + her hair comp + Mage outfit). So by default the new record gets the CustomizationComponent's own
-  -- default STR Char Customization (all indices 0, no morphs/tattoos, default skin tint/hair colours - read from the
-  -- class default object) instead of copying your old Isabelle collar's look. false = copy the source collar's look.
-  useDefaultLook = true,
-  customizationCdo = '/Game/Blueprints/Components/CustomizationComponent.Default__CustomizationComponent_C',
-  customizationField = 'STR Char Customization',
-  goodTraits = { 'Aggressive', 'Brawny', 'Clever', 'Energetic', 'Lucky', 'Resilient', 'Sturdy' },
-  badTraits = { 'Dimwitted', 'Feeble', 'Lazy', 'Reckless', 'Unlucky', 'Cautious' },
-  traitPrefix = 'EasyRPG.Attributes.Traits.',
-  traitValue = 1.0,      -- value for a good trait added from scratch (a swapped bad trait keeps its rolled value)
-  minGoodTraits = 1,
-  baseStats = {
-    { tag = 'EasyRPG.Attributes.Base.Armor', value = 300.0 },
-    { tag = 'EasyRPG.Attributes.Base.Evasion', value = 0.46 },
-    { tag = 'EasyRPG.Attributes.Base.MoveSpeed', value = 0.50 },
-  },
-}
 -- v0.23 DEV PROBE (not a shipped feature): attach the held item actor to a character socket (probe_attach.lua,
 -- F4). socket = attach name on player.Mesh ('pelvis', 'cosmetic', 'head', ...); offsets are relative to the socket.
 Registry.PROBE_ATTACH = {
@@ -964,4 +1138,96 @@ function Registry.spell_for_sigil(row)
   return id and Registry.SPELLS[id] or nil
 end
 
+-- ---------------------------------------------------------------------------
+-- v1.101 ISABELL PRESET (generated from %LOCALAPPDATA%\WickedIsland\Saved\Isabelle_base.json, saved 2026-12-31
+-- 00:52): the curated "younger Isabell" look applied by the transformation through the follower's own
+-- CustomizationComponent (isabell_preset.lua): dark skin (texture 2), glowing eyes (index 3, emissive 205),
+-- makeup mask 1, red lipstick (intensity 0.3), skinny+jA Daenestra body + breast size 0.2, jA Kimm head.
+-- Hair (hairTypeIndex 38, near-black, hairTransform) is NOT applied by the transform: Isabell's own hair
+-- (SK_FHair_07 + MI_Hair_02) overrides SM_Hair. Restore writes the follower's snapshot back on OFF.
+-- ---------------------------------------------------------------------------
+Registry.ISABELL_PRESET = {
+  name = 'Isabelle_base',
+  -- regenerated from Isabelle_base.json saved 2026-12-31 01:59 (hair type 1 with identity transform, skin texture 0,
+  -- nose morphs added: angle up -1, curve in 0.25, curve out 0.55, style Indian A 0.15 / Nordic 0.45 / Perky 0.25)
+  skinTextureIndex = 0,
+  skinTint = { R = 0.370366, G = 0.271115, B = 0.255672, A = 1.000000 },
+  eyeColorIndex = 3,
+  eyeGlow = 500.0,
+  eyeGlowColor = { R = 0.002325, G = 0.000471, B = 0.001962, A = 0.000000 },
+  makeupMaskIndex = 1,
+  makeupColor = { R = 0.007372, G = 0.004577, B = 0.006134, A = 0.000000 },
+  lipstickIntensity = 0.30000000000000004,
+  lipstickColor = { R = 0.308273, G = 0.055628, B = 0.105970, A = 1.000000 },
+  pubicHairIndex = 0,
+  pubicHairColor = { R = 0.000000, G = 0.000000, B = 0.000000, A = 1.000000 },
+  hairTypeIndex = 1,
+  hairRootColor = { R = 0.011768, G = 0.004275, B = 0.003253, A = 1.000000 },
+  hairTipColor = { R = 0.006025, G = 0.003775, B = 0.002578, A = 1.000000 },
+  hairTransform = { Rotation = { X = 0, Y = 0, Z = 0, W = 1 }, Translation = { X = 0, Y = 0, Z = 0 }, Scale3D = { X = 1, Y = 1, Z = 1 } },
+  currentMorphs = {
+    ['adductors Left'] = 0.500000,
+    ['adductors Right'] = 0.500000,
+    ['areolae Diameter'] = -1.000000,
+    ['areolae Perk'] = 0.709006,
+    ['audrey Head'] = 0.150000,
+    ['breasts Size'] = 0.050000,
+    ['captivating Head 01 Amber'] = 0.250000,
+    ['captivating Head 03 Lida'] = 0.150000,
+    ['captivating Head 05 Kensington'] = -0.550000,
+    ['daisy 8 Head'] = -0.150000,
+    ['fitness Size'] = 0.200000,
+    ['glutes Size'] = 0.298912,
+    ['gluteus Maximus Left'] = 0.500000,
+    ['gluteus Maximus Right'] = 0.500000,
+    ['jA Daenestra Body'] = 1.000000,
+    ['jA Daenestra Head'] = 0.950000,
+    ['jA Kimm Body'] = 0.100000,
+    ['jA Kimm Head'] = 0.500000,
+    ['mSO Sharon Head 8_1'] = 0.200000,
+    ['mouth Close'] = 0.100000,
+    ['nicolette Head'] = 0.350000,
+    ['nipples'] = 1.000000,
+    ['nose Angle Up'] = -1.000000,
+    ['nose Curve In'] = 0.250000,
+    ['nose Curve Out'] = 0.550000,
+    ['nose Style Indian A'] = 0.150000,
+    ['nose Style Nordic'] = 0.450000,
+    ['nose Style Perky'] = 0.250000,
+    ['nylyssa Body'] = -0.550000,
+    ['shu Head'] = 0.150000,
+    ['slim HD'] = 0.592390,
+    ['tika 8 Head'] = 0.100000,
+    ['xeya - Xelphy Body'] = 0.350000,
+    ['xeya - Xelphy Head'] = -0.200000
+  },
+  longTermMorphs = {
+    ['areolae Diameter'] = -1.000000,
+    ['areolae Perk'] = 0.709006,
+    ['audrey Head'] = 0.150000,
+    ['breasts Size'] = 0.050000,
+    ['captivating Head 01 Amber'] = 0.250000,
+    ['captivating Head 03 Lida'] = 0.150000,
+    ['captivating Head 05 Kensington'] = -0.550000,
+    ['daisy 8 Head'] = -0.150000,
+    ['glutes Size'] = 0.298912,
+    ['jA Daenestra Head'] = 0.950000,
+    ['jA Kimm Body'] = 0.100000,
+    ['jA Kimm Head'] = 0.500000,
+    ['mSO Sharon Head 8_1'] = 0.200000,
+    ['nicolette Head'] = 0.350000,
+    ['nose Angle Up'] = -1.000000,
+    ['nose Curve In'] = 0.250000,
+    ['nose Curve Out'] = 0.550000,
+    ['nose Style Indian A'] = 0.150000,
+    ['nose Style Nordic'] = 0.450000,
+    ['nose Style Perky'] = 0.250000,
+    ['nylyssa Body'] = -0.550000,
+    ['shu Head'] = 0.150000,
+    ['slim HD'] = 0.592390,
+    ['tika 8 Head'] = 0.100000,
+    ['xeya - Xelphy Body'] = 0.350000,
+    ['xeya - Xelphy Head'] = -0.200000
+  },
+}
 return Registry
