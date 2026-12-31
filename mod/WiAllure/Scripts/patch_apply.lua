@@ -371,7 +371,25 @@ conv = function(ctx, j, old, field_key, depth)
       if type(t) ~= 'string' then return nil, 'ItemTags[' .. tostring(i) .. ']: expected a tag string' end
       tags[i] = { TagName = FName(t) }
     end
-    return { GameplayTags = tags }, nil
+    -- v1.137: also fill the cached ParentTags array (all dotted ancestors, like FGameplayTagContainer::
+    -- FillParentTags). FGameplayTagContainer::HasTag(parent) checks ParentTags first - a hand-built container
+    -- without it fails parent lookups (ItemIsEquipment / tag queries can depend on that).
+    local parents, seen = {}, {}
+    for i = 1, #j do
+      local s = tostring(rawget(j, i))
+      local pos = 1
+      while true do
+        local dot = s:find('%.', pos)
+        if dot == nil then break end
+        local pref = s:sub(1, dot - 1)
+        if pref ~= '' and not seen[pref] then
+          seen[pref] = true
+          parents[#parents + 1] = { TagName = FName(pref) }
+        end
+        pos = dot + 1
+      end
+    end
+    return { GameplayTags = tags, ParentTags = parents }, nil
   end
 
   local is_array = getmetatable(j) == ARRAY_MT

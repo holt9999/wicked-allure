@@ -1,6 +1,6 @@
-# Wicked Allure - v1.136.0-alpha (Effigies + Pyromancy)
+# Wicked Allure - v1.137.0-alpha (Effigies + Pyromancy)
 
-## What's new in v1.136.0-alpha (since v1.93.0-alpha)
+## What's new in v1.137.0-alpha (since v1.93.0-alpha)
 
 - **Effigy spells (2 new sigils, 14 total):**
   - **Effigy: Young Isabelle** - aim at a customized follower and left-click to call Young Isabelle onto her (Isabell outfit, preset face/body/skin/eyes/hair, Isabell stature, slave collars hidden). Cast again to let the effigy fade.
@@ -11,6 +11,7 @@
 - **Follower fireballs reworked:** your customized human follower's melee swings now also loose a companion Fireball (Lua-driven single bolt, her own 22 base damage, ~1 per second, 25 m, line of sight, never targets passive wildlife) and plays the staff cast animation; she still fights in melee.
 - **Return Home in dungeons:** lands you in the exit doorway (inside the room) instead of at the transition actor origin; optional manual per-level exit spots in `registry.lua`.
 - **Fixes:** Effigy card icons (smitten / GodessIcon), effigy stat persistence, effigy appearance holding through scenes, follower stat recalculation, charm/raise kill credit, and a bunch of cleanup.
+- **Item tags completion (v1.137):** modded item rows now also carry the GameplayTagContainer parent-tag cache (`ParentTags`) - proper container for parent-tag checks (equipment classification) - second pass at the Warmage armour equip report.
 - **Crash hardening (v1.136):** Pyromancy XP is now written to the Tome once per tick - no inventory writes inside cast/kill callbacks (fixes the reported crash after the second Fireball cast).
 - **Warmage gear equip fix (v1.135):** the Warmage armour rows now use the exact vanilla item tags of their base gear (an unregistered custom tag was dropped) - right-click / drag equip behaves like any other LightArmor piece, also with other mods loaded.
 

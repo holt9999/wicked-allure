@@ -2,7 +2,7 @@
 
 A magic kit for **Wicked Island** (adult modding community): a **Spell Deck** with **14 spell sigils** (including the two **Effigy** transformation cards), **Pyromancy** spell leveling, the Graverobber greatsword, Warmage gear and a companion Fireball familiar. Built with the game's own systems - no new meshes, no new animation assets, no pak edits. Runtime-only UE4SS mod: everything lives in memory; uninstall by deleting the folder.
 
-**Status: alpha (1.136.0-alpha).** Feedback very welcome - please include the log lines starting with `[WiAllure]` from `Wicked Island\WickedIsland\Binaries\Win64\ue4ss\UE4SS.log`.
+**Status: alpha (1.137.0-alpha).** Feedback very welcome - please include the log lines starting with `[WiAllure]` from `Wicked Island\WickedIsland\Binaries\Win64\ue4ss\UE4SS.log`.
 
 **Mod page:** https://ayakamods.com/mods/wicked-allure-spell-deck.6664/ (also mirrored on the GitHub releases page below).
 
@@ -70,13 +70,13 @@ A magic kit for **Wicked Island** (adult modding community): a **Spell Deck** wi
 
 ### Slate Mod Manager (recommended)
 
-1. Download `WiAllure-1.136.0-alpha-smm.zip` from the Releases page.
+1. Download `WiAllure-1.137.0-alpha-smm.zip` from the Releases page.
 2. Open Slate Mod Manager, click **Import mod** (or drag the ZIP in).
 3. Switch the **Wicked Allure** card on and click **Launch modded**.
 
 ### Manual
 
-1. Download `WiAllure-1.136.0-alpha-manual.zip` and extract it into your main Wicked Island folder (`...\Steam\steamapps\common\Wicked Island\`), so that `WickedIsland\Binaries\Win64\ue4ss\Mods\WiAllure\` ends up under the game folder.
+1. Download `WiAllure-1.137.0-alpha-manual.zip` and extract it into your main Wicked Island folder (`...\Steam\steamapps\common\Wicked Island\`), so that `WickedIsland\Binaries\Win64\ue4ss\Mods\WiAllure\` ends up under the game folder.
 2. Make sure UE4SS is installed and running (the mod ships its own `enabled.txt`).
 3. Uninstall: delete the `WiAllure` folder.
 

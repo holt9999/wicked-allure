@@ -1,4 +1,4 @@
-Wicked Allure v1.136 (alpha) - adult magic kit for Wicked Island (UE4SS 4.0.0+ / Lua 5.4)
+Wicked Allure v1.137 (alpha) - adult magic kit for Wicked Island (UE4SS 4.0.0+ / Lua 5.4)
 ================================================================================
 
 WHAT IT IS
