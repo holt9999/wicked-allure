@@ -2,7 +2,7 @@
 
 A magic kit for **Wicked Island** (adult modding community): a **Spell Deck** with **14 spell sigils** (including the two **Effigy** transformation cards), **Pyromancy** spell leveling, the Graverobber greatsword, Warmage gear and a companion Fireball familiar. Built with the game's own systems - no new meshes, no new animation assets, no pak edits. Runtime-only UE4SS mod: everything lives in memory; uninstall by deleting the folder.
 
-**Status: alpha (1.141.0-alpha).** Feedback very welcome - please include the log lines starting with `[WiAllure]` from `Wicked Island\WickedIsland\Binaries\Win64\ue4ss\UE4SS.log`.
+**Status: alpha (1.142.0-alpha).** Feedback very welcome - please include the log lines starting with `[WiAllure]` from `Wicked Island\WickedIsland\Binaries\Win64\ue4ss\UE4SS.log`.
 
 **Mod page:** https://ayakamods.com/mods/wicked-allure-spell-deck.6664/ (also mirrored on the GitHub releases page below).
 
@@ -18,7 +18,7 @@ A magic kit for **Wicked Island** (adult modding community): a **Spell Deck** wi
 
 - Open the **Spell Deck** (an item - craft it at the Artificer's Bench or grab it from the cheat menu). Every spell shows as a card in your hand.
 - **Drag a card onto a hotbar slot** -> its sigil is conjured into that slot. Select the slot to equip the sigil and **LEFT-CLICK to cast** (open-handed cast animation). If a drag lands in the wrong slot, click the card once and then click the hotbar slot for exact placement.
-- **RIGHT-CLICK a utility card in the open deck** -> casts that spell straight from the deck. The deck stays open and no hotbar slot is needed. Utility cards: **Feast, Veil, Mend, Return Home, Tentacle Bloom**. Combat spells (Fireball, Storm Bolt, Frost Bolt, Drain Life, Charm, Raise the Dead, the Effigies) and Flight stay hotbar-only.
+- **RIGHT-CLICK a utility card in the open deck** -> the first right-click raises the card above the rest of the hand, a second right-click casts it. The deck stays open and no hotbar slot is needed. Utility cards: **Feast, Veil, Mend, Return Home, Tentacle Bloom**. Combat spells (Fireball, Storm Bolt, Frost Bolt, Drain Life, Charm, Raise the Dead, the Effigies) and Flight stay hotbar-only.
 - Drag a sigil back into your pack -> its card returns to the deck.
 
 ## What's in the pack
@@ -55,7 +55,7 @@ A magic kit for **Wicked Island** (adult modding community): a **Spell Deck** wi
 
 - **F7** = aim facing ON/OFF (body faces the crosshair while a spell is in hand) - handy with body-facing / camera-lock mods
 - **F10** = companion Fireballs ON/OFF (toggle off to keep your follower melee, e.g. a sword via Slave Outfit)
-- Right-click on a utility card in the open Spell Deck casts it (mouse action, not a keybind).
+- Right-click a utility card in the open Spell Deck (raises it above the rest), right-click again to cast it (mouse action, not a keybind).
 
 (Only F7 and F10 are bound; the old F4 / F6 dev keys were removed in v1.141. Isabell's look is the **Effigy: Young Isabelle** card.)
 
@@ -76,13 +76,13 @@ A magic kit for **Wicked Island** (adult modding community): a **Spell Deck** wi
 
 ### Slate Mod Manager (recommended)
 
-1. Download `WiAllure-1.141.0-alpha-smm.zip` from the Releases page.
+1. Download `WiAllure-1.142.0-alpha-smm.zip` from the Releases page.
 2. Open Slate Mod Manager, click **Import mod** (or drag the ZIP in).
 3. Switch the **Wicked Allure** card on and click **Launch modded**.
 
 ### Manual
 
-1. Download `WiAllure-1.141.0-alpha-manual.zip` and extract it into your main Wicked Island folder (`...\Steam\steamapps\common\Wicked Island\`), so that `WickedIsland\Binaries\Win64\ue4ss\Mods\WiAllure\` ends up under the game folder.
+1. Download `WiAllure-1.142.0-alpha-manual.zip` and extract it into your main Wicked Island folder (`...\Steam\steamapps\common\Wicked Island\`), so that `WickedIsland\Binaries\Win64\ue4ss\Mods\WiAllure\` ends up under the game folder.
 2. Make sure UE4SS 4.0.0+ is installed and running (see the note above - the mod ships its own `enabled.txt`, not UE4SS).
 3. Uninstall: delete the `WiAllure` folder.
 

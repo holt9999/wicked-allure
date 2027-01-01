@@ -1,4 +1,4 @@
-Wicked Allure v1.141 (alpha) - adult magic kit for Wicked Island (requires UE4SS 4.0.0+ - NOT included, see INSTALL / Lua 5.4)
+Wicked Allure v1.142 (alpha) - adult magic kit for Wicked Island (requires UE4SS 4.0.0+ - NOT included, see INSTALL / Lua 5.4)
 ================================================================================
 
 WHAT IT IS
@@ -7,11 +7,12 @@ hand: every spell shows as a card. Drag a card onto a hotbar slot to deploy its 
 hotbar slot equips the sigil and LEFT-CLICK casts the spell. Drag a sigil back into your pack and its
 card returns to the deck. Your character casts open-handed (the sigil's mesh is hidden while held).
 
-RIGHT-CLICK a utility card in the deck - Feast, Veil, Mend, Return Home or Tentacle Bloom - to cast it
-straight from the deck: the deck stays open (Return Home's teleport dismisses it) and no hotbar slot is
-needed (Tentacle still grows where your camera points). Left-click / drag still deploys the sigil to the
-hotbar. Combat spells (Fireball, Storm Bolt, Frost Bolt, Drain Life, Charm, Raise the Dead) and Flight
-(you cannot take off with the deck open) stay hotbar-only.
+RIGHT-CLICK a utility card in the deck to cast it: the first right-click raises the card above the rest of
+the hand, a second right-click casts the spell. Works for Feast, Veil, Mend, Return Home and Tentacle Bloom.
+The deck stays open (Return Home's teleport dismisses it) and no hotbar slot is needed (Tentacle still
+grows where your camera points). Left-click / drag still deploys the sigil to the hotbar. Combat spells
+(Fireball, Storm Bolt, Frost Bolt, Drain Life, Charm, Raise the Dead) and Flight (you cannot take off with
+the deck open) stay hotbar-only.
 
 SPELLS AND GEAR
 - Fireball        -> fire burst that burns the target
@@ -93,7 +94,7 @@ PYROMANCY (spell leveling)
 KEYS (compatibility toggles - normal play needs no keys)
 - F7  = aim facing ON/OFF (body faces the crosshair while a spell is in hand) - handy with body-facing / camera-lock mods
 - F10 = companion Fireballs ON/OFF (toggle off if you want your follower to stay melee, e.g. a sword via Slave Outfit)
-- right-click on a utility card in the open Spell Deck = cast it (mouse action, not a keybind)
+- right-click a utility card in the open Spell Deck (raises it above the rest), right-click again to cast it (mouse action, not a keybind)
 (only F7 and F10 are bound; the old F4 / F6 dev keys were removed in v1.141)
 
 HOW TO GET THE ITEMS
@@ -119,7 +120,7 @@ STEP 2 - the mod itself
    Wicked Island\WickedIsland\Binaries\Win64\ue4ss\Mods\
    (Slate Mod Manager: import the -smm.zip instead and switch Wicked Allure on.)
 2. Launch the game and look for this line in UE4SS.log:
-   [WiAllure] script loaded (Wicked Allure v1.141)
+   [WiAllure] script loaded (Wicked Allure v1.142)
 3. This is a standalone build - don't run another copy of this mod (or older lab builds of it) at the same time.
 
 UNINSTALL

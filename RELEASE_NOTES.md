@@ -1,7 +1,8 @@
-# Wicked Allure - v1.141.0-alpha (Effigies + Pyromancy)
+# Wicked Allure - v1.142.0-alpha (Effigies + Pyromancy)
 
-## What's new in v1.141.0-alpha (since v1.93.0-alpha)
+## What's new in v1.142.0-alpha (since v1.93.0-alpha)
 
+- **Docs (v1.142):** Spell Deck right-click on a utility card is a two-step: the first right-click raises the card above the rest of the hand, a second right-click casts it (READMEs + Discord OP corrected).
 - **Tome on hotbar fix (v1.141):** the Tome of Pyromancy is now found and updated in your backpack, hotbar or equipment slots - dragging it onto the hotbar no longer makes the mod think it is missing and auto-grant a duplicate Tome; duplicates across containers merge into one fresh Tome on load (highest XP kept).
 - **Keys cleanup (v1.141):** F4 (native-ranged override) and F6 (Isabell-look probe) are no longer bound. F7 (aim facing) and F10 (companion Fireballs) stay as compatibility toggles - F7 for body-facing / camera-lock mods, F10 to keep a follower melee (e.g. a Slave Outfit sword). The Effigy: Young Isabelle card replaces the old F6 look toggle.
 - **Tome of Pyromancy duplicate cleanup (v1.140):** if a save ends up with more than one Tome (e.g. from the hot-fix test builds), the mod collapses them on load into a single fresh Tome carrying the highest Charges value (your XP) and logs it - no more stray zero-XP spares.
@@ -32,8 +33,8 @@
 
 - **AyakaMods page:** https://ayakamods.com/mods/wicked-allure-spell-deck.6664/
 - **Discord post:** https://discord.com/channels/949556158564298783/1587840375660220466
-- **Slate Mod Manager:** Import `WiAllure-1.141.0-alpha-smm.zip` -> switch on -> Launch modded.
-- **Manual:** extract `WiAllure-1.141.0-alpha-manual.zip` into the Wicked Island folder; `WickedIsland\Binaries\Win64\ue4ss\Mods\WiAllure\` appears under it.
+- **Slate Mod Manager:** Import `WiAllure-1.142.0-alpha-smm.zip` -> switch on -> Launch modded.
+- **Manual:** extract `WiAllure-1.142.0-alpha-manual.zip` into the Wicked Island folder; `WickedIsland\Binaries\Win64\ue4ss\Mods\WiAllure\` appears under it.
 - **UE4SS 4.0.0+ is required and NOT included in the zips:** if WiAllure is your only mod, install UE4SS first - https://github.com/UE4SS-RE/RE4-UE4SS/releases - extract into `WickedIsland\Binaries\Win64\` (`dwmapi.dll` next to the game exe + `ue4ss\` folder beside it).
 - Always get the newest release from: https://github.com/holt9999/wicked-allure/releases/latest
 
