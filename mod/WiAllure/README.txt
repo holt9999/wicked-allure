@@ -1,4 +1,4 @@
-Wicked Allure v1.142 (alpha) - adult magic kit for Wicked Island (requires UE4SS 4.0.0+ - NOT included, see INSTALL / Lua 5.4)
+Wicked Allure v1.143 (alpha) - adult magic kit for Wicked Island (requires UE4SS 4.0.0+ - NOT included, see INSTALL / Lua 5.4)
 ================================================================================
 
 WHAT IT IS
@@ -120,7 +120,7 @@ STEP 2 - the mod itself
    Wicked Island\WickedIsland\Binaries\Win64\ue4ss\Mods\
    (Slate Mod Manager: import the -smm.zip instead and switch Wicked Allure on.)
 2. Launch the game and look for this line in UE4SS.log:
-   [WiAllure] script loaded (Wicked Allure v1.142)
+   [WiAllure] script loaded (Wicked Allure v1.143)
 3. This is a standalone build - don't run another copy of this mod (or older lab builds of it) at the same time.
 
 UNINSTALL
