@@ -2,7 +2,7 @@
 
 A magic kit for **Wicked Island** (adult modding community): a **Spell Deck** with **14 spell sigils** (including the two **Effigy** transformation cards), **Pyromancy** spell leveling, the Graverobber greatsword, Warmage gear and a companion Fireball familiar. Built with the game's own systems - no new meshes, no new animation assets, no pak edits. Runtime-only UE4SS mod: everything lives in memory; uninstall by deleting the folder.
 
-**Status: alpha (1.140.0-alpha).** Feedback very welcome - please include the log lines starting with `[WiAllure]` from `Wicked Island\WickedIsland\Binaries\Win64\ue4ss\UE4SS.log`.
+**Status: alpha (1.141.0-alpha).** Feedback very welcome - please include the log lines starting with `[WiAllure]` from `Wicked Island\WickedIsland\Binaries\Win64\ue4ss\UE4SS.log`.
 
 **Mod page:** https://ayakamods.com/mods/wicked-allure-spell-deck.6664/ (also mirrored on the GitHub releases page below).
 
@@ -50,16 +50,14 @@ A magic kit for **Wicked Island** (adult modding community): a **Spell Deck** wi
 - **Warmage gear** (Artificer's Bench): Top / Legs / Boots / Gloves - light mage clothing with Velyra-style stats (armor, evasion, move speed); equipping them shows the Mage outfit on your character.
 - **Familiar**: your customized human follower fights with fire - every melee swing also looses a companion Fireball at the enemy she is fighting (single bolt, her own 22 base damage, ~1/s, 25 m, line of sight, never targets passive wildlife) and plays the staff cast animation; she still punches in melee.
 - **Aim facing** (F7): while a spell is in hand your body faces the crosshair.
-- **Isabell look** (F6 dev toggle): dresses the aimed customized follower as Isabell; the **Effigy: Young Isabelle** card is the normal way.
 
-## Hotkeys (optional dev toggles)
+## Keys (compatibility toggles - normal play needs no keys)
 
-- **F7** = aim facing ON/OFF
-- **F6** = Isabell look ON/OFF for the follower under the crosshair (dev; card is the normal way)
-- **F4** = native ranged-mode comparison override (auto by default)
-- **F10** = older companion Fireball caster ON/OFF (fallback; OFF by default)
+- **F7** = aim facing ON/OFF (body faces the crosshair while a spell is in hand) - handy with body-facing / camera-lock mods
+- **F10** = companion Fireballs ON/OFF (toggle off to keep your follower melee, e.g. a sword via Slave Outfit)
+- Right-click on a utility card in the open Spell Deck casts it (mouse action, not a keybind).
 
-(Right-click on a utility card in the open Spell Deck casts it - a mouse action, not a keybind.)
+(Only F7 and F10 are bound; the old F4 / F6 dev keys were removed in v1.141. Isabell's look is the **Effigy: Young Isabelle** card.)
 
 ## Getting the items
 
@@ -78,13 +76,13 @@ A magic kit for **Wicked Island** (adult modding community): a **Spell Deck** wi
 
 ### Slate Mod Manager (recommended)
 
-1. Download `WiAllure-1.140.0-alpha-smm.zip` from the Releases page.
+1. Download `WiAllure-1.141.0-alpha-smm.zip` from the Releases page.
 2. Open Slate Mod Manager, click **Import mod** (or drag the ZIP in).
 3. Switch the **Wicked Allure** card on and click **Launch modded**.
 
 ### Manual
 
-1. Download `WiAllure-1.140.0-alpha-manual.zip` and extract it into your main Wicked Island folder (`...\Steam\steamapps\common\Wicked Island\`), so that `WickedIsland\Binaries\Win64\ue4ss\Mods\WiAllure\` ends up under the game folder.
+1. Download `WiAllure-1.141.0-alpha-manual.zip` and extract it into your main Wicked Island folder (`...\Steam\steamapps\common\Wicked Island\`), so that `WickedIsland\Binaries\Win64\ue4ss\Mods\WiAllure\` ends up under the game folder.
 2. Make sure UE4SS 4.0.0+ is installed and running (see the note above - the mod ships its own `enabled.txt`, not UE4SS).
 3. Uninstall: delete the `WiAllure` folder.
 
@@ -100,7 +98,7 @@ This is a standalone build - don't run another copy of this mod at the same time
 - Mend runs standing (sit-down animation parked).
 - Spell Deck: left-click a card, then left-click the hotbar slot you want its sigil in - the slot must be empty. (Dragging a card onto the hotbar can land in a neighbouring slot - the rectangle is estimated.) Don't rearrange the cards while the deck is open - that can cause issues.
 - Goddess effigy: no locomotion anims yet (she floats in idle pose while moving) and followers in the breeding station / on benches can't be targeted (vanilla can't target bench thralls either) - both parked for animation/pak work.
-- Pyromancy: the Tome of Pyromancy is auto-granted if missing; its XP lives in its Charges inside your save. If a save has more than one Tome (e.g. from the hot-fix test builds), the mod collapses them on load into one fresh Tome carrying the highest Charges value (your XP) and logs it.
+- Pyromancy: the Tome of Pyromancy is auto-granted if missing; its XP lives in its Charges inside your save. It works from the pack, hotbar or equipment slots; duplicate Tomes across containers merge into one on load (highest XP kept). If a save has more than one Tome (e.g. from the hot-fix test builds), the mod collapses them on load into one fresh Tome carrying the highest Charges value (your XP) and logs it.
 - Harvest is not part of this release (parked for later).
 
 ## Notes

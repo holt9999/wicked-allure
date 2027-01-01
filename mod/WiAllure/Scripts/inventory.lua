@@ -84,22 +84,58 @@ function Inv.container(player)
   return nil
 end
 
--- read inventory items as a list { row, amount, raw } (direct property: cont.Items = TArray<STR_ItemData>)
-function Inv.list(player)
-  local cont = Inv.container(player or M.player)
-  if cont == nil then return 0, {} end
+-- v1.141: item read for any player container (backpack / hotbar / equipment)
+local function read_container(cont, prop)
+  local list = {}
+  if not valid(cont) then return 0, list end
   local items = idx(cont, 'Items')
   local n = array_len(items)
-  local list = {}
   for i = 1, n do
     local it = nil
     pcall(function() it = items[i] end)
     if it ~= nil then
       local rn, amt = item_row_amount(it)
-      list[#list + 1] = { row = rn, amount = amt, raw = it }
+      list[#list + 1] = { row = rn, amount = amt, raw = it, prop = prop }
     end
   end
   return n, list
+end
+
+local CARRIED_PROPS = { 'InventoryContainer', 'HotbarContainer', 'EquipmentContainer' }
+
+-- container object for a named player container property (InventoryContainer = backpack)
+function Inv.container_prop(player, prop)
+  if not valid(player) then return nil end
+  local c = unwrap(idx(player, prop or 'InventoryContainer'))
+  if valid(c) then return c end
+  return nil
+end
+
+-- read inventory items as a list { row, amount, raw, prop } (direct property: cont.Items = TArray<STR_ItemData>)
+function Inv.list(player)
+  local cont = Inv.container(player or M.player)
+  return read_container(cont, 'InventoryContainer')
+end
+
+-- read one named player container ('InventoryContainer' / 'HotbarContainer' / 'EquipmentContainer')
+function Inv.list_prop(prop, player)
+  local cont = Inv.container_prop(player or M.player, prop)
+  return read_container(cont, prop)
+end
+
+-- v1.141: entries across backpack + hotbar + equipment (each entry has .prop). Used by Pyromancy so a Tome
+-- dragged onto the hotbar is still found (was: backpack-only scan -> auto-granted a duplicate Tome).
+function Inv.carried_entries(player)
+  player = player or M.player
+  local out = {}
+  for _, prop in ipairs(CARRIED_PROPS) do
+    local cont = Inv.container_prop(player, prop)
+    if valid(cont) then
+      local _, list = read_container(cont, prop)
+      for i = 1, #list do out[#out + 1] = list[i] end
+    end
+  end
+  return out
 end
 
 -- total owned of a row across stacks
@@ -161,9 +197,7 @@ end
 -- ADD: give items through the container's own function (verified v1.66: wood 10 -> 11).
 --   items = { { row = 'Component_Wood', amount = 1 }, ... }  (or a single row string for x1)
 -- returns ok, note
-function Inv.give(items, player)
-  player = player or M.player
-  local cont = Inv.container(player)
+local function give_cont(cont, items)
   if cont == nil then return false, 'no container' end
   local arr, berr = Inv.build_items(items)
   if arr == nil then return false, berr end
@@ -174,13 +208,20 @@ function Inv.give(items, player)
   return true, 'ok'
 end
 
+function Inv.give(items, player)
+  return give_cont(Inv.container(player or M.player), items)
+end
+
+-- v1.141: give into a named player container (prop = 'InventoryContainer' / 'HotbarContainer' / 'EquipmentContainer')
+function Inv.give_to(prop, items, player)
+  return give_cont(Inv.container_prop(player or M.player, prop), items)
+end
+
 -- REMOVE: the container's own RemoveRequiredItems(TArray<STR_Item>) (same array shape as give).
 -- (v1.66: GreedyRemoveItemAmount on a Lua-indexed element only mutates a copy -> inventory unchanged;
 --  it is a struct helper, not the container remover.)
 -- returns ok, note
-function Inv.take(items, player)
-  player = player or M.player
-  local cont = Inv.container(player)
+local function take_cont(cont, items)
   if cont == nil then return false, 'no container' end
   local arr, berr = Inv.build_items(items)
   if arr == nil then return false, berr end
@@ -191,6 +232,15 @@ function Inv.take(items, player)
   local ok, err = pcall(function() fn(cont, arr, babyOut) end)
   if not ok then return false, 'RemoveRequiredItems err: ' .. tostring(err) end
   return true, 'ok'
+end
+
+function Inv.take(items, player)
+  return take_cont(Inv.container(player or M.player), items)
+end
+
+-- v1.141: take from a named player container
+function Inv.take_from(prop, items, player)
+  return take_cont(Inv.container_prop(player or M.player, prop), items)
 end
 
 -- CHECK: the container's own CheckRequiredItems(TArray<STR_Item>) -> bool (have/need).

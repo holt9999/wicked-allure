@@ -1,4 +1,4 @@
-Wicked Allure v1.140 (alpha) - adult magic kit for Wicked Island (requires UE4SS 4.0.0+ - NOT included, see INSTALL / Lua 5.4)
+Wicked Allure v1.141 (alpha) - adult magic kit for Wicked Island (requires UE4SS 4.0.0+ - NOT included, see INSTALL / Lua 5.4)
 ================================================================================
 
 WHAT IT IS
@@ -61,9 +61,9 @@ WARMAGE GEAR (craftable, Artificer's Bench)
   move speed). Equipping them shows the Mage outfit on your character. The player's own craftable set.
 
 ISABELL LOOK + FAMILIAR (human followers / customized slave followers)
-- Isabell look (Mage top/legs/boots + hair): OPT-IN per follower, OFF by default - nobody's follower is
-  changed automatically. Aim at a customized human follower (within ~4.5 m, crosshair on her) and press
-  F6 to toggle the look for THAT follower only. While the look is on she is also scaled to Isabell's own
+- Isabell look (Mage top/legs/boots + hair): applied with the Effigy: Young Isabelle card - cast it on a
+  customized human follower (within ~4.5 m, crosshair on her); cast it again to let the effigy fade.
+  While the look is on she is also scaled to Isabell's own
   stature (the customized-follower blueprint is 1.1406x larger: capsule 1.068 x mesh 1.068), wears the
   preset's own hairstyle/colour (younger Isabell), and her slave cuffs/collar mesh are hidden. Everything
   returns on toggle off. Purely cosmetic; it yields to real gear from outfit mods.
@@ -71,30 +71,30 @@ ISABELL LOOK + FAMILIAR (human followers / customized slave followers)
   makeup + red lipstick, the younger Isabell body/head morphs) through the follower's own customization
   component; her original face/body/skin are snapshotted first and restored exactly when you toggle off.
   The choice is remembered per follower (servant UID) for the session, so it follows her across area
-  transitions without pressing F6 again. If you apply a character preset with the game's Fleshmark Staff,
+  transitions. If you apply a character preset with the game's Fleshmark Staff,
   she keeps the Isabell armour + stature and adopts your preset's hair/body look (our look is released).
 - Familiar: your customized human follower fights with fire - every melee swing also looses a companion
   Fireball at the enemy she is fighting (Lua-driven, single bolt, her own 22 base damage, ~1 per second with a 25 m
   range and line-of-sight), while still punching in melee; the swing plays the staff cast animation. Never targets
-  passive wildlife (deer, rabbits, chickens, livestock, horses...). F10 toggles the older separate companion-Fireball
-  caster (off by default). F4 is the native ranged-mode comparison override (auto by default).
+  passive wildlife (deer, rabbits, chickens, livestock, horses...). Companion fireballs are automatic; F10
+  toggles them OFF/ON for the whole follower kit (compatibility - e.g. keep a follower melee when she has a
+  Slave Outfit sword equipped).
 
 PYROMANCY (spell leveling)
 - Tome of Pyromancy (weight 0) is added to your pack; it carries your Pyromancy progress inside the
-  game's own save (nothing is written to disk).
+  game's own save (nothing is written to disk). The Tome works from your pack, hotbar or equipment slots;
+  duplicate Tomes (e.g. from old test builds) are merged into one on load, keeping the highest XP.
 - Any spell cast grants a little XP. Any kill scored by your magic grants more - spell hits, burn/bleed
   ticks, your charmed creatures and your raised dead all count the same.
 - XP gains scale with the game's Experience Multiplier (cheat menu), and the rank curve matches vanilla
   skill levels. Each rank adds +5% spell damage (up to +100%).
 - Direct-damage spells share a similar baseline now: Fireball ~46/bolt, Storm Bolt 45/bolt, Drain Life 44/bolt, Frost Bolt 40/bolt (3 bolts each) + their burn/bleed/slow/stun effects; Firebomb 120.
 
-HOTKEYS
-- F6  = Isabell look ON/OFF for the follower under your crosshair (dev toggle; Effigy: Young Isabelle card is the normal way)
-- F4  = native ranged follower mode ON/OFF (comparison override; auto by default)
-- F7  = aim facing ON/OFF (body faces the crosshair while a spell is in hand)
-- F10 = older companion Fireball caster ON/OFF (fallback; OFF by default - follower fireballs are automatic)
-- right-click on a utility card in the open Spell Deck = cast it (no key needed; see above)
-(the keys above are optional dev toggles - the Spell Deck cards are the normal way to do everything; no other keys are bound)
+KEYS (compatibility toggles - normal play needs no keys)
+- F7  = aim facing ON/OFF (body faces the crosshair while a spell is in hand) - handy with body-facing / camera-lock mods
+- F10 = companion Fireballs ON/OFF (toggle off if you want your follower to stay melee, e.g. a sword via Slave Outfit)
+- right-click on a utility card in the open Spell Deck = cast it (mouse action, not a keybind)
+(only F7 and F10 are bound; the old F4 / F6 dev keys were removed in v1.141)
 
 HOW TO GET THE ITEMS
 - Artificer's Bench: craft the Spell Deck (Crystal x1, Black Steel Ingot x1, Resin x5, Cloth x5), the
@@ -119,7 +119,7 @@ STEP 2 - the mod itself
    Wicked Island\WickedIsland\Binaries\Win64\ue4ss\Mods\
    (Slate Mod Manager: import the -smm.zip instead and switch Wicked Allure on.)
 2. Launch the game and look for this line in UE4SS.log:
-   [WiAllure] script loaded (Wicked Allure v1.140)
+   [WiAllure] script loaded (Wicked Allure v1.141)
 3. This is a standalone build - don't run another copy of this mod (or older lab builds of it) at the same time.
 
 UNINSTALL

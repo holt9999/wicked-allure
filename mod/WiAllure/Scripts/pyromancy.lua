@@ -103,15 +103,45 @@ end
 
 -- ---------------------------------------------------------------------------
 -- Tome item (XP in Charges)
+-- v1.141: Tome lookup/write/cleanup across ALL player containers (backpack + hotbar + equipment). Dragging the
+-- Tome onto the hotbar used to hide it from the backpack-only scan -> auto-grant made a duplicate Tome.
 -- ---------------------------------------------------------------------------
-local function tome_entries(player)
+local function carried_entries(player)
   local Inv = WI.Inventory
+  if not (Inv and valid(player)) then return {} end
+  if Inv.carried_entries then
+    local ok, list = pcall(Inv.carried_entries, player)
+    if ok and type(list) == 'table' and #list > 0 then return list end
+  end
+  if Inv.list then
+    local ok, _, list = pcall(Inv.list, player)
+    if ok and type(list) == 'table' then return list end
+  end
+  return {}
+end
+
+local function prop_of(e)
+  return (e and e.prop) or 'InventoryContainer'
+end
+
+local function inv_take(prop, items, player)
+  local Inv = WI.Inventory
+  if Inv.take_from then return Inv.take_from(prop or 'InventoryContainer', items, player) end
+  if Inv.take then return Inv.take(items, player) end
+  return false, 'no inventory take'
+end
+
+local function inv_give(prop, items, player)
+  local Inv = WI.Inventory
+  if Inv.give_to then return Inv.give_to(prop or 'InventoryContainer', items, player) end
+  if Inv.give then return Inv.give(items, player) end
+  return false, 'no inventory give'
+end
+
+local function tome_entries(player)
   local out = {}
-  if not (Inv and Inv.list and valid(player)) then return out end
-  local _, list = Inv.list(player)
-  if type(list) ~= 'table' then return out end
   local row = cfg().tomeRow
-  for _, e in ipairs(list) do
+  for _, e in ipairs(carried_entries(player)) do
     if e.row == row then out[#out + 1] = e end
   end
   return out
@@ -127,28 +157,45 @@ local function item_charges(raw)
   return v
 end
 
+-- if several Tomes exist (e.g. a stray one), the one with the highest Charges is the latest XP snapshot
+local function best_tome_entry(player)
+  local best, bestch = nil, nil
+  for _, e in ipairs(tome_entries(player)) do
+    local ch = item_charges(e.raw)
+    if ch ~= nil and (best == nil or ch > bestch) then best, bestch = e, ch end
+  end
+  return best or tome_entry(player)
+end
+
 local function write_tome_xp(player, xp)
   local c = cfg()
   local Inv = WI.Inventory
   if not (Inv and valid(player)) then return false end
   local charges = math.floor(tonumber(xp) or 0)
   if charges < 0 then charges = 0 end
-  local e = tome_entry(player)
+  local e = best_tome_entry(player)
   if e == nil then
     local okG, noteG = Inv.give({ { row = c.tomeRow, amount = 1, charges = charges } }, player)
     local e2 = tome_entry(player)
     local rb = e2 and item_charges(e2.raw) or nil
     return okG == true and tonumber(rb) == charges, rb
   end
+  local prop = prop_of(e)
   local before = item_charges(e.raw)
   if before ~= nil and math.floor(before) == charges then return true, before end
-  Inv.take({ { row = c.tomeRow, amount = 1 } }, player)
-  local okG, noteG = Inv.give({ { row = c.tomeRow, amount = 1, charges = charges } }, player)
-  local e2 = tome_entry(player)
-  local rb = e2 and item_charges(e2.raw) or nil
+  inv_take(prop, { { row = c.tomeRow, amount = 1 } }, player)
+  local okG, noteG = inv_give(prop, { { row = c.tomeRow, amount = 1, charges = charges } }, player)
+  -- readback: highest Charges among Tomes in the same container
+  local rb = nil
+  for _, x in ipairs(tome_entries(player)) do
+    if prop_of(x) == prop then
+      local v = item_charges(x.raw)
+      if v ~= nil and (rb == nil or v > rb) then rb = v end
+    end
+  end
   S.writes = S.writes + 1
   if not (okG == true and tonumber(rb) == charges) then
-    log(string.format('pyromancy: TOME WRITE FAILED xp=%d before=%s ok=%s note=%s readback=%s', charges, tostring(before), tostring(okG), tostring(noteG), tostring(rb)))
+    log(string.format('pyromancy: TOME WRITE FAILED xp=%d container=%s before=%s ok=%s note=%s readback=%s', charges, prop, tostring(before), tostring(okG), tostring(noteG), tostring(rb)))
     return false, rb
   end
   return true, rb
@@ -159,9 +206,9 @@ local function try_load(player, c)
   if S.loaded then return true end
   local entries = tome_entries(player)
   if #entries > 1 and S.cleanupXp == nil then
-    -- v1.140: duplicate Tomes (hot-fix test builds / an auto-grant while the Tome was momentarily not found).
+    -- duplicate Tomes (hot-fix test builds / an auto-grant while the Tome was momentarily not found).
     -- XP never goes down, so the highest Charges value is the latest snapshot: collapse all Tome stacks
-    -- into one fresh Tome carrying that XP (remove every stack, then give one).
+    -- (any container) into one fresh Tome in the backpack carrying that XP.
     local best = 0
     for _, ent in ipairs(entries) do
       local ch = item_charges(ent.raw) or 0
@@ -173,8 +220,10 @@ local function try_load(player, c)
   if S.cleanupXp ~= nil then
     local want = S.cleanupXp
     local guard = 0
-    while #tome_entries(player) > 0 and guard < 12 do
-      WI.Inventory.take({ { row = c.tomeRow, amount = 1 } }, player)
+    while guard < 16 do
+      local cur = tome_entries(player)
+      if #cur == 0 then break end
+      inv_take(prop_of(cur[1]), { { row = c.tomeRow, amount = 1 } }, player)
       guard = guard + 1
     end
     local left = #tome_entries(player)
@@ -196,7 +245,7 @@ local function try_load(player, c)
   end
   local e = entries[1]
   if e == nil then
-    -- grant a fresh Tome after the settle delay (first time the mod runs on this save)
+    -- grant a fresh Tome after the settle delay (only when there is no Tome in ANY player container)
     if Pyromancy.giveAt == nil then Pyromancy.giveAt = (M.ticks or 0) + (tonumber(c.giveTomeDelayTicks) or 40) end
     if c.giveTome and (M.ticks or 0) >= Pyromancy.giveAt then
       local okG, noteG = WI.Inventory.give({ { row = c.tomeRow, amount = 1, charges = math.floor(S.xp or 0) } }, player)

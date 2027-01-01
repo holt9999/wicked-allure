@@ -231,26 +231,13 @@ if Registry and Events and Host and EffigyStats and Statuses and Projectiles and
     pcall(Flight.loop)
     pcall(Cards.right_click_loop) -- v1.87: right-click fallback poll for the Spell Deck (deck_cast.lua)
   end)
-  -- v1.94 PROBE (F4): native ranged follower (Satyr-style Ranged=true + fireball projectile) - familiar_native.lua
   log('keybinds: ExecuteInGameThread=' .. tostring(type(ExecuteInGameThread) == 'function') .. ' IsInGameThread=' .. tostring(type(IsInGameThread) == 'function'))
-  if Key.F4 ~= nil and FamiliarNative ~= nil then
-    local ok4 = pcall(RegisterKeyBind, Key.F4, function()
-      on_game_thread('familiar-native: F4', function()
-        FamiliarNative.toggle()
-        local inT = '?'
-        if type(IsInGameThread) == 'function' then
-          local okI, vI = pcall(IsInGameThread)
-          if okI then inT = tostring(vI) end
-        end
-        log('familiar-native: F4 handled on game thread (IsInGameThread=' .. inT .. ')')
-      end)
-    end)
-    log('familiar-native: F4 native-ranged probe registered=' .. tostring(ok4))
-  end
-  -- v1.92 RELEASE CLEANUP: the dev/test hotkeys F5 (Feast VFX cycle) and F8 (Feast test clear) are NO LONGER
-  -- BOUND in the public build (Feast.cycle_vfx / Feast.dev_clear_buffs stay in feast.lua, callable from a dev
-  -- build). Shipped keys: F6 Isabell look (v1.93 restored), F7 aim facing, F10 Familiar (+ right-click = deck cast via deck_cast.lua).
-  -- (earlier: F3 collar probe, F4 scene cycle, F5 polymorph, F6 Isabell look, ESC end form, MMB lock-on parked)
+  -- v1.141 RELEASE CLEANUP: F4 (native-ranged manual override) and F6 (Isabell-look probe) are NO LONGER BOUND.
+  -- Native ranged is the auto default (F10 still toggles the old Lua companion caster as the fallback) and the
+  -- Effigy: Young Isabelle card handles the Isabell look. Shipped keys: F7 aim facing, F10 companion fireballs,
+  -- right-click = deck cast via deck_cast.lua. Both kept keys are compatibility switches: F7 for body-facing /
+  -- cam-lock mods, F10 to keep a follower melee (e.g. a Slave Outfit sword).
+  -- (earlier: F3 collar probe, F4 native-ranged override / scene cycle, F5 polymorph, F6 Isabell-look probe, F8 feast clear, ESC end form, MMB lock-on parked)
   if RegisterKeyBind ~= nil and Key ~= nil then
     -- v1.88: right-click while the Spell Deck is open -> cast the utility card under the cursor
     -- (deck_cast.lua). UE4SS Key table: mouse buttons are Key.RIGHT_MOUSE_BUTTON (Key.RightMouseButton was nil).
@@ -270,12 +257,6 @@ if Registry and Events and Host and EffigyStats and Statuses and Projectiles and
       end)
       log('familiar: F10 companion fireball toggle registered=' .. tostring(ok10))
     end
-    if Key.F6 ~= nil then -- v0.88: Isabell look; v1.95: per-follower opt-in toggle for the follower under the crosshair
-      local ok6 = pcall(RegisterKeyBind, Key.F6, function()
-        on_game_thread('look: toggle', IsabellLook.toggle)
-      end)
-      log('look: F6 Isabell-look toggle registered=' .. tostring(ok6))
-    end
     if Key.F7 ~= nil then
       local okf = pcall(RegisterKeyBind, Key.F7, function()
         on_game_thread('face: F7', CastController.toggle_face) -- v0.82: F7 = aim-facing ON/OFF (was the parked lock-on facing lock)
@@ -284,7 +265,7 @@ if Registry and Events and Host and EffigyStats and Statuses and Projectiles and
     end
   end
   -- v0.29: socket-attach probe unbound (keys F3/F4/F6/F7/PageUp/PageDown/Insert/Delete/Home/End freed)
-  log('script loaded (Wicked Allure v1.140) - WiAllure release kit: Spell Deck (14 sigils; right-click a utility card = cast from the deck (deck_cast.lua): + Feast (heal + DemonBurger/Deathbread buffs also on companions, Well Rested removed v1.86, bed sleep clears food buffs; flowers vfx), + Mend (4 hammer strikes + hammer-on-anvil sound, one-time item repair, standing - sit gate parked v1.90; no vfx), + Veil (out-of-combat only: Combat state or an enemy targeting you - Tension allowed, passive wildlife excluded by faction/name; hide mesh + noise muffle (PawnNoiseEmitter SetActive(false,false)/compat off + AI hearing sense off - v1.77 lookup fixes) + footstep dust markers + ash-puff cast/end vfx + 5s-left warning + 25 m pacify bubble, breaks on hit/attack/other spell [not Return Home]/locked chest, unlocked chests ok); Harvest PARKED v1.76 (Lua could not reach the FoliagePlugin harvest; harvest.lua in Scripts_parked)) + Charm (FACTION-FLIP: same creature fights for you 30 s, faction restored on expiry; v1.80 nudge chain: clear aggro + force nearest enemy each second) + Graverobber + Warmage gear (Top/Legs/Boots/Gloves, Artificer\'s Bench) + Familiar companion Fireball (F10) + Isabell look (F6) + aim facing (F7) | v1.64c fixes: sound arg counts, Mend sitDelaySec 0.4 s + VFX height, Feast RemoveStatusEffectByID 1-arg, Return Home home = bed near RespawnPoint (+ no-home guard) | hotkeys: F4 native-ranged probe, F6 Isabell look, F7 aim facing, F10 Familiar, right-click = deck cast (right-mouse on a utility card while the Spell Deck is open) | dev probes parked')
+  log('script loaded (Wicked Allure v1.141) - WiAllure release kit: Spell Deck (14 sigils; right-click a utility card = cast from the deck (deck_cast.lua): + Feast (heal + DemonBurger/Deathbread buffs also on companions, Well Rested removed v1.86, bed sleep clears food buffs; flowers vfx), + Mend (4 hammer strikes + hammer-on-anvil sound, one-time item repair, standing - sit gate parked v1.90; no vfx), + Veil (out-of-combat only: Combat state or an enemy targeting you - Tension allowed, passive wildlife excluded by faction/name; hide mesh + noise muffle (PawnNoiseEmitter SetActive(false,false)/compat off + AI hearing sense off - v1.77 lookup fixes) + footstep dust markers + ash-puff cast/end vfx + 5s-left warning + 25 m pacify bubble, breaks on hit/attack/other spell [not Return Home]/locked chest, unlocked chests ok); Harvest PARKED v1.76 (Lua could not reach the FoliagePlugin harvest; harvest.lua in Scripts_parked)) + Charm (FACTION-FLIP: same creature fights for you 30 s, faction restored on expiry; v1.80 nudge chain: clear aggro + force nearest enemy each second) + Graverobber + Warmage gear (Top/Legs/Boots/Gloves, Artificer\'s Bench) + Familiar companion Fireball (F10) + Isabell look (F6) + aim facing (F7) | v1.64c fixes: sound arg counts, Mend sitDelaySec 0.4 s + VFX height, Feast RemoveStatusEffectByID 1-arg, Return Home home = bed near RespawnPoint (+ no-home guard) | hotkeys: F7 aim facing, F10 companion fireballs, right-click = deck cast (right-mouse on a utility card while the Spell Deck is open); F4/F6 unbound v1.141 | dev probes parked')
 else
   log('script loaded with module errors - release kit disabled')
 end

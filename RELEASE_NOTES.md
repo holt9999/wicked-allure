@@ -1,7 +1,9 @@
-# Wicked Allure - v1.140.0-alpha (Effigies + Pyromancy)
+# Wicked Allure - v1.141.0-alpha (Effigies + Pyromancy)
 
-## What's new in v1.140.0-alpha (since v1.93.0-alpha)
+## What's new in v1.141.0-alpha (since v1.93.0-alpha)
 
+- **Tome on hotbar fix (v1.141):** the Tome of Pyromancy is now found and updated in your backpack, hotbar or equipment slots - dragging it onto the hotbar no longer makes the mod think it is missing and auto-grant a duplicate Tome; duplicates across containers merge into one fresh Tome on load (highest XP kept).
+- **Keys cleanup (v1.141):** F4 (native-ranged override) and F6 (Isabell-look probe) are no longer bound. F7 (aim facing) and F10 (companion Fireballs) stay as compatibility toggles - F7 for body-facing / camera-lock mods, F10 to keep a follower melee (e.g. a Slave Outfit sword). The Effigy: Young Isabelle card replaces the old F6 look toggle.
 - **Tome of Pyromancy duplicate cleanup (v1.140):** if a save ends up with more than one Tome (e.g. from the hot-fix test builds), the mod collapses them on load into a single fresh Tome carrying the highest Charges value (your XP) and logs it - no more stray zero-XP spares.
 - **Docs (v1.140):** Spell Deck usage notes - left-click a card, then left-click an EMPTY hotbar slot; don't rearrange the cards while the deck is open.
 - **Warmage armour equip fix #2 - the real cause (v1.139):** the Warmage pieces showed no stats and could not be right-clicked / dragged into the equipment slots when running the **official UE4SS 4.0.0 release** (the build most players install). Root cause: on that build, assigning a whole struct from a Lua table drops nested arrays - the item tag container's `GameplayTags` ended up empty, so the game did not classify the item as equipment (no `Equipment: Body`, no stat lines, no Equip button). The patch writer now sets struct fields one by one on the existing struct and assigns it back. Verified on the official UE4SS 4.0.0 release: the Warmage set shows `Equipment: Body` + Armor/Evasion/Move Speed and equips normally. (Experimental 4.0.0 build supported too.)
@@ -30,8 +32,8 @@
 
 - **AyakaMods page:** https://ayakamods.com/mods/wicked-allure-spell-deck.6664/
 - **Discord post:** https://discord.com/channels/949556158564298783/1587840375660220466
-- **Slate Mod Manager:** Import `WiAllure-1.140.0-alpha-smm.zip` -> switch on -> Launch modded.
-- **Manual:** extract `WiAllure-1.140.0-alpha-manual.zip` into the Wicked Island folder; `WickedIsland\Binaries\Win64\ue4ss\Mods\WiAllure\` appears under it.
+- **Slate Mod Manager:** Import `WiAllure-1.141.0-alpha-smm.zip` -> switch on -> Launch modded.
+- **Manual:** extract `WiAllure-1.141.0-alpha-manual.zip` into the Wicked Island folder; `WickedIsland\Binaries\Win64\ue4ss\Mods\WiAllure\` appears under it.
 - **UE4SS 4.0.0+ is required and NOT included in the zips:** if WiAllure is your only mod, install UE4SS first - https://github.com/UE4SS-RE/RE4-UE4SS/releases - extract into `WickedIsland\Binaries\Win64\` (`dwmapi.dll` next to the game exe + `ue4ss\` folder beside it).
 - Always get the newest release from: https://github.com/holt9999/wicked-allure/releases/latest
 
